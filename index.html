@@ -912,6 +912,75 @@ footer{
 @keyframes badgepop{0%{transform:scale(1);}50%{transform:scale(1.4);}100%{transform:scale(1);}}
 .badge-count.zero{opacity:0;transform:scale(.5);}
 
+/* =========================================================
+   DEMO — 메가 메뉴
+   ========================================================= */
+.mega-wrap{position:relative;display:flex;align-items:flex-start;justify-content:center;width:100%;height:100%;padding-top:16px;}
+.mega-trigger{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink-soft);border:1px solid var(--border);background:var(--surface);}
+.mega-panel{position:absolute;top:50px;left:50%;transform:translate(-50%,8px);width:88%;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:6;}
+.mega-wrap:hover .mega-panel{opacity:1;pointer-events:auto;transform:translate(-50%,0);}
+.mega-col h5{margin:0 0 6px;font-size:10px;color:var(--cat-layout);font-weight:800;letter-spacing:.02em;}
+.mega-col a{display:block;font-size:10.5px;color:var(--ink-soft);text-decoration:none;padding:2px 0;}
+.mega-col a:hover{color:var(--ink);}
+
+/* =========================================================
+   DEMO — 하단 탭바
+   ========================================================= */
+.bn-wrap{position:relative;width:100%;height:100%;}
+.bn-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-faint);font-weight:700;}
+.bottomnav{position:absolute;bottom:0;left:0;right:0;display:flex;background:var(--surface);border-top:1px solid var(--border);}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;background:none;border:none;cursor:pointer;color:var(--ink-faint);}
+.bn-item svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;}
+.bn-item span{font-size:9.5px;font-weight:700;}
+.bn-item.active{color:var(--cat-layout);}
+
+/* =========================================================
+   DEMO — 브레드크럼
+   ========================================================= */
+.crumb-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;width:88%;}
+.crumb-row{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;font-size:12px;font-weight:600;}
+.crumb-row .sep{color:var(--ink-faint);}
+.crumb-link{background:none;border:none;color:var(--ink-faint);font-size:12px;font-weight:600;cursor:pointer;padding:0;}
+.crumb-link:hover{color:var(--cat-layout);text-decoration:underline;}
+.crumb-row .current{color:var(--ink);font-weight:800;}
+.crumb-page{font-size:11px;color:var(--ink-faint);margin:0;}
+
+/* =========================================================
+   DEMO — 사이드바 내비게이션
+   ========================================================= */
+.sidebar-demo{display:flex;width:100%;height:100%;}
+.sidebar-nav{width:94px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px;padding:8px 6px;transition:width .25s;flex-shrink:0;}
+.sidebar-nav.collapsed{width:40px;}
+.sb-toggle{display:flex;align-items:center;justify-content:center;width:100%;padding:6px 0 8px;background:none;border:none;color:var(--ink-faint);cursor:pointer;}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 7px;border-radius:8px;font-size:10.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;white-space:nowrap;overflow:hidden;border:none;background:none;text-align:left;}
+.sb-item svg{width:13px;height:13px;flex-shrink:0;}
+.sb-item.active{background:var(--surface);color:var(--cat-layout);}
+.sidebar-nav.collapsed .sb-label{display:none;}
+.sidebar-main{flex:1;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink-faint);font-weight:700;}
+
+/* =========================================================
+   DEMO — 바텀시트
+   ========================================================= */
+.sheet-stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.sheet-trigger{padding:10px 20px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);}
+.sheet-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);opacity:0;pointer-events:none;transition:opacity .25s, background .25s;}
+.sheet-overlay.open{opacity:1;pointer-events:auto;background:rgba(10,8,14,.5);}
+.sheet-panel{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:16px 16px 0 0;padding:10px 16px 14px;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-lg);}
+.sheet-overlay.open .sheet-panel{transform:translateY(0);}
+.sheet-handle{width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 10px;}
+.sheet-opt{padding:8px 2px;font-size:11.5px;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--border);cursor:pointer;}
+.sheet-opt:last-child{border-bottom:none;}
+
+/* =========================================================
+   DEMO — 스와이프 액션
+   ========================================================= */
+.swipe-demo{display:flex;flex-direction:column;align-items:center;gap:10px;width:88%;}
+.swipe-wrap{position:relative;width:100%;height:46px;border-radius:10px;overflow:hidden;}
+.swipe-delete{position:absolute;top:0;right:0;width:72px;height:100%;background:#e5484d;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;}
+.swipe-row{position:relative;width:100%;height:100%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:flex-start;padding:0 12px;transition:transform .3s cubic-bezier(.2,.8,.2,1);font-size:12px;font-weight:700;color:var(--ink);box-sizing:border-box;}
+.swipe-row.open{transform:translateX(-72px);}
+.swipe-hint{font-size:10.5px;color:var(--ink-faint);font-weight:700;background:var(--surface-2);padding:5px 10px;border-radius:999px;border:none;cursor:pointer;}
+
 @media (max-width:620px){
   .controls{flex-direction:column;align-items:stretch;}
   .chips{justify-content:flex-start;}
@@ -930,13 +999,13 @@ footer{
   <div class="hero-content">
     <p class="hero-eyebrow">LIVE WEB DESIGN GLOSSARY</p>
     <h1 class="hero-title">움직여야 <em>이해되는</em><br>웹디자인 용어 사전</h1>
-    <p class="hero-sub">그리드, 패럴랙스, 글래스모피즘, 무한 스크롤까지 — 읽기만 해선 감이 안 오는 28가지 용어를 직접 호버·클릭·스크롤하며 익혀보세요.</p>
+    <p class="hero-sub">그리드, 패럴랙스, 글래스모피즘, 메가 메뉴, 바텀시트까지 — 읽기만 해선 감이 안 오는 34가지 용어를 직접 호버·클릭·스크롤·스와이프하며 익혀보세요.</p>
     <a class="hero-cta" href="#directory">용어 둘러보기 ↓</a>
   </div>
   <div class="hero-marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>HOVER EFFECT</span><span class="dot">·</span><span>PARALLAX SCROLL</span><span class="dot">·</span><span>GLASSMORPHISM</span><span class="dot">·</span><span>DARK MODE</span><span class="dot">·</span><span>INFINITE SCROLL</span><span class="dot">·</span><span>CSS GRID</span><span class="dot">·</span><span>MODAL</span><span class="dot">·</span><span>TOOLTIP</span><span class="dot">·</span><span>SKELETON SCREEN</span><span class="dot">·</span>
-      <span>HOVER EFFECT</span><span class="dot">·</span><span>PARALLAX SCROLL</span><span class="dot">·</span><span>GLASSMORPHISM</span><span class="dot">·</span><span>DARK MODE</span><span class="dot">·</span><span>INFINITE SCROLL</span><span class="dot">·</span><span>CSS GRID</span><span class="dot">·</span><span>MODAL</span><span class="dot">·</span><span>TOOLTIP</span><span class="dot">·</span><span>SKELETON SCREEN</span><span class="dot">·</span>
+      <span>HOVER EFFECT</span><span class="dot">·</span><span>PARALLAX SCROLL</span><span class="dot">·</span><span>GLASSMORPHISM</span><span class="dot">·</span><span>DARK MODE</span><span class="dot">·</span><span>INFINITE SCROLL</span><span class="dot">·</span><span>CSS GRID</span><span class="dot">·</span><span>MEGA MENU</span><span class="dot">·</span><span>BOTTOM SHEET</span><span class="dot">·</span><span>SWIPE ACTIONS</span><span class="dot">·</span><span>MODAL</span><span class="dot">·</span><span>TOOLTIP</span><span class="dot">·</span><span>SKELETON SCREEN</span><span class="dot">·</span>
+      <span>HOVER EFFECT</span><span class="dot">·</span><span>PARALLAX SCROLL</span><span class="dot">·</span><span>GLASSMORPHISM</span><span class="dot">·</span><span>DARK MODE</span><span class="dot">·</span><span>INFINITE SCROLL</span><span class="dot">·</span><span>CSS GRID</span><span class="dot">·</span><span>MEGA MENU</span><span class="dot">·</span><span>BOTTOM SHEET</span><span class="dot">·</span><span>SWIPE ACTIONS</span><span class="dot">·</span><span>MODAL</span><span class="dot">·</span><span>TOOLTIP</span><span class="dot">·</span><span>SKELETON SCREEN</span><span class="dot">·</span>
     </div>
   </div>
   <a class="scroll-cue" href="#directory"><span>용어 보러가기</span><span class="chev">⌄</span></a>
@@ -953,7 +1022,7 @@ footer{
       <input id="searchInput" type="text" placeholder="용어 검색 (예: 그리드, 다크모드, 폼...)">
     </div>
     <div class="chips" id="chipRow">
-      <button class="chip active" data-cat="all">전체 28</button>
+      <button class="chip active" data-cat="all">전체 34</button>
       <button class="chip" data-cat="layout">레이아웃 &amp; 내비게이션</button>
       <button class="chip" data-cat="motion">인터랙션 &amp; 모션</button>
       <button class="chip" data-cat="visual">비주얼 스타일</button>
@@ -963,7 +1032,7 @@ footer{
       <button class="chip" data-cat="feedback">로딩 &amp; 피드백</button>
     </div>
   </div>
-  <p class="result-line" id="resultLine"><b>28개</b>의 용어를 보고 있습니다.</p>
+  <p class="result-line" id="resultLine"><b>34개</b>의 용어를 보고 있습니다.</p>
 
   <div class="legend">
     <div class="legend-item"><span class="legend-badge">HOVER</span> 마우스를 올려보세요</div>
@@ -1049,6 +1118,140 @@ footer{
     </div>
   </article>
 
+  <!-- 햄버거 메뉴 -->
+  <article class="term-card" data-category="layout" data-search="햄버거 메뉴 hamburger menu 모바일 내비게이션">
+    <div class="stage" style="padding:0;"><span class="stage-badge">CLICK</span>
+      <div class="ham-stage">
+        <div class="ham-bg"></div>
+        <button class="ham-btn" id="hamBtn"><span></span><span></span><span></span></button>
+        <div class="ham-panel" id="hamPanel">
+          <a href="#">홈</a><a href="#">소개</a><a href="#">연락처</a>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span>
+      <h3>햄버거 메뉴<span class="en">Hamburger Menu</span></h3>
+      <p class="desc">세 줄 아이콘을 눌러 숨겨진 내비게이션 메뉴를 열고 닫는 패턴입니다. 클릭 시 아이콘이 X자로 모핑되어 "닫기" 상태임을 명확히 알려줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 화면이 좁은 모바일 환경에서 많은 메뉴 항목을 공간 효율적으로 숨겨둘 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 메가 메뉴 -->
+  <article class="term-card" data-category="layout" data-search="메가 메뉴 mega menu 대형 드롭다운 카테고리">
+    <div class="stage"><span class="stage-badge">HOVER</span>
+      <div class="mega-wrap">
+        <div class="mega-trigger">카테고리 ▾</div>
+        <div class="mega-panel">
+          <div class="mega-col">
+            <h5>의류</h5>
+            <a href="#">상의</a><a href="#">하의</a><a href="#">아우터</a>
+          </div>
+          <div class="mega-col">
+            <h5>신발</h5>
+            <a href="#">스니커즈</a><a href="#">구두</a>
+          </div>
+          <div class="mega-col">
+            <h5>액세서리</h5>
+            <a href="#">가방</a><a href="#">모자</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span>
+      <h3>메가 메뉴<span class="en">Mega Menu</span></h3>
+      <p class="desc">내비게이션 항목에 마우스를 올리면 여러 카테고리와 링크를 한 번에 보여주는 넓은 드롭다운 패널입니다. 일반 드롭다운보다 훨씬 많은 정보를 한 화면에서 탐색할 수 있게 해줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 쇼핑몰의 "카테고리"처럼 하위 메뉴가 아주 많은 내비게이션에서 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 하단 탭바 -->
+  <article class="term-card" data-category="layout" data-search="하단 탭바 bottom navigation tab bar 모바일 내비게이션">
+    <div class="stage" style="padding:0;"><span class="stage-badge">CLICK</span>
+      <div class="bn-wrap" id="bnWrap">
+        <div class="bn-screen" id="bnScreen">홈 화면</div>
+        <div class="bottomnav">
+          <button class="bn-item active" data-label="홈 화면">
+            <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+            <span>홈</span>
+          </button>
+          <button class="bn-item" data-label="검색 화면">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>검색</span>
+          </button>
+          <button class="bn-item" data-label="찜 목록">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.5 7.8 2.8 4 6.5 4c2 0 3.6 1.1 4.5 2.7C11.9 5.1 13.5 4 15.5 4 19.2 4 21.5 7.8 20 11.7 19.5 16.3 12 21 12 21z"/></svg>
+            <span>찜</span>
+          </button>
+          <button class="bn-item" data-label="마이페이지">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+            <span>마이</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span>
+      <h3>하단 탭바<span class="en">Bottom Navigation</span></h3>
+      <p class="desc">화면 하단에 고정된 아이콘 탭 모음으로, 앱의 최상위 섹션 사이를 한 번의 탭으로 전환하는 내비게이션입니다. 엄지손가락이 닿기 쉬운 위치에 있어 모바일 앱에서 특히 많이 쓰입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 쇼핑 앱처럼 3~5개의 핵심 섹션을 항상 노출해 빠르게 오가야 하는 모바일 앱에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 브레드크럼 -->
+  <article class="term-card" data-category="layout" data-search="브레드크럼 breadcrumb 경로 내비게이션 계층">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="crumb-wrap">
+        <div class="crumb-row" id="crumbRow">
+          <button class="crumb-link" data-page="홈">홈</button><span class="sep">›</span>
+          <button class="crumb-link" data-page="전자제품">전자제품</button><span class="sep">›</span>
+          <button class="crumb-link" data-page="노트북">노트북</button><span class="sep">›</span>
+          <span class="current">15인치</span>
+        </div>
+        <p class="crumb-page" id="crumbPage">현재 페이지: 15인치 노트북</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span>
+      <h3>브레드크럼<span class="en">Breadcrumb</span></h3>
+      <p class="desc">지금 보고 있는 페이지가 전체 사이트 구조에서 어디에 있는지 계층 경로로 보여주는 내비게이션입니다. 클릭하면 상위 단계로 바로 이동할 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 쇼핑몰 카테고리처럼 계층 구조가 깊은 사이트에서 현재 위치를 알려주고 상위로 쉽게 돌아가게 할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 사이드바 내비게이션 -->
+  <article class="term-card" data-category="layout" data-search="사이드바 내비게이션 sidebar navigation 접기 관리자 메뉴">
+    <div class="stage" style="padding:0;"><span class="stage-badge">CLICK</span>
+      <div class="sidebar-demo">
+        <div class="sidebar-nav" id="sidebarNav">
+          <button class="sb-toggle" id="sbToggle">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <button class="sb-item active" data-label="대시보드">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <span class="sb-label">대시보드</span>
+          </button>
+          <button class="sb-item" data-label="주문 관리">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v4H3z"/><path d="M5 7v13h14V7"/></svg>
+            <span class="sb-label">주문 관리</span>
+          </button>
+          <button class="sb-item" data-label="설정">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="7" cy="18" r="2" fill="currentColor" stroke="none"/></svg>
+            <span class="sb-label">설정</span>
+          </button>
+        </div>
+        <div class="sidebar-main" id="sidebarMain">대시보드 화면</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span>
+      <h3>사이드바 내비게이션<span class="en">Sidebar Navigation</span></h3>
+      <p class="desc">화면 한쪽에 세로로 고정된 메뉴 목록입니다. 현재 선택된 항목을 강조해서 보여주고, 필요하면 아이콘만 남도록 접을 수도 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 관리자 대시보드, 설정 화면처럼 메뉴 항목 수가 많고 한 메뉴에 오래 머무는 화면에 사용합니다.</p>
+    </div>
+  </article>
+
   <!-- 호버 이펙트 -->
   <article class="term-card" data-category="motion" data-search="호버 이펙트 hover effect 마우스 올리면 반응">
     <div class="stage"><span class="stage-badge">HOVER</span>
@@ -1126,6 +1329,25 @@ footer{
       <h3>스크롤 리빌<span class="en">Scroll Reveal</span></h3>
       <p class="desc">스크롤로 요소가 화면에 들어오는 순간 서서히 나타나는 효과입니다. Intersection Observer로 요소의 가시성을 감지해 등장 시점을 제어합니다.</p>
       <p class="usage"><b>실무 활용 —</b> 긴 랜딩 페이지에서 섹션이 전환될 때마다 시선을 다음 콘텐츠로 자연스럽게 이끌 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 스와이프 액션 -->
+  <article class="term-card" data-category="motion" data-search="스와이프 액션 swipe to delete 밀어서 삭제 리스트 제스처">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="swipe-demo">
+        <div class="swipe-wrap">
+          <button class="swipe-delete" id="swipeDeleteBtn">삭제</button>
+          <div class="swipe-row" id="swipeRow">장보기 알림</div>
+        </div>
+        <button class="swipe-hint" id="swipeHintBtn">← 밀어보기</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span>
+      <h3>스와이프 액션<span class="en">Swipe Actions</span></h3>
+      <p class="desc">리스트 항목을 옆으로 밀면 숨겨져 있던 삭제·보관 같은 보조 액션 버튼이 드러나는 모바일 제스처 패턴입니다. 평소엔 숨어 있어 화면을 깔끔하게 유지하면서도 빠르게 접근할 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 메일함, 할 일 목록, 채팅 목록처럼 각 항목에 "삭제"나 "보관" 같은 2차 액션이 필요한 리스트에 사용합니다.</p>
     </div>
   </article>
 
@@ -1355,6 +1577,29 @@ footer{
     </div>
   </article>
 
+  <!-- 바텀시트 -->
+  <article class="term-card" data-category="popup" data-search="바텀시트 bottom sheet 하단 슬라이드 패널 모바일">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="sheet-stage">
+        <button class="sheet-trigger" id="sheetBtn">공유하기</button>
+        <div class="sheet-overlay" id="sheetOverlay">
+          <div class="sheet-panel">
+            <div class="sheet-handle"></div>
+            <div class="sheet-opt">링크 복사</div>
+            <div class="sheet-opt">카카오톡 공유</div>
+            <div class="sheet-opt">인스타그램 스토리</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span>
+      <h3>바텀시트<span class="en">Bottom Sheet</span></h3>
+      <p class="desc">화면 하단에서 위로 슬라이드되어 올라오는 패널입니다. 모달과 비슷하지만 엄지손가락으로 쉽게 닫을 수 있는 하단 위치 덕분에 모바일에서 더 자연스럽게 느껴집니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 공유하기 옵션, 정렬·필터 선택처럼 몇 가지 선택지를 모바일 화면 하단에서 빠르게 고르게 할 때 사용합니다.</p>
+    </div>
+  </article>
+
   <!-- 플로팅 레이블 -->
   <article class="term-card" data-category="form" data-search="플로팅 레이블 floating label input 입력 폼">
     <div class="stage"><span class="stage-badge">CLICK</span>
@@ -1505,7 +1750,7 @@ footer{
 </div>
 </main>
 
-<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 28개 용어 수록</footer>
+<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 34개 용어 수록</footer>
 
 <script>
 (function(){
@@ -1822,6 +2067,74 @@ footer{
       if(!e.target.closest('.combo-field')){
         comboList.classList.remove('show');
       }
+    });
+  }
+
+  /* ---------- 하단 탭바 ---------- */
+  var bnWrap = document.getElementById('bnWrap');
+  if(bnWrap){
+    var bnScreen = document.getElementById('bnScreen');
+    bnWrap.querySelectorAll('.bn-item').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        bnWrap.querySelectorAll('.bn-item').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        bnScreen.textContent = btn.dataset.label;
+      });
+    });
+  }
+
+  /* ---------- 브레드크럼 ---------- */
+  var crumbRow = document.getElementById('crumbRow');
+  if(crumbRow){
+    var crumbPage = document.getElementById('crumbPage');
+    crumbRow.addEventListener('click', function(e){
+      var btn = e.target.closest('.crumb-link');
+      if(!btn) return;
+      crumbPage.textContent = '현재 페이지: ' + btn.dataset.page;
+    });
+  }
+
+  /* ---------- 사이드바 내비게이션 ---------- */
+  var sidebarNav = document.getElementById('sidebarNav');
+  if(sidebarNav){
+    var sidebarMain = document.getElementById('sidebarMain');
+    document.getElementById('sbToggle').addEventListener('click', function(){
+      sidebarNav.classList.toggle('collapsed');
+    });
+    sidebarNav.querySelectorAll('.sb-item').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        sidebarNav.querySelectorAll('.sb-item').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        sidebarMain.textContent = btn.dataset.label + ' 화면';
+      });
+    });
+  }
+
+  /* ---------- 바텀시트 ---------- */
+  var sheetBtn = document.getElementById('sheetBtn');
+  if(sheetBtn){
+    var sheetOverlay = document.getElementById('sheetOverlay');
+    sheetBtn.addEventListener('click', function(){ sheetOverlay.classList.add('open'); });
+    sheetOverlay.addEventListener('click', function(e){
+      if(e.target === sheetOverlay) sheetOverlay.classList.remove('open');
+    });
+    sheetOverlay.querySelectorAll('.sheet-opt').forEach(function(opt){
+      opt.addEventListener('click', function(){ sheetOverlay.classList.remove('open'); });
+    });
+  }
+
+  /* ---------- 스와이프 액션 ---------- */
+  var swipeRow = document.getElementById('swipeRow');
+  if(swipeRow){
+    var swipeHintBtn = document.getElementById('swipeHintBtn');
+    var swipeDeleteBtn = document.getElementById('swipeDeleteBtn');
+    swipeHintBtn.addEventListener('click', function(){
+      var open = swipeRow.classList.toggle('open');
+      swipeHintBtn.textContent = open ? '→ 되돌리기' : '← 밀어보기';
+    });
+    swipeDeleteBtn.addEventListener('click', function(){
+      swipeRow.classList.remove('open');
+      swipeHintBtn.textContent = '← 밀어보기';
     });
   }
 
