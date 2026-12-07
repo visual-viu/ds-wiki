@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹디자인 용어 사전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens =====
+   Layout idea: full-bleed animated hero, then a sticky-feel directory
+   (search/filter) over a responsive card grid; each card = bounded
+   live-demo stage + term explanation. */
+:root{
+  --bg:#f5f2ec;
+  --surface:#ffffff;
+  --surface-2:#ede8df;
+  --stage:#eee9e0;
+  --ink:#1c1a22;
+  --ink-soft:#64606f;
+  --ink-faint:#938f9c;
+  --border:rgba(28,26,34,0.1);
+  --accent:#ff3864;
+  --accent-ink:#fff8f4;
+  --cat-motion:#ff3864;
+  --cat-visual:#7c5cff;
+  --cat-component:#009a8d;
+  --cat-feedback:#d98a00;
+  --cat-layout:#2f6fed;
+  --cat-popup:#c2348e;
+  --cat-form:#4d7c0f;
+  --shadow-sm:0 2px 10px -4px rgba(28,26,34,0.15);
+  --shadow-lg:0 20px 44px -18px rgba(28,26,34,0.28);
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:9px;
+  --font-display:'Gothic A1',sans-serif;
+  --font-body:'Noto Sans KR',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15131c;
+    --surface:#1e1c27;
+    --surface-2:#262432;
+    --stage:#211f2b;
+    --ink:#f2eff8;
+    --ink-soft:#ada8ba;
+    --ink-faint:#746f82;
+    --border:rgba(255,255,255,0.1);
+    --accent:#ff5c82;
+    --accent-ink:#1a0d12;
+    --cat-motion:#ff5c82;
+    --cat-visual:#a78bfa;
+    --cat-component:#2dd4bf;
+    --cat-feedback:#fbbf24;
+    --cat-layout:#6fa0ff;
+    --cat-popup:#e879c2;
+    --cat-form:#86c232;
+    --shadow-sm:0 2px 10px -4px rgba(0,0,0,0.5);
+    --shadow-lg:0 20px 44px -18px rgba(0,0,0,0.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15131c;
+  --surface:#1e1c27;
+  --surface-2:#262432;
+  --stage:#211f2b;
+  --ink:#f2eff8;
+  --ink-soft:#ada8ba;
+  --ink-faint:#746f82;
+  --border:rgba(255,255,255,0.1);
+  --accent:#ff5c82;
+  --accent-ink:#1a0d12;
+  --cat-motion:#ff5c82;
+  --cat-visual:#a78bfa;
+  --cat-component:#2dd4bf;
+  --cat-feedback:#fbbf24;
+  --cat-layout:#6fa0ff;
+  --cat-popup:#e879c2;
+  --cat-form:#86c232;
+  --shadow-sm:0 2px 10px -4px rgba(0,0,0,0.5);
+  --shadow-lg:0 20px 44px -18px rgba(0,0,0,0.7);
+  color-scheme: dark;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+a{color:inherit;}
+button{font-family:inherit;}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px;}
+
+/* ---- Hero (full screen intro) ---- */
+.hero{
+  position:relative;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  padding:60px 20px 120px;
+  background:linear-gradient(160deg,#120f1c,#1d1830 55%,#2a1f3d);
+  color:#fdfbff;
+}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:1;}
+.hero-orb.o1{width:420px;height:420px;background:#ff3864;top:-140px;left:-100px;animation:heroFloat1 14s ease-in-out infinite;}
+.hero-orb.o2{width:380px;height:380px;background:#5ad1ff;bottom:-160px;right:-80px;animation:heroFloat2 16s ease-in-out infinite;}
+.hero-orb.o3{width:300px;height:300px;background:#7c5cff;bottom:12%;left:6%;animation:heroFloat1 11s ease-in-out infinite reverse;}
+.hero-orb.o4{width:220px;height:220px;background:#ffd166;top:18%;right:12%;animation:heroFloat2 13s ease-in-out infinite reverse;}
+@keyframes heroFloat1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(40px,30px) scale(1.08);}}
+@keyframes heroFloat2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-36px,-26px) scale(1.05);}}
+
+.hero-content{position:relative;z-index:3;max-width:760px;}
+.hero-eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:#ff8aa6;margin:0 0 18px;text-transform:uppercase;}
+.hero-title{font-family:var(--font-display);font-weight:900;font-size:clamp(36px,7vw,76px);line-height:1.1;margin:0 0 20px;text-wrap:balance;}
+.hero-title em{font-style:normal;background:linear-gradient(90deg,#ff8aa6,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-sub{font-size:17px;color:rgba(253,251,255,0.78);max-width:540px;margin:0 auto 32px;}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:#171521;font-weight:800;font-size:14px;
+  padding:14px 28px;border-radius:999px;text-decoration:none;
+  transition:transform .2s, box-shadow .2s;
+  box-shadow:0 18px 30px -14px rgba(0,0,0,.5);
+}
+.hero-cta:hover{transform:translateY(-4px);box-shadow:0 22px 36px -12px rgba(0,0,0,.6);}
+
+.hero-marquee{
+  position:absolute;bottom:70px;left:0;right:0;z-index:2;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+}
+.marquee-track{
+  display:flex;width:max-content;gap:28px;
+  animation:marquee 26s linear infinite;
+  font-family:var(--font-display);font-weight:700;font-size:14px;
+  color:rgba(253,251,255,0.5);letter-spacing:.04em;
+  white-space:nowrap;
+}
+.marquee-track .dot{color:#ff8aa6;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+.scroll-cue{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  z-index:3;color:rgba(253,251,255,0.65);font-size:12px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  text-decoration:none;
+}
+.scroll-cue .chev{animation:chevBounce 1.6s ease-in-out infinite;font-size:16px;}
+@keyframes chevBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+/* ---- Header / directory controls ---- */
+header.top{
+  padding:48px 20px 28px;
+  max-width:1180px;
+  margin:0 auto;
+}
+.eyebrow{
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--accent);
+  margin:0 0 10px;
+}
+h1.site-title{
+  font-family:var(--font-display);
+  font-weight:900;
+  font-size:clamp(28px,4.2vw,44px);
+  margin:0 0 14px;
+  letter-spacing:-0.01em;
+  text-wrap:balance;
+}
+p.site-sub{
+  margin:0 0 28px;
+  max-width:640px;
+  color:var(--ink-soft);
+  font-size:16px;
+}
+p.site-sub strong{color:var(--ink);}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+  margin-bottom:16px;
+}
+.search-box{
+  position:relative;
+  flex:1 1 240px;
+  min-width:220px;
+}
+.search-box input{
+  width:100%;
+  padding:12px 16px 12px 40px;
+  border-radius:var(--radius-md);
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:15px;
+  font-family:var(--font-body);
+  outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.search-box input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.search-box svg{
+  position:absolute;
+  left:13px;
+  top:50%;
+  transform:translateY(-50%);
+  width:16px;
+  height:16px;
+  stroke:var(--ink-faint);
+  pointer-events:none;
+}
+.chips{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.chip{
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink-soft);
+  padding:9px 16px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .15s;
+  white-space:nowrap;
+}
+.chip:hover{border-color:var(--accent);color:var(--ink);}
+.chip.active{
+  background:var(--ink);
+  color:var(--bg);
+  border-color:var(--ink);
+}
+.result-line{
+  font-size:13px;
+  color:var(--ink-faint);
+  margin:4px 0 0;
+}
+.result-line b{color:var(--ink);font-weight:700;}
+
+/* ---- Legend ---- */
+.legend{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  margin:18px 0 0;
+  padding:14px 18px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+}
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.legend-badge{
+  display:inline-flex;
+  align-items:center;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:10.5px;
+  letter-spacing:.04em;
+  padding:3px 7px;
+  border-radius:6px;
+  background:var(--surface-2);
+  color:var(--ink);
+}
+
+/* ---- Grid ---- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:26px;
+  margin-top:30px;
+}
+.term-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  transition:box-shadow .2s, transform .2s;
+}
+.term-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+.term-card.hidden{display:none;}
+
+.stage{
+  position:relative;
+  height:176px;
+  background:var(--stage);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.stage-badge{
+  position:absolute;
+  top:10px;
+  left:10px;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:10px;
+  letter-spacing:.05em;
+  padding:4px 8px;
+  border-radius:6px;
+  background:rgba(0,0,0,0.55);
+  color:#fff;
+  z-index:5;
+  backdrop-filter:blur(3px);
+}
+
+.card-body{
+  padding:20px 22px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+}
+.cat-tag{
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.03em;
+  width:fit-content;
+  padding:3px 9px;
+  border-radius:6px;
+}
+.cat-tag[data-cat="motion"]{color:var(--cat-motion);background:color-mix(in srgb, var(--cat-motion) 14%, transparent);}
+.cat-tag[data-cat="visual"]{color:var(--cat-visual);background:color-mix(in srgb, var(--cat-visual) 14%, transparent);}
+.cat-tag[data-cat="component"]{color:var(--cat-component);background:color-mix(in srgb, var(--cat-component) 14%, transparent);}
+.cat-tag[data-cat="feedback"]{color:var(--cat-feedback);background:color-mix(in srgb, var(--cat-feedback) 16%, transparent);}
+.cat-tag[data-cat="layout"]{color:var(--cat-layout);background:color-mix(in srgb, var(--cat-layout) 14%, transparent);}
+.cat-tag[data-cat="popup"]{color:var(--cat-popup);background:color-mix(in srgb, var(--cat-popup) 14%, transparent);}
+.cat-tag[data-cat="form"]{color:var(--cat-form);background:color-mix(in srgb, var(--cat-form) 14%, transparent);}
+
+.term-card h3{
+  font-family:var(--font-display);
+  font-size:19px;
+  font-weight:800;
+  margin:2px 0 0;
+  letter-spacing:-0.01em;
+}
+.term-card h3 .en{
+  font-family:var(--font-body);
+  font-weight:500;
+  font-size:13px;
+  color:var(--ink-faint);
+  margin-left:6px;
+}
+.term-card .desc{
+  font-size:14px;
+  color:var(--ink-soft);
+  margin:0;
+}
+.term-card .usage{
+  font-size:13px;
+  color:var(--ink-faint);
+  margin:6px 0 0;
+  padding-top:10px;
+  border-top:1px dashed var(--border);
+}
+.term-card .usage b{color:var(--ink-soft);font-weight:700;}
+
+footer{
+  text-align:center;
+  color:var(--ink-faint);
+  font-size:13px;
+  padding:40px 20px 10px;
+}
+
+/* =========================================================
+   DEMO — 호버 이펙트
+   ========================================================= */
+.demo-hover-btn{
+  padding:13px 26px;
+  border-radius:999px;
+  border:none;
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:700;
+  font-size:14px;
+  box-shadow:0 2px 0 var(--border);
+  cursor:pointer;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, background .22s, color .22s;
+}
+.demo-hover-btn:hover{
+  transform:translateY(-6px) scale(1.04);
+  background:var(--accent);
+  color:var(--accent-ink);
+  box-shadow:0 16px 24px -10px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* =========================================================
+   DEMO — 마이크로 인터랙션 (좋아요)
+   ========================================================= */
+.demo-like{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.like-btn{
+  position:relative;
+  width:56px;height:56px;
+  border-radius:50%;
+  border:none;
+  background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+}
+.like-btn svg{width:26px;height:26px;transition:transform .35s cubic-bezier(.17,.89,.32,1.49);}
+.like-btn path{fill:none;stroke:var(--ink-faint);stroke-width:2;transition:fill .2s,stroke .2s;}
+.like-btn.liked path{fill:var(--accent);stroke:var(--accent);}
+.like-btn.liked svg{transform:scale(1.25);}
+.like-count{font-size:13px;color:var(--ink-soft);font-weight:600;}
+.burst{position:absolute;inset:0;pointer-events:none;}
+.burst span{
+  position:absolute;top:50%;left:50%;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--accent);
+  opacity:0;
+}
+.burst.go span{animation:burstfly .6s ease-out forwards;}
+.burst span:nth-child(1){--a:0deg;}
+.burst span:nth-child(2){--a:45deg;}
+.burst span:nth-child(3){--a:90deg;}
+.burst span:nth-child(4){--a:135deg;}
+.burst span:nth-child(5){--a:180deg;}
+.burst span:nth-child(6){--a:225deg;}
+.burst span:nth-child(7){--a:270deg;}
+.burst span:nth-child(8){--a:315deg;}
+@keyframes burstfly{
+  0%{opacity:1;transform:rotate(var(--a)) translateX(0) scale(1);}
+  100%{opacity:0;transform:rotate(var(--a)) translateX(32px) scale(.3);}
+}
+
+/* =========================================================
+   DEMO — 패럴랙스 스크롤
+   ========================================================= */
+.parallax-scroll{
+  width:100%;height:100%;overflow-y:auto;position:relative;
+  scrollbar-width:thin;
+}
+.parallax-inner{height:420px;position:relative;}
+.pl-layer{position:absolute;left:0;right:0;will-change:transform;}
+.pl-sky{top:0;height:420px;background:linear-gradient(180deg,#9bd8ff,#eaf7ff);}
+.pl-sun{position:absolute;top:30px;right:40px;width:38px;height:38px;border-radius:50%;background:#ffd166;box-shadow:0 0 30px 6px rgba(255,209,102,.7);}
+.pl-hill-back{top:120px;height:300px;background:#7fb88f;border-radius:50% 50% 0 0 / 60px 60px 0 0;opacity:.75;}
+.pl-hill-front{top:180px;height:260px;background:#4e8a5f;border-radius:50% 50% 0 0/50px 50px 0 0;}
+.pl-tree{position:absolute;bottom:40px;width:10px;height:46px;background:#3c5e2f;border-radius:3px;}
+.pl-hint{
+  position:absolute;bottom:8px;right:10px;z-index:4;
+  font-size:11px;color:var(--ink-faint);
+  background:var(--surface);padding:3px 8px;border-radius:6px;
+  display:flex;align-items:center;gap:4px;
+}
+
+/* =========================================================
+   DEMO — 스크롤 리빌
+   ========================================================= */
+.reveal-scroll{width:100%;height:100%;overflow-y:auto;}
+.reveal-pad{padding:14px 16px 150px;display:flex;flex-direction:column;gap:12px;}
+.reveal-item{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:13px;
+  font-weight:600;
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.reveal-item.visible{opacity:1;transform:translateY(0);}
+
+/* =========================================================
+   DEMO — 글래스모피즘
+   ========================================================= */
+.glass-stage{position:relative;width:100%;height:100%;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(6px);opacity:.85;}
+.blob.b1{width:120px;height:120px;background:#ff6fa5;top:-20px;left:-10px;animation:floatA 7s ease-in-out infinite;}
+.blob.b2{width:110px;height:110px;background:#5ad1ff;bottom:-30px;right:-10px;animation:floatB 8s ease-in-out infinite;}
+.blob.b3{width:90px;height:90px;background:#ffd166;bottom:10px;left:40px;animation:floatA 6s ease-in-out infinite reverse;}
+@keyframes floatA{0%,100%{transform:translate(0,0);}50%{transform:translate(18px,14px);}}
+@keyframes floatB{0%,100%{transform:translate(0,0);}50%{transform:translate(-16px,-12px);}}
+.glass-card{
+  position:relative;z-index:3;
+  width:150px;padding:16px;
+  background:rgba(255,255,255,0.22);
+  border:1px solid rgba(255,255,255,0.4);
+  border-radius:14px;
+  backdrop-filter:blur(10px) saturate(140%);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);
+  box-shadow:0 8px 32px rgba(0,0,0,0.18);
+  color:#fff;
+  text-align:center;
+}
+.glass-card .gc-title{font-weight:800;font-size:13px;margin-bottom:4px;}
+.glass-card .gc-sub{font-size:11px;opacity:.85;}
+
+/* =========================================================
+   DEMO — 뉴모피즘
+   ========================================================= */
+.neu-stage{width:100%;height:100%;background:#e3e6ea;display:flex;align-items:center;justify-content:center;}
+.neu-btn{
+  width:88px;height:88px;border-radius:24px;border:none;
+  background:#e3e6ea;
+  box-shadow:8px 8px 16px #b9bcc0, -8px -8px 16px #ffffff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:800;font-size:12px;color:#4a4d52;
+  cursor:pointer;
+  transition:box-shadow .15s;
+}
+.neu-btn.pressed{
+  box-shadow:inset 6px 6px 12px #b9bcc0, inset -6px -6px 12px #ffffff;
+}
+
+/* =========================================================
+   DEMO — 그라데이션 메시
+   ========================================================= */
+.mesh-stage{
+  width:100%;height:100%;
+  background:linear-gradient(120deg,#ff6fa5,#7c5cff,#5ad1ff,#ffd166);
+  background-size:300% 300%;
+  animation:meshmove 9s ease infinite;
+  display:flex;align-items:center;justify-content:center;
+}
+@keyframes meshmove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+.mesh-label{
+  font-family:var(--font-display);font-weight:900;font-size:22px;color:#fff;
+  text-shadow:0 2px 12px rgba(0,0,0,.25);
+  letter-spacing:.02em;
+}
+
+/* =========================================================
+   DEMO — 3D 틸트 카드
+   ========================================================= */
+.tilt-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:600px;}
+.tilt-card{
+  width:140px;height:120px;border-radius:14px;
+  background:linear-gradient(145deg,#2b2740,#171521);
+  position:relative;overflow:hidden;
+  transform:rotateX(0) rotateY(0);
+  transition:transform .12s ease-out;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 30px -10px rgba(0,0,0,.4);
+}
+.tilt-shine{
+  position:absolute;inset:-40%;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.35), transparent 60%);
+  transform:translate(var(--mx,0px),var(--my,0px));
+  pointer-events:none;
+}
+.tilt-txt{color:#fff;font-family:var(--font-display);font-weight:800;font-size:13px;position:relative;z-index:2;}
+
+/* =========================================================
+   DEMO — 아코디언
+   ========================================================= */
+.acc{width:92%;display:flex;flex-direction:column;gap:6px;}
+.acc-item{background:var(--surface);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+.acc-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 12px;cursor:pointer;font-size:12.5px;font-weight:700;
+}
+.acc-head .plus{transition:transform .25s;color:var(--ink-faint);}
+.acc-item.open .plus{transform:rotate(45deg);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+.acc-item.open .acc-body{max-height:60px;}
+.acc-body p{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--ink-soft);}
+
+/* =========================================================
+   DEMO — 탭
+   ========================================================= */
+.tabs-demo{width:88%;display:flex;flex-direction:column;gap:10px;align-items:center;}
+.tab-row{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:999px;}
+.tab-btn{
+  border:none;background:transparent;padding:6px 14px;border-radius:999px;
+  font-size:12px;font-weight:700;color:var(--ink-faint);cursor:pointer;
+}
+.tab-btn.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);}
+.tab-panel{display:none;font-size:12px;color:var(--ink-soft);text-align:center;min-height:30px;}
+.tab-panel.active{display:block;}
+
+/* =========================================================
+   DEMO — 토글 스위치
+   ========================================================= */
+.toggle-demo{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.switch{
+  width:56px;height:30px;border-radius:999px;background:var(--surface-2);
+  position:relative;cursor:pointer;border:1px solid var(--border);
+  transition:background .25s;
+}
+.switch .thumb{
+  position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:#fff;box-shadow:var(--shadow-sm);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1);
+}
+.switch.on{background:var(--accent);}
+.switch.on .thumb{transform:translateX(24px);}
+.switch-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);}
+
+/* =========================================================
+   DEMO — 햄버거 메뉴
+   ========================================================= */
+.ham-stage{position:relative;width:100%;height:100%;overflow:hidden;}
+.ham-btn{
+  position:absolute;top:14px;left:14px;z-index:6;
+  width:38px;height:38px;border-radius:10px;border:none;background:var(--surface);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  cursor:pointer;box-shadow:var(--shadow-sm);
+}
+.ham-btn span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s,opacity .3s;}
+.ham-btn.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.ham-btn.active span:nth-child(2){opacity:0;}
+.ham-btn.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.ham-panel{
+  position:absolute;top:0;right:0;height:100%;width:62%;
+  background:var(--surface);border-left:1px solid var(--border);
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;gap:14px;align-items:flex-start;
+  padding:60px 20px;z-index:5;
+}
+.ham-panel.open{transform:translateX(0);}
+.ham-panel a{font-size:13px;font-weight:700;color:var(--ink-soft);text-decoration:none;}
+.ham-bg{position:absolute;inset:0;background:var(--surface-2);}
+
+/* =========================================================
+   DEMO — 그리드 레이아웃
+   ========================================================= */
+.grid-demo-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:88%;}
+.grid-demo{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:16px;gap:6px;width:100%;}
+.g-cell{border-radius:6px;transition:grid-column .35s, grid-row .35s;}
+.grid-shuffle{border:1px solid var(--border);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;color:var(--ink-soft);}
+
+/* =========================================================
+   DEMO — 무한 스크롤
+   ========================================================= */
+.infinite-scroll{width:100%;height:100%;overflow-y:auto;}
+.infinite-list{display:flex;flex-direction:column;gap:8px;padding:14px 16px 20px;}
+.inf-item{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12.5px;font-weight:600;}
+.inf-loading{text-align:center;font-size:11px;color:var(--ink-faint);padding:8px 0;}
+
+/* =========================================================
+   DEMO — 다크모드 토글
+   ========================================================= */
+.mini-app{
+  --m-bg:#f3f1ec; --m-surface:#ffffff; --m-soft:#9b96a6; --m-border:rgba(0,0,0,.08);
+  width:84%;height:84%;border-radius:14px;background:var(--m-bg);
+  border:1px solid var(--m-border);overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:background .35s;
+  box-shadow:var(--shadow-sm);
+}
+.mini-app.dark{--m-bg:#1c1a24;--m-surface:#262432;--m-soft:#7a7588;--m-border:rgba(255,255,255,.08);}
+.mini-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid var(--m-border);}
+.mini-dot{width:7px;height:7px;border-radius:50%;background:var(--m-soft);opacity:.5;}
+.mini-toggle{margin-left:auto;width:26px;height:26px;border-radius:50%;border:none;background:var(--m-surface);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;}
+.mini-toggle svg{position:absolute;width:14px;height:14px;fill:none;stroke:var(--cat-feedback);stroke-width:2;transition:opacity .3s, transform .3s;}
+.mini-toggle .icon-moon{fill:var(--cat-layout);stroke:none;opacity:0;transform:rotate(-40deg) scale(.6);}
+.mini-app.dark .icon-sun{opacity:0;transform:rotate(40deg) scale(.6);}
+.mini-app.dark .icon-moon{opacity:1;transform:rotate(0) scale(1);}
+.mini-body{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;}
+.mini-line{height:8px;border-radius:5px;background:var(--m-soft);opacity:.35;}
+.mini-line.w1{width:70%;}
+.mini-line.w2{width:45%;}
+.mini-card{margin-top:6px;flex:1;border-radius:9px;background:var(--m-surface);border:1px solid var(--m-border);}
+
+/* =========================================================
+   DEMO — 툴팁
+   ========================================================= */
+.tooltip-demo{display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
+.tip-trigger{position:relative;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+.tip-trigger svg{width:16px;height:16px;fill:none;stroke:var(--cat-popup);stroke-width:2;}
+.tooltip-bubble{
+  position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);
+  background:var(--ink);color:var(--bg);font-size:11.5px;font-weight:600;
+  padding:7px 11px;border-radius:8px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;
+}
+.tooltip-bubble::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--ink);}
+.tip-trigger:hover .tooltip-bubble,.tip-trigger:focus-visible .tooltip-bubble{opacity:1;transform:translate(-50%,0);}
+
+/* =========================================================
+   DEMO — 팝오버 / 드롭다운
+   ========================================================= */
+.popover-demo{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;}
+.pop-trigger{padding:9px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);}
+.pop-menu{
+  position:absolute;top:44px;left:50%;transform:translate(-50%,-6px);
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  box-shadow:var(--shadow-lg);min-width:130px;padding:6px;
+  display:flex;flex-direction:column;gap:2px;
+  opacity:0;pointer-events:none;transition:opacity .18s, transform .18s;
+  z-index:6;
+}
+.pop-menu.open{opacity:1;pointer-events:auto;transform:translate(-50%,0);}
+.pop-item{border:none;background:transparent;text-align:left;padding:7px 10px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+.pop-item:hover{background:var(--surface-2);color:var(--ink);}
+.pop-item.danger{color:#e5484d;}
+.pop-result{font-size:11.5px;color:var(--ink-faint);}
+
+/* =========================================================
+   DEMO — 캐러셀
+   ========================================================= */
+.carousel-demo{position:relative;width:100%;height:100%;}
+.carousel-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.carousel-track::-webkit-scrollbar{display:none;}
+.car-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-display);font-weight:900;font-size:40px;}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:none;background:rgba(0,0,0,0.4);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:4;}
+.car-btn.prev{left:8px;}
+.car-btn.next{right:8px;}
+.car-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:4;}
+.car-dots .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;}
+.car-dots .dot.active{background:#fff;width:16px;border-radius:4px;}
+
+/* =========================================================
+   DEMO — 플로팅 레이블
+   ========================================================= */
+.float-field{position:relative;width:80%;}
+.float-field input{
+  width:100%;padding:16px 12px 8px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--ink);font-size:14px;font-family:var(--font-body);outline:none;
+  transition:border-color .2s;
+}
+.float-field input:focus{border-color:var(--cat-form);}
+.float-field label{
+  position:absolute;left:13px;top:16px;font-size:14px;color:var(--ink-faint);
+  pointer-events:none;transition:all .18s ease;background:transparent;
+}
+.float-field input:focus + label,
+.float-field input:not(:placeholder-shown) + label{
+  top:4px;font-size:10.5px;font-weight:700;color:var(--cat-form);
+}
+
+/* =========================================================
+   DEMO — 인라인 유효성 검사
+   ========================================================= */
+.validate-field{width:82%;}
+.validate-field input{width:100%;padding:11px 13px;border-radius:10px;border:2px solid var(--border);background:var(--surface);color:var(--ink);font-size:13.5px;outline:none;transition:border-color .2s;}
+.validate-field.valid input{border-color:#2fb380;}
+.validate-field.invalid input{border-color:#e5484d;}
+.val-msg{font-size:11.5px;color:var(--ink-faint);margin:6px 2px 0;}
+.validate-field.valid .val-msg{color:#2fb380;}
+.validate-field.invalid .val-msg{color:#e5484d;}
+
+/* =========================================================
+   DEMO — 멀티스텝 폼 / 스테퍼
+   ========================================================= */
+.stepper-demo{display:flex;flex-direction:column;align-items:center;gap:18px;width:90%;}
+.stepper-row{display:flex;align-items:center;gap:4px;width:100%;justify-content:center;}
+.step{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.step-dot{width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--ink-faint);transition:all .25s;}
+.step-label{font-size:10px;color:var(--ink-faint);font-weight:600;}
+.step-line{width:30px;height:2px;background:var(--border);margin-bottom:16px;transition:background .25s;}
+.step.active .step-dot{border-color:var(--cat-form);color:var(--cat-form);}
+.step.done .step-dot{background:var(--cat-form);border-color:var(--cat-form);color:#fff;}
+.step.done .step-label,.step.active .step-label{color:var(--ink);}
+.step-line.done{background:var(--cat-form);}
+.step-next{padding:8px 16px;border-radius:999px;border:none;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;cursor:pointer;}
+
+/* =========================================================
+   DEMO — 콤보박스 / 자동완성
+   ========================================================= */
+.combo-field{position:relative;width:84%;}
+.combo-field input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:13px;outline:none;}
+.combo-field input:focus{border-color:var(--cat-form);}
+.combo-list{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  box-shadow:var(--shadow-lg);overflow:hidden;z-index:6;
+  display:none;
+}
+.combo-list.show{display:block;}
+.combo-opt{padding:8px 13px;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+.combo-opt:hover{background:var(--surface-2);color:var(--ink);}
+
+/* =========================================================
+   DEMO — 스켈레톤 로딩
+   ========================================================= */
+.skel-stage{width:88%;display:flex;gap:12px;align-items:flex-start;}
+.skel-thumb{width:52px;height:52px;border-radius:10px;flex-shrink:0;}
+.skel-lines{flex:1;display:flex;flex-direction:column;gap:8px;padding-top:4px;}
+.skel-line{height:10px;border-radius:5px;}
+.skel-line.w1{width:85%;}
+.skel-line.w2{width:60%;}
+.skel-line.w3{width:40%;}
+.sk .skel-thumb,.sk .skel-line{
+  background:linear-gradient(90deg,var(--surface-2) 25%,var(--border) 37%,var(--surface-2) 63%);
+  background-size:400% 100%;
+  animation:shimmer 1.4s ease infinite;
+}
+@keyframes shimmer{0%{background-position:100% 0;}100%{background-position:0 0;}}
+.loaded .skel-thumb{background:linear-gradient(135deg,var(--cat-feedback),#ffcf6b);animation:none;}
+.loaded .skel-line{background:var(--ink-soft);opacity:.25;animation:none;}
+.loaded .skel-line.real{opacity:1;background:none;color:var(--ink);font-size:11.5px;font-weight:700;height:auto;}
+.loaded .skel-line.real.sub{color:var(--ink-faint);font-weight:500;font-size:10.5px;}
+
+/* =========================================================
+   DEMO — 스피너 & 프로그레스
+   ========================================================= */
+.sp-stage{display:flex;flex-direction:column;align-items:center;gap:16px;width:80%;}
+.spinner{
+  width:34px;height:34px;border-radius:50%;
+  border:3px solid var(--border);border-top-color:var(--cat-feedback);
+  animation:spin 0.8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.progress-track{width:100%;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;}
+.progress-bar{height:100%;width:0%;background:var(--cat-feedback);border-radius:999px;animation:fillbar 3s ease-in-out infinite;}
+@keyframes fillbar{0%{width:0%;}70%{width:100%;}100%{width:100%;}}
+
+/* =========================================================
+   DEMO — 토스트
+   ========================================================= */
+.toast-stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.toast-trigger{
+  padding:10px 20px;border-radius:999px;border:none;background:var(--ink);color:var(--bg);
+  font-weight:700;font-size:13px;cursor:pointer;
+}
+.toast{
+  position:absolute;bottom:14px;left:50%;
+  transform:translate(-50%,20px);
+  background:var(--ink);color:var(--bg);
+  padding:9px 16px;border-radius:10px;font-size:12px;font-weight:600;
+  opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s;
+  display:flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* =========================================================
+   DEMO — 모달
+   ========================================================= */
+.modal-stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
+.modal-trigger{
+  padding:10px 20px;border-radius:999px;border:1px solid var(--border);background:var(--surface);
+  font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);
+}
+.modal-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s, background .25s;
+  z-index:10;
+}
+.modal-overlay.open{opacity:1;pointer-events:auto;background:rgba(10,8,14,0.55);backdrop-filter:blur(2px);}
+.modal-box{
+  width:72%;background:var(--surface);border-radius:12px;padding:16px 16px 14px;
+  transform:scale(.85) translateY(10px);transition:transform .25s;
+  box-shadow:var(--shadow-lg);
+}
+.modal-overlay.open .modal-box{transform:scale(1) translateY(0);}
+.modal-box h4{margin:0 0 6px;font-size:13px;font-family:var(--font-display);}
+.modal-box p{margin:0 0 10px;font-size:11.5px;color:var(--ink-soft);}
+.modal-close{border:none;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;padding:6px 12px;border-radius:7px;cursor:pointer;}
+
+/* =========================================================
+   DEMO — 빈 상태
+   ========================================================= */
+.empty-demo{display:flex;flex-direction:column;align-items:center;gap:10px;width:88%;}
+.empty-list{display:flex;flex-direction:column;gap:6px;width:100%;}
+.empty-row{height:14px;border-radius:6px;background:var(--surface-2);}
+.empty-row:nth-child(2){width:80%;}
+.empty-row:nth-child(3){width:60%;}
+.empty-state{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;}
+.empty-icon{width:34px;height:34px;border-radius:50%;border:2px dashed var(--ink-faint);display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:16px;}
+.empty-text{font-size:12px;color:var(--ink-soft);margin:0;}
+.empty-reset,.empty-filter{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+
+/* =========================================================
+   DEMO — 알림 배지
+   ========================================================= */
+.bell-wrap{position:relative;width:56px;height:56px;border-radius:50%;border:none;background:var(--surface-2);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.bell-icon{width:26px;height:26px;fill:none;stroke:var(--ink-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 0%;}
+.bell-wrap.ring .bell-icon{animation:bellring .5s ease;}
+@keyframes bellring{0%,100%{transform:rotate(0);}20%{transform:rotate(-16deg);}40%{transform:rotate(14deg);}60%{transform:rotate(-8deg);}80%{transform:rotate(6deg);}}
+.badge-count{
+  position:absolute;top:2px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;
+  background:var(--cat-motion);color:#fff;font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .25s, opacity .25s;
+}
+.badge-count.pop{animation:badgepop .35s ease;}
+@keyframes badgepop{0%{transform:scale(1);}50%{transform:scale(1.4);}100%{transform:scale(1);}}
+.badge-count.zero{opacity:0;transform:scale(.5);}
+
+@media (max-width:620px){
+  .controls{flex-direction:column;align-items:stretch;}
+  .chips{justify-content:flex-start;}
+  .hero{padding:50px 20px 130px;}
+  .hero-marquee{bottom:78px;}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-orb o3"></div>
+  <div class="hero-orb o4"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">LIVE WEB DESIGN GLOSSARY</p>
+    <h1 class="hero-title">움직여야 <em>이해되는</em><br>웹디자인 용어 사전</h1>
+    <p class="hero-sub">그리드, 패럴랙스, 글래스모피즘, 무한 스크롤까지 — 읽기만 해선 감이 안 오는 28가지 용어를 직접 호버·클릭·스크롤하며 익혀보세요.</p>
+    <a class="hero-cta" href="#directory">용어 둘러보기 ↓</a>
+  </div>
+  <div class="hero-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>HOVER EFFECT</span><span class="dot">·</span><span>PARALLAX SCROLL</span><span class="dot">·</span><span>GLASSMORPHISM</span><span class="dot">·</span><span>DARK MODE</span><span class="dot">·</span><span>INFINITE SCROLL</span><span class="dot">·</span><span>CSS GRID</span><span class="dot">·</span><span>MODAL</span><span class="dot">·</span><span>TOOLTIP</span><span class="dot">·</span><span>SKELETON SCREEN</span><span class="dot">·</span>
+      <span>HOVER EFFECT</span><span class="dot">·</span><span>PARALLAX SCROLL</span><span class="dot">·</span><span>GLASSMORPHISM</span><span class="dot">·</span><span>DARK MODE</span><span class="dot">·</span><span>INFINITE SCROLL</span><span class="dot">·</span><span>CSS GRID</span><span class="dot">·</span><span>MODAL</span><span class="dot">·</span><span>TOOLTIP</span><span class="dot">·</span><span>SKELETON SCREEN</span><span class="dot">·</span>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#directory"><span>용어 보러가기</span><span class="chev">⌄</span></a>
+</section>
+
+<header class="top" id="directory">
+  <p class="eyebrow">TERM DIRECTORY</p>
+  <h1 class="site-title">전체 용어 살펴보기</h1>
+  <p class="site-sub">각 카드의 미리보기 영역을 <strong>호버하거나 클릭하거나 스크롤하거나 직접 입력</strong>해보면 실제 동작을 확인할 수 있습니다.</p>
+
+  <div class="controls">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="용어 검색 (예: 그리드, 다크모드, 폼...)">
+    </div>
+    <div class="chips" id="chipRow">
+      <button class="chip active" data-cat="all">전체 28</button>
+      <button class="chip" data-cat="layout">레이아웃 &amp; 내비게이션</button>
+      <button class="chip" data-cat="motion">인터랙션 &amp; 모션</button>
+      <button class="chip" data-cat="visual">비주얼 스타일</button>
+      <button class="chip" data-cat="component">UI 컴포넌트</button>
+      <button class="chip" data-cat="popup">팝업 &amp; 오버레이</button>
+      <button class="chip" data-cat="form">폼 &amp; 입력</button>
+      <button class="chip" data-cat="feedback">로딩 &amp; 피드백</button>
+    </div>
+  </div>
+  <p class="result-line" id="resultLine"><b>28개</b>의 용어를 보고 있습니다.</p>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-badge">HOVER</span> 마우스를 올려보세요</div>
+    <div class="legend-item"><span class="legend-badge">CLICK</span> 클릭해보세요</div>
+    <div class="legend-item"><span class="legend-badge">SCROLL</span> 영역 안에서 스크롤해보세요</div>
+    <div class="legend-item"><span class="legend-badge">TYPE</span> 직접 입력해보세요</div>
+    <div class="legend-item"><span class="legend-badge">AUTO</span> 자동으로 반복 재생됩니다</div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="grid" id="grid">
+
+  <!-- 그리드 레이아웃 -->
+  <article class="term-card" data-category="layout" data-search="그리드 레이아웃 css grid layout 반응형 배치">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="grid-demo-wrap">
+        <div class="grid-demo" id="gridDemo">
+          <div class="g-cell" style="background:var(--cat-motion)"></div>
+          <div class="g-cell" style="background:var(--cat-visual)"></div>
+          <div class="g-cell" style="background:var(--cat-component)"></div>
+          <div class="g-cell" style="background:var(--cat-feedback)"></div>
+          <div class="g-cell" style="background:var(--cat-layout)"></div>
+          <div class="g-cell" style="background:var(--cat-popup)"></div>
+        </div>
+        <button class="grid-shuffle" id="gridShuffleBtn">배치 바꾸기 ⟳</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span>
+      <h3>그리드 레이아웃<span class="en">CSS Grid</span></h3>
+      <p class="desc">요소를 행과 열의 격자에 배치하는 CSS 레이아웃 시스템입니다. 셀마다 가로·세로로 몇 칸을 차지할지 자유롭게 지정할 수 있어 복잡한 비대칭 레이아웃도 코드 몇 줄로 만들 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 매거진 스타일 섹션, 상품 목록, 대시보드 카드 배치처럼 열과 행을 함께 맞춰야 하는 레이아웃에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 무한 스크롤 -->
+  <article class="term-card" data-category="layout" data-search="무한 스크롤 infinite scroll 더보기 피드">
+    <div class="stage"><span class="stage-badge">SCROLL</span>
+      <div class="infinite-scroll" id="infiniteBox">
+        <div class="infinite-list" id="infiniteList">
+          <div class="inf-item">게시물 1</div>
+          <div class="inf-item">게시물 2</div>
+          <div class="inf-item">게시물 3</div>
+          <div class="inf-item">게시물 4</div>
+          <div class="inf-item">게시물 5</div>
+          <div class="inf-item">게시물 6</div>
+        </div>
+      </div>
+      <span class="pl-hint">↓ 끝까지 스크롤</span>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span>
+      <h3>무한 스크롤<span class="en">Infinite Scroll</span></h3>
+      <p class="desc">목록 아래쪽으로 스크롤하면 다음 콘텐츠를 자동으로 불러와 이어 붙이는 패턴입니다. '더보기' 버튼을 누를 필요 없이 스크롤만으로 콘텐츠를 계속 소비할 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> SNS 피드, 쇼핑몰 상품 목록처럼 콘텐츠 양이 많고 탐색이 중요한 화면에서 몰입을 유지할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 다크모드 토글 -->
+  <article class="term-card" data-category="layout" data-search="다크모드 토글 dark mode toggle 라이트 테마">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="mini-app" id="miniApp">
+        <div class="mini-bar">
+          <span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span>
+          <button class="mini-toggle" id="miniToggle">
+            <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g stroke-width="2"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></g></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.5A9 9 0 1 1 11.5 3 7 7 0 0 0 21 12.5z"/></svg>
+          </button>
+        </div>
+        <div class="mini-body">
+          <div class="mini-line w1"></div>
+          <div class="mini-line w2"></div>
+          <div class="mini-card"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span>
+      <h3>다크모드 토글<span class="en">Dark Mode Toggle</span></h3>
+      <p class="desc">사이트 전체의 배경·텍스트 색상 팔레트를 밝은 테마와 어두운 테마로 한 번에 전환하는 기능입니다. 단순히 색만 반전하는 게 아니라 두 테마 모두에서 대비와 가독성을 따로 설계해야 합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 야간에 눈부심을 줄이고 싶은 사용자를 위해 대부분의 앱과 OS가 기본 설정으로 제공합니다.</p>
+    </div>
+  </article>
+
+  <!-- 호버 이펙트 -->
+  <article class="term-card" data-category="motion" data-search="호버 이펙트 hover effect 마우스 올리면 반응">
+    <div class="stage"><span class="stage-badge">HOVER</span>
+      <button class="demo-hover-btn">지금 구매하기</button>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span>
+      <h3>호버 이펙트<span class="en">Hover Effect</span></h3>
+      <p class="desc">마우스 포인터가 요소 위에 올라갔을 때 색상, 크기, 그림자 등이 즉시 바뀌는 효과입니다. 클릭하기 전에 "이 요소는 반응한다"는 신호를 줘서 인터페이스를 더 직관적으로 만듭니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 버튼, 카드, 내비게이션 링크 등 클릭 가능한 모든 요소에 기본으로 적용해 클릭 유도성을 높입니다.</p>
+    </div>
+  </article>
+
+  <!-- 마이크로 인터랙션 -->
+  <article class="term-card" data-category="motion" data-search="마이크로 인터랙션 micro interaction 좋아요 애니메이션">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="demo-like">
+        <button class="like-btn" id="likeBtn">
+          <span class="burst" id="likeBurst">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.5 7.8 2.8 4 6.5 4c2 0 3.6 1.1 4.5 2.7C11.9 5.1 13.5 4 15.5 4 19.2 4 21.5 7.8 20 11.7 19.5 16.3 12 21 12 21z"/></svg>
+        </button>
+        <span class="like-count" id="likeCount">좋아요 128</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span>
+      <h3>마이크로 인터랙션<span class="en">Micro-interaction</span></h3>
+      <p class="desc">좋아요를 누르는 것처럼 아주 작은 동작에 즉각적인 피드백을 주는 짧은 애니메이션입니다. 기능상 필요 없지만 "내 행동이 반영됐다"는 느낌을 줘 제품에 생동감을 더합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 좋아요 버튼, 스위치, 알림 뱃지처럼 자주 반복되는 작은 액션에 넣어 만족도를 높입니다.</p>
+    </div>
+  </article>
+
+  <!-- 패럴랙스 스크롤 -->
+  <article class="term-card" data-category="motion" data-search="패럴랙스 스크롤 parallax scrolling 레이어 깊이감">
+    <div class="stage"><span class="stage-badge">SCROLL</span>
+      <div class="parallax-scroll" id="parallaxBox">
+        <div class="parallax-inner">
+          <div class="pl-layer pl-sky" data-speed="0.2"><div class="pl-sun"></div></div>
+          <div class="pl-layer pl-hill-back" data-speed="0.45"></div>
+          <div class="pl-layer pl-hill-front" data-speed="0.75">
+            <div class="pl-tree" style="left:20px;"></div>
+            <div class="pl-tree" style="left:70px;height:34px;"></div>
+            <div class="pl-tree" style="left:150px;height:40px;"></div>
+          </div>
+        </div>
+      </div>
+      <span class="pl-hint">↕ 스크롤</span>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span>
+      <h3>패럴랙스 스크롤<span class="en">Parallax Scroll</span></h3>
+      <p class="desc">스크롤할 때 배경과 전경이 서로 다른 속도로 움직이며 입체적인 깊이감을 만드는 기법입니다. 평면적인 화면에 원근감을 더해 몰입도를 높입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 브랜드 스토리텔링 랜딩 페이지나 제품 소개 히어로 섹션에서 깊이감 있는 인상을 줄 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 스크롤 리빌 -->
+  <article class="term-card" data-category="motion" data-search="스크롤 리빌 scroll reveal 등장 애니메이션 intersection observer">
+    <div class="stage"><span class="stage-badge">SCROLL</span>
+      <div class="reveal-scroll" id="revealBox">
+        <div class="reveal-pad">
+          <div class="reveal-item">01 · 기획</div>
+          <div class="reveal-item">02 · 디자인</div>
+          <div class="reveal-item">03 · 개발</div>
+          <div class="reveal-item">04 · QA</div>
+          <div class="reveal-item">05 · 배포</div>
+        </div>
+      </div>
+      <span class="pl-hint" style="bottom:auto;top:8px;">↓ 스크롤</span>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span>
+      <h3>스크롤 리빌<span class="en">Scroll Reveal</span></h3>
+      <p class="desc">스크롤로 요소가 화면에 들어오는 순간 서서히 나타나는 효과입니다. Intersection Observer로 요소의 가시성을 감지해 등장 시점을 제어합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 긴 랜딩 페이지에서 섹션이 전환될 때마다 시선을 다음 콘텐츠로 자연스럽게 이끌 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 글래스모피즘 -->
+  <article class="term-card" data-category="visual" data-search="글래스모피즘 glassmorphism 블러 반투명 유리">
+    <div class="stage" style="background:linear-gradient(135deg,#3a2f57,#1c1830);"><span class="stage-badge">AUTO</span>
+      <div class="glass-stage">
+        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+        <div class="glass-card">
+          <div class="gc-title">프리미엄 플랜</div>
+          <div class="gc-sub">월 9,900원</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="visual">비주얼 스타일</span>
+      <h3>글래스모피즘<span class="en">Glassmorphism</span></h3>
+      <p class="desc">반투명 배경에 블러(blur) 처리를 더해 유리처럼 보이게 만드는 스타일입니다. backdrop-filter로 뒤쪽 콘텐츠가 은은하게 비쳐 보여 입체감과 고급스러움을 줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 대시보드의 플로팅 패널, 모달, 알림센터처럼 콘텐츠 위에 떠 있는 레이어를 표현할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 뉴모피즘 -->
+  <article class="term-card" data-category="visual" data-search="뉴모피즘 neumorphism 소프트 ui 양각 음각">
+    <div class="stage neu-stage"><span class="stage-badge">CLICK</span>
+      <button class="neu-btn" id="neuBtn">PRESS</button>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="visual">비주얼 스타일</span>
+      <h3>뉴모피즘<span class="en">Neumorphism</span></h3>
+      <p class="desc">배경과 같은 색의 요소에 밝은 그림자와 어두운 그림자를 동시에 넣어 눌려있거나 솟아있는 느낌을 주는 스타일입니다. 플랫 디자인보다 촉각적인 질감을 더합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 대비가 낮아 접근성이 떨어지므로 토글 스위치나 소수의 강조 버튼처럼 제한적인 곳에만 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 그라데이션 메시 -->
+  <article class="term-card" data-category="visual" data-search="그라데이션 메시 gradient mesh 배경 애니메이션">
+    <div class="stage" style="padding:0;"><span class="stage-badge">AUTO</span>
+      <div class="mesh-stage"><span class="mesh-label">MESH</span></div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="visual">비주얼 스타일</span>
+      <h3>그라데이션 메시<span class="en">Gradient Mesh</span></h3>
+      <p class="desc">여러 색의 빛 웅덩이가 자연스럽게 번지듯 움직이는 배경 그라데이션입니다. 한 가지 색으로 흐르는 단순 그라데이션보다 훨씬 생동감 있게 느껴집니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 브랜드 색을 넓은 면적에 생동감 있게 드러내고 싶은 히어로 배경, 로딩 화면에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 3D 틸트 카드 -->
+  <article class="term-card" data-category="visual" data-search="3d 틸트 카드 tilt card 마우스 회전 입체">
+    <div class="stage"><span class="stage-badge">HOVER</span>
+      <div class="tilt-wrap">
+        <div class="tilt-card" id="tiltCard">
+          <div class="tilt-shine" id="tiltShine"></div>
+          <span class="tilt-txt">TILT ME</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="visual">비주얼 스타일</span>
+      <h3>3D 틸트 카드<span class="en">3D Tilt Card</span></h3>
+      <p class="desc">마우스 위치에 따라 카드가 입체적으로 기울어지며 빛 반사가 함께 움직이는 효과입니다. perspective와 rotateX/rotateY 값을 커서 좌표로 계산해 만듭니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 제품 카드나 게임 카드처럼 "손에 쥔 물체" 같은 실재감을 주고 싶은 쇼케이스 요소에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 아코디언 -->
+  <article class="term-card" data-category="component" data-search="아코디언 accordion 펼치기 접기 faq">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="acc" id="accDemo">
+        <div class="acc-item open">
+          <div class="acc-head"><span>배송은 얼마나 걸리나요?</span><span class="plus">+</span></div>
+          <div class="acc-body"><p>평균 1~2일 내 도착하며, 제주/도서 지역은 1일 추가될 수 있습니다.</p></div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head"><span>교환/환불 가능한가요?</span><span class="plus">+</span></div>
+          <div class="acc-body"><p>수령 후 7일 이내, 미사용 상태면 무료로 가능합니다.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="component">UI 컴포넌트</span>
+      <h3>아코디언<span class="en">Accordion</span></h3>
+      <p class="desc">제목을 클릭하면 숨겨진 콘텐츠가 펼쳐지고, 다시 클릭하면 접히는 UI 패턴입니다. 많은 정보를 계층적으로 숨겨 화면을 정돈된 상태로 유지합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> FAQ, 상품 상세 정보처럼 정보량은 많지만 한눈에 다 보여줄 필요는 없는 영역에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 탭 -->
+  <article class="term-card" data-category="component" data-search="탭 tabs 전환 네비게이션">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="tabs-demo" id="tabsDemo">
+        <div class="tab-row">
+          <button class="tab-btn active" data-tab="info">상세정보</button>
+          <button class="tab-btn" data-tab="review">리뷰</button>
+          <button class="tab-btn" data-tab="qna">Q&amp;A</button>
+        </div>
+        <div class="tab-panel active" data-tab="info">소재, 사이즈, 세탁 방법 안내</div>
+        <div class="tab-panel" data-tab="review">⭐ 4.8 · 리뷰 1,204개</div>
+        <div class="tab-panel" data-tab="qna">궁금한 점을 문의해보세요</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="component">UI 컴포넌트</span>
+      <h3>탭<span class="en">Tabs</span></h3>
+      <p class="desc">같은 영역 안에서 여러 콘텐츠 그룹을 전환해서 보여주는 내비게이션 패턴입니다. 스크롤 없이 관련 정보를 카테고리별로 빠르게 비교할 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 상품 상세의 "상세정보 / 리뷰 / Q&amp;A"처럼 성격이 다른 콘텐츠를 한 공간에서 전환할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 토글 스위치 -->
+  <article class="term-card" data-category="component" data-search="토글 스위치 toggle switch on off 설정">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="toggle-demo">
+        <div class="switch" id="toggleSwitch"><div class="thumb"></div></div>
+        <span class="switch-label" id="toggleLabel">알림 꺼짐</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="component">UI 컴포넌트</span>
+      <h3>토글 스위치<span class="en">Toggle Switch</span></h3>
+      <p class="desc">on/off 두 상태를 켜고 끄는 스위치 모양의 입력 요소입니다. 물리적 스위치를 흉내 낸 형태 덕분에 체크박스보다 상태 변화가 직관적으로 느껴집니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 알림 켜기/끄기, 다크모드 전환처럼 즉시 적용되는 설정값을 다룰 때 체크박스 대신 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 캐러셀 -->
+  <article class="term-card" data-category="component" data-search="캐러셀 carousel 슬라이드 배너 스와이프">
+    <div class="stage" style="padding:0;"><span class="stage-badge">SCROLL</span>
+      <div class="carousel-demo">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="car-slide" style="background:var(--cat-motion);">1</div>
+          <div class="car-slide" style="background:var(--cat-visual);">2</div>
+          <div class="car-slide" style="background:var(--cat-component);">3</div>
+          <div class="car-slide" style="background:var(--cat-feedback);">4</div>
+        </div>
+        <button class="car-btn prev" id="carPrev" aria-label="이전">‹</button>
+        <button class="car-btn next" id="carNext" aria-label="다음">›</button>
+        <div class="car-dots" id="carDots">
+          <span class="dot active" data-i="0"></span><span class="dot" data-i="1"></span><span class="dot" data-i="2"></span><span class="dot" data-i="3"></span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="component">UI 컴포넌트</span>
+      <h3>캐러셀<span class="en">Carousel</span></h3>
+      <p class="desc">여러 장의 콘텐츠를 가로로 넘겨보는 슬라이드 패턴입니다. 좌우 화살표나 하단 점(dot)을 눌러 이동하거나, 직접 좌우로 스와이프·스크롤해서 넘길 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 메인 배너, 상품 이미지, 추천 콘텐츠처럼 한정된 공간에 여러 항목을 번갈아 보여주고 싶을 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 툴팁 -->
+  <article class="term-card" data-category="popup" data-search="툴팁 tooltip 말풍선 설명">
+    <div class="stage"><span class="stage-badge">HOVER</span>
+      <div class="tooltip-demo">
+        <button class="tip-trigger" tabindex="0">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="11"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          배송 안내
+          <span class="tooltip-bubble">평균 1~2일 내 도착해요</span>
+        </button>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span>
+      <h3>툴팁<span class="en">Tooltip</span></h3>
+      <p class="desc">요소에 마우스를 올리거나 포커스를 두면 설명하는 짧은 텍스트가 말풍선 형태로 떠오르는 패턴입니다. 화면 공간을 차지하지 않으면서 필요한 순간에만 보조 설명을 제공합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 아이콘 전용 버튼처럼 레이블이 생략된 요소나, 전문 용어·약어를 짧게 풀어 설명할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 팝오버 / 드롭다운 메뉴 -->
+  <article class="term-card" data-category="popup" data-search="팝오버 드롭다운 메뉴 popover dropdown 옵션 메뉴">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="popover-demo">
+        <button class="pop-trigger" id="popTrigger">옵션 ▾</button>
+        <div class="pop-menu" id="popMenu">
+          <button class="pop-item" data-val="공유하기">공유하기</button>
+          <button class="pop-item" data-val="수정하기">수정하기</button>
+          <button class="pop-item danger" data-val="삭제하기">삭제하기</button>
+        </div>
+        <p class="pop-result" id="popResult">선택된 항목 없음</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span>
+      <h3>팝오버 / 드롭다운 메뉴<span class="en">Popover / Dropdown</span></h3>
+      <p class="desc">버튼이나 아이콘을 클릭하면 그 근처에 작은 옵션 목록이 떠오르는 패턴입니다. 모달처럼 화면 전체를 가리지 않고, 특정 요소와 관련된 선택지만 가볍게 보여줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 더보기(⋮) 메뉴, 정렬 옵션, 계정 메뉴처럼 몇 개의 선택지를 트리거 바로 옆에서 고를 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 토스트 -->
+  <article class="term-card" data-category="popup" data-search="토스트 스낵바 toast snackbar 알림 메시지">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="toast-stage">
+        <button class="toast-trigger" id="toastBtn">저장하기</button>
+        <div class="toast" id="toastMsg">✓ 저장되었습니다</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span>
+      <h3>토스트<span class="en">Toast / Snackbar</span></h3>
+      <p class="desc">화면 한쪽에서 잠깐 나타났다가 몇 초 뒤 스스로 사라지는 짧은 알림 메시지입니다. 모달과 달리 흐름을 막지 않고 가볍게 작업 결과를 알려줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> "저장되었습니다", "삭제되었습니다"처럼 사용자 액션의 결과를 짧게 알려줄 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 모달 -->
+  <article class="term-card" data-category="popup" data-search="모달 다이얼로그 modal dialog 팝업 오버레이">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="modal-stage">
+        <button class="modal-trigger" id="modalBtn">자세히 보기</button>
+        <div class="modal-overlay" id="modalOverlay">
+          <div class="modal-box">
+            <h4>배송 정보</h4>
+            <p>오늘 자정 전 주문 시 내일 도착합니다.</p>
+            <button class="modal-close" id="modalClose">닫기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span>
+      <h3>모달<span class="en">Modal / Dialog</span></h3>
+      <p class="desc">현재 화면 위에 떠서 사용자의 확인이나 입력을 기다리는 창입니다. 뒤쪽 배경을 어둡게 처리해 "지금은 이것만 봐달라"는 집중을 유도합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 삭제 확인, 로그인, 상세 정보처럼 반드시 사용자의 반응이 필요한 작업을 끼워 넣을 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 플로팅 레이블 -->
+  <article class="term-card" data-category="form" data-search="플로팅 레이블 floating label input 입력 폼">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="float-field">
+        <input type="text" id="floatInput" placeholder=" ">
+        <label for="floatInput">이메일 주소</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="form">폼 &amp; 입력</span>
+      <h3>플로팅 레이블<span class="en">Floating Label</span></h3>
+      <p class="desc">입력 전에는 placeholder처럼 입력칸 안에 있다가, 클릭하거나 값을 입력하면 위쪽으로 작아지며 떠오르는 레이블입니다. 레이블과 placeholder를 하나로 합쳐 공간을 절약합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 로그인·회원가입 폼처럼 좁은 공간에서도 각 입력란의 용도를 계속 보여주고 싶을 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 인라인 유효성 검사 -->
+  <article class="term-card" data-category="form" data-search="인라인 유효성 검사 inline validation 이메일 입력 오류">
+    <div class="stage"><span class="stage-badge">TYPE</span>
+      <div class="validate-field">
+        <input type="text" id="valInput" placeholder="이메일을 입력해보세요">
+        <p class="val-msg" id="valMsg">예: hello@example.com</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="form">폼 &amp; 입력</span>
+      <h3>인라인 유효성 검사<span class="en">Inline Validation</span></h3>
+      <p class="desc">입력값을 제출하기 전, 타이핑하는 즉시 형식이 올바른지 확인해 바로 피드백을 주는 패턴입니다. 제출 후 한꺼번에 오류를 보여주는 방식보다 수정 비용이 훨씬 적습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 이메일, 비밀번호, 전화번호처럼 정해진 형식이 있는 입력란에서 실수를 바로 알아차리게 할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 멀티스텝 폼 / 스테퍼 -->
+  <article class="term-card" data-category="form" data-search="멀티스텝 폼 스테퍼 multi step form stepper 단계 진행">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="stepper-demo">
+        <div class="stepper-row" id="stepperRow">
+          <div class="step active" data-s="1"><span class="step-dot">1</span><span class="step-label">정보</span></div>
+          <div class="step-line"></div>
+          <div class="step" data-s="2"><span class="step-dot">2</span><span class="step-label">배송지</span></div>
+          <div class="step-line"></div>
+          <div class="step" data-s="3"><span class="step-dot">3</span><span class="step-label">결제</span></div>
+        </div>
+        <button class="step-next" id="stepNext">다음 단계 →</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="form">폼 &amp; 입력</span>
+      <h3>멀티스텝 폼<span class="en">Multi-step Form / Stepper</span></h3>
+      <p class="desc">하나의 긴 입력 양식을 여러 단계로 나누고, 지금 몇 단계이고 얼마나 남았는지를 상단에 보여주는 패턴입니다. 한 화면의 입력 항목 수를 줄여 부담을 낮춥니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 회원가입, 결제, 설문처럼 입력 항목이 많은 폼을 단계별로 쪼개 완료율을 높이고 싶을 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 콤보박스 / 자동완성 -->
+  <article class="term-card" data-category="form" data-search="콤보박스 자동완성 combobox autocomplete 검색어 제안">
+    <div class="stage"><span class="stage-badge">TYPE</span>
+      <div class="combo-field">
+        <input type="text" id="comboInput" placeholder="도시 이름을 입력해보세요 (예: 서)" autocomplete="off">
+        <div class="combo-list" id="comboList"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="form">폼 &amp; 입력</span>
+      <h3>콤보박스 / 자동완성<span class="en">Combobox / Autocomplete</span></h3>
+      <p class="desc">입력창에 글자를 치는 즉시 일치하는 선택지를 목록으로 보여주고, 그중 하나를 골라 바로 채워 넣을 수 있는 입력 패턴입니다. 직접 타이핑과 선택을 모두 지원해 빠르고 정확한 입력을 돕습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 도시·국가 선택, 태그 입력, 사용자 검색처럼 선택지는 정해져 있지만 수가 많은 경우에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 스켈레톤 로딩 -->
+  <article class="term-card" data-category="feedback" data-search="스켈레톤 로딩 skeleton screen 플레이스홀더 로딩">
+    <div class="stage"><span class="stage-badge">AUTO</span>
+      <div class="skel-stage sk" id="skelStage">
+        <div class="skel-thumb"></div>
+        <div class="skel-lines">
+          <div class="skel-line w1"></div>
+          <div class="skel-line w2"></div>
+          <div class="skel-line w3"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span>
+      <h3>스켈레톤 로딩<span class="en">Skeleton Screen</span></h3>
+      <p class="desc">콘텐츠가 로딩되기 전, 형태만 흐릿한 회색 블록으로 미리 보여주는 자리표시 패턴입니다. 빈 화면이나 스피너보다 체감 로딩 속도를 훨씬 빠르게 느끼게 합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 이미지, 리스트, 카드처럼 레이아웃이 정해진 콘텐츠가 비동기로 로딩될 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 스피너 & 프로그레스 -->
+  <article class="term-card" data-category="feedback" data-search="스피너 프로그레스 바 spinner progress bar 로딩 진행률">
+    <div class="stage"><span class="stage-badge">AUTO</span>
+      <div class="sp-stage">
+        <div class="spinner"></div>
+        <div class="progress-track"><div class="progress-bar"></div></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span>
+      <h3>스피너 &amp; 프로그레스 바<span class="en">Spinner &amp; Progress Bar</span></h3>
+      <p class="desc">작업이 진행 중임을 알리는 두 방식입니다. 스피너는 "끝을 알 수 없는 대기"를, 프로그레스 바는 "얼마나 남았는지 알 수 있는 진행 상황"을 표현합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 남은 시간을 알 수 없는 짧은 요청엔 스피너를, 파일 업로드처럼 진행률 계산이 가능할 땐 프로그레스 바를 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 빈 상태 -->
+  <article class="term-card" data-category="feedback" data-search="빈 상태 empty state 결과 없음 플레이스홀더">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="empty-demo" id="emptyDemo">
+        <div class="empty-list" id="emptyList">
+          <div class="empty-row"></div>
+          <div class="empty-row"></div>
+          <div class="empty-row"></div>
+        </div>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="empty-icon">∅</div>
+          <p class="empty-text">조건에 맞는 결과가 없어요</p>
+          <button class="empty-reset" id="emptyReset">필터 초기화</button>
+        </div>
+        <button class="empty-filter" id="emptyFilterBtn">필터 적용해보기</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span>
+      <h3>빈 상태<span class="en">Empty State</span></h3>
+      <p class="desc">검색 결과가 없거나 아직 데이터가 없을 때, 빈 화면 대신 상황을 설명하고 다음 행동을 안내하는 화면입니다. 사용자가 오류인지 혼란스러워하지 않도록 돕습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 검색 결과 0건, 장바구니가 비었을 때처럼 콘텐츠가 하나도 없는 모든 화면에 기본으로 설계해야 합니다.</p>
+    </div>
+  </article>
+
+  <!-- 알림 배지 -->
+  <article class="term-card" data-category="feedback" data-search="알림 배지 notification badge 뱃지 카운트">
+    <div class="stage"><span class="stage-badge">AUTO</span>
+      <button class="bell-wrap" id="bellBtn">
+        <svg viewBox="0 0 24 24" class="bell-icon" id="bellIcon"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="badge-count" id="badgeCount">2</span>
+      </button>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span>
+      <h3>알림 배지<span class="en">Notification Badge</span></h3>
+      <p class="desc">아이콘 위에 작은 숫자나 점으로 확인하지 않은 새 항목이 있음을 알려주는 요소입니다. 전체 화면을 바꾸지 않고도 주의를 끌 수 있는 가장 작은 단위의 알림입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 알림, 메시지함, 장바구니 아이콘처럼 새로운 것이 쌓이고 있다는 상태를 숫자로 압축해 보여줄 때 사용합니다.</p>
+    </div>
+  </article>
+
+</div>
+</main>
+
+<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 28개 용어 수록</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 검색 & 필터 ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var chipRow = document.getElementById('chipRow');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.term-card'));
+  var resultLine = document.getElementById('resultLine');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var matchesCat = activeCat === 'all' || card.dataset.category === activeCat;
+      var matchesSearch = !q || card.dataset.search.toLowerCase().indexOf(q) !== -1;
+      var show = matchesCat && matchesSearch;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    resultLine.innerHTML = '<b>' + visible + '개</b>의 용어를 보고 있습니다.';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  chipRow.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    chipRow.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    applyFilter();
+  });
+
+  /* ---------- 좋아요 마이크로 인터랙션 ---------- */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var likeBurst = document.getElementById('likeBurst');
+  var liked = false, count = 128;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('liked', liked);
+    count += liked ? 1 : -1;
+    likeCount.textContent = '좋아요 ' + count;
+    likeBurst.classList.remove('go');
+    if(liked){
+      void likeBurst.offsetWidth;
+      likeBurst.classList.add('go');
+    }
+  });
+
+  /* ---------- 패럴랙스 스크롤 ---------- */
+  var parallaxBox = document.getElementById('parallaxBox');
+  if(parallaxBox){
+    parallaxBox.addEventListener('scroll', function(){
+      var top = parallaxBox.scrollTop;
+      parallaxBox.querySelectorAll('.pl-layer').forEach(function(layer){
+        var speed = parseFloat(layer.dataset.speed || '0.3');
+        layer.style.transform = 'translateY(' + (top * speed) + 'px)';
+      });
+    });
+  }
+
+  /* ---------- 스크롤 리빌 ---------- */
+  var revealBox = document.getElementById('revealBox');
+  if(revealBox && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+        else entry.target.classList.remove('visible');
+      });
+    }, { root: revealBox, threshold: 0.4 });
+    revealBox.querySelectorAll('.reveal-item').forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- 뉴모피즘 버튼 ---------- */
+  var neuBtn = document.getElementById('neuBtn');
+  neuBtn.addEventListener('mousedown', function(){ neuBtn.classList.add('pressed'); });
+  neuBtn.addEventListener('mouseup', function(){ neuBtn.classList.remove('pressed'); });
+  neuBtn.addEventListener('mouseleave', function(){ neuBtn.classList.remove('pressed'); });
+  neuBtn.addEventListener('touchstart', function(){ neuBtn.classList.add('pressed'); });
+  neuBtn.addEventListener('touchend', function(){ neuBtn.classList.remove('pressed'); });
+
+  /* ---------- 3D 틸트 카드 ---------- */
+  var tiltCard = document.getElementById('tiltCard');
+  var tiltShine = document.getElementById('tiltShine');
+  if(tiltCard){
+    tiltCard.addEventListener('mousemove', function(e){
+      var r = tiltCard.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;
+      var y = (e.clientY - r.top) / r.height;
+      var ry = (x - 0.5) * 24;
+      var rx = (0.5 - y) * 24;
+      tiltCard.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+      tiltShine.style.setProperty('--mx', (x * 100 - 50) + 'px');
+      tiltShine.style.setProperty('--my', (y * 100 - 50) + 'px');
+    });
+    tiltCard.addEventListener('mouseleave', function(){
+      tiltCard.style.transform = 'rotateX(0) rotateY(0)';
+      tiltShine.style.setProperty('--mx', '0px');
+      tiltShine.style.setProperty('--my', '0px');
+    });
+  }
+
+  /* ---------- 아코디언 ---------- */
+  var accDemo = document.getElementById('accDemo');
+  accDemo.addEventListener('click', function(e){
+    var head = e.target.closest('.acc-head');
+    if(!head) return;
+    var item = head.closest('.acc-item');
+    var wasOpen = item.classList.contains('open');
+    accDemo.querySelectorAll('.acc-item').forEach(function(i){ i.classList.remove('open'); });
+    if(!wasOpen) item.classList.add('open');
+  });
+
+  /* ---------- 탭 ---------- */
+  var tabsDemo = document.getElementById('tabsDemo');
+  tabsDemo.addEventListener('click', function(e){
+    var btn = e.target.closest('.tab-btn');
+    if(!btn) return;
+    var key = btn.dataset.tab;
+    tabsDemo.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+    tabsDemo.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.toggle('active', p.dataset.tab === key); });
+  });
+
+  /* ---------- 토글 스위치 ---------- */
+  var toggleSwitch = document.getElementById('toggleSwitch');
+  var toggleLabel = document.getElementById('toggleLabel');
+  toggleSwitch.addEventListener('click', function(){
+    var on = toggleSwitch.classList.toggle('on');
+    toggleLabel.textContent = on ? '알림 켜짐' : '알림 꺼짐';
+  });
+
+  /* ---------- 캐러셀 ---------- */
+  var carTrack = document.getElementById('carouselTrack');
+  if(carTrack){
+    var carDots = document.getElementById('carDots');
+    var carSlides = carTrack.querySelectorAll('.car-slide');
+    function goToSlide(i){
+      carTrack.scrollTo({ left: carTrack.clientWidth * i, behavior: 'smooth' });
+    }
+    document.getElementById('carPrev').addEventListener('click', function(){
+      var i = Math.round(carTrack.scrollLeft / carTrack.clientWidth);
+      goToSlide(Math.max(0, i - 1));
+    });
+    document.getElementById('carNext').addEventListener('click', function(){
+      var i = Math.round(carTrack.scrollLeft / carTrack.clientWidth);
+      goToSlide(Math.min(carSlides.length - 1, i + 1));
+    });
+    carDots.addEventListener('click', function(e){
+      var dot = e.target.closest('.dot');
+      if(!dot) return;
+      goToSlide(parseInt(dot.dataset.i, 10));
+    });
+    carTrack.addEventListener('scroll', function(){
+      var i = Math.round(carTrack.scrollLeft / carTrack.clientWidth);
+      carDots.querySelectorAll('.dot').forEach(function(d, idx){ d.classList.toggle('active', idx === i); });
+    });
+  }
+
+  /* ---------- 햄버거 메뉴 ---------- */
+  var hamBtn = document.getElementById('hamBtn');
+  var hamPanel = document.getElementById('hamPanel');
+  if(hamBtn){
+    hamBtn.addEventListener('click', function(){
+      var open = hamBtn.classList.toggle('active');
+      hamPanel.classList.toggle('open', open);
+    });
+  }
+
+  /* ---------- 그리드 레이아웃 ---------- */
+  var gridDemo = document.getElementById('gridDemo');
+  if(gridDemo){
+    var gridLayouts = [
+      [{c:2,r:3},{c:1,r:2},{c:1,r:4},{c:2,r:2},{c:1,r:3},{c:1,r:2}],
+      [{c:1,r:2},{c:2,r:4},{c:1,r:3},{c:1,r:2},{c:2,r:3},{c:1,r:2}],
+      [{c:1,r:3},{c:1,r:2},{c:2,r:2},{c:1,r:4},{c:1,r:2},{c:2,r:3}]
+    ];
+    var gridIdx = 0;
+    function paintGrid(){
+      var layout = gridLayouts[gridIdx % gridLayouts.length];
+      var cells = gridDemo.querySelectorAll('.g-cell');
+      cells.forEach(function(cell, i){
+        var spec = layout[i];
+        cell.style.gridColumn = 'span ' + spec.c;
+        cell.style.gridRow = 'span ' + spec.r;
+      });
+    }
+    paintGrid();
+    document.getElementById('gridShuffleBtn').addEventListener('click', function(){
+      gridIdx++;
+      paintGrid();
+    });
+  }
+
+  /* ---------- 무한 스크롤 ---------- */
+  var infiniteBox = document.getElementById('infiniteBox');
+  if(infiniteBox){
+    var infiniteList = document.getElementById('infiniteList');
+    var infCount = 6, infLoading = false, infMax = 30;
+    infiniteBox.addEventListener('scroll', function(){
+      if(infLoading || infCount >= infMax) return;
+      if(infiniteBox.scrollTop + infiniteBox.clientHeight >= infiniteBox.scrollHeight - 16){
+        infLoading = true;
+        var loadingEl = document.createElement('div');
+        loadingEl.className = 'inf-loading';
+        loadingEl.textContent = '불러오는 중...';
+        infiniteList.appendChild(loadingEl);
+        setTimeout(function(){
+          loadingEl.remove();
+          for(var i = 0; i < 3 && infCount < infMax; i++){
+            infCount++;
+            var item = document.createElement('div');
+            item.className = 'inf-item';
+            item.textContent = '게시물 ' + infCount;
+            infiniteList.appendChild(item);
+          }
+          infLoading = false;
+        }, 500);
+      }
+    });
+  }
+
+  /* ---------- 다크모드 토글 데모 ---------- */
+  var miniToggle = document.getElementById('miniToggle');
+  if(miniToggle){
+    miniToggle.addEventListener('click', function(){
+      document.getElementById('miniApp').classList.toggle('dark');
+    });
+  }
+
+  /* ---------- 팝오버 / 드롭다운 ---------- */
+  var popTrigger = document.getElementById('popTrigger');
+  if(popTrigger){
+    var popMenu = document.getElementById('popMenu');
+    var popResult = document.getElementById('popResult');
+    popTrigger.addEventListener('click', function(e){
+      e.stopPropagation();
+      popMenu.classList.toggle('open');
+    });
+    popMenu.addEventListener('click', function(e){
+      var item = e.target.closest('.pop-item');
+      if(!item) return;
+      popResult.textContent = '선택됨: ' + item.dataset.val;
+      popMenu.classList.remove('open');
+    });
+    document.addEventListener('click', function(e){
+      if(!popMenu.contains(e.target) && e.target !== popTrigger){
+        popMenu.classList.remove('open');
+      }
+    });
+  }
+
+  /* ---------- 플로팅 레이블(순수 CSS, JS 불필요) ---------- */
+
+  /* ---------- 인라인 유효성 검사 ---------- */
+  var valInput = document.getElementById('valInput');
+  if(valInput){
+    var valWrap = valInput.closest('.validate-field');
+    var valMsg = document.getElementById('valMsg');
+    valInput.addEventListener('input', function(){
+      var v = valInput.value.trim();
+      valWrap.classList.remove('valid', 'invalid');
+      if(!v){ valMsg.textContent = '예: hello@example.com'; return; }
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if(ok){ valWrap.classList.add('valid'); valMsg.textContent = '✓ 올바른 이메일이에요'; }
+      else{ valWrap.classList.add('invalid'); valMsg.textContent = '올바른 이메일 형식이 아니에요'; }
+    });
+  }
+
+  /* ---------- 멀티스텝 폼 / 스테퍼 ---------- */
+  var stepperRow = document.getElementById('stepperRow');
+  if(stepperRow){
+    var stepTotal = 3, stepCur = 1;
+    function paintStepper(){
+      stepperRow.querySelectorAll('.step').forEach(function(s){
+        var n = parseInt(s.dataset.s, 10);
+        s.classList.toggle('done', n < stepCur);
+        s.classList.toggle('active', n === stepCur);
+      });
+      stepperRow.querySelectorAll('.step-line').forEach(function(line, idx){
+        line.classList.toggle('done', (idx + 1) < stepCur);
+      });
+    }
+    document.getElementById('stepNext').addEventListener('click', function(){
+      stepCur = stepCur >= stepTotal ? 1 : stepCur + 1;
+      paintStepper();
+    });
+    paintStepper();
+  }
+
+  /* ---------- 콤보박스 / 자동완성 ---------- */
+  var comboInput = document.getElementById('comboInput');
+  if(comboInput){
+    var comboCities = ['서울','서귀포','수원','성남','세종','속초','순천','아산','안산','안양'];
+    var comboList = document.getElementById('comboList');
+    comboInput.addEventListener('input', function(){
+      var v = comboInput.value.trim();
+      if(!v){ comboList.classList.remove('show'); comboList.innerHTML = ''; return; }
+      var matches = comboCities.filter(function(c){ return c.indexOf(v) === 0; }).slice(0, 4);
+      if(!matches.length){ comboList.classList.remove('show'); comboList.innerHTML = ''; return; }
+      comboList.innerHTML = matches.map(function(c){ return '<div class="combo-opt">' + c + '</div>'; }).join('');
+      comboList.classList.add('show');
+    });
+    comboList.addEventListener('click', function(e){
+      var opt = e.target.closest('.combo-opt');
+      if(!opt) return;
+      comboInput.value = opt.textContent;
+      comboList.classList.remove('show');
+      comboList.innerHTML = '';
+    });
+    document.addEventListener('click', function(e){
+      if(!e.target.closest('.combo-field')){
+        comboList.classList.remove('show');
+      }
+    });
+  }
+
+  /* ---------- 스켈레톤 로딩 (자동 루프) ---------- */
+  var skelStage = document.getElementById('skelStage');
+  if(skelStage){
+    var skelLoaded = false;
+    function paintSkeleton(){
+      skelLoaded = !skelLoaded;
+      if(skelLoaded){
+        skelStage.classList.remove('sk');
+        skelStage.classList.add('loaded');
+        skelStage.innerHTML =
+          '<div class="skel-thumb"></div>' +
+          '<div class="skel-lines">' +
+            '<div class="skel-line real">신상품 알림 설정 완료</div>' +
+            '<div class="skel-line real sub">관심 카테고리 3개가 저장됐어요</div>' +
+          '</div>';
+      } else {
+        skelStage.classList.remove('loaded');
+        skelStage.classList.add('sk');
+        skelStage.innerHTML =
+          '<div class="skel-thumb"></div>' +
+          '<div class="skel-lines">' +
+            '<div class="skel-line w1"></div>' +
+            '<div class="skel-line w2"></div>' +
+            '<div class="skel-line w3"></div>' +
+          '</div>';
+      }
+    }
+    setInterval(paintSkeleton, 2600);
+  }
+
+  /* ---------- 토스트 ---------- */
+  var toastBtn = document.getElementById('toastBtn');
+  var toastMsg = document.getElementById('toastMsg');
+  var toastTimer = null;
+  toastBtn.addEventListener('click', function(){
+    clearTimeout(toastTimer);
+    toastMsg.classList.add('show');
+    toastTimer = setTimeout(function(){ toastMsg.classList.remove('show'); }, 2200);
+  });
+
+  /* ---------- 모달 ---------- */
+  var modalBtn = document.getElementById('modalBtn');
+  var modalOverlay = document.getElementById('modalOverlay');
+  var modalClose = document.getElementById('modalClose');
+  modalBtn.addEventListener('click', function(){ modalOverlay.classList.add('open'); });
+  modalClose.addEventListener('click', function(){ modalOverlay.classList.remove('open'); });
+  modalOverlay.addEventListener('click', function(e){
+    if(e.target === modalOverlay) modalOverlay.classList.remove('open');
+  });
+
+  /* ---------- 빈 상태 ---------- */
+  var emptyFilterBtn = document.getElementById('emptyFilterBtn');
+  if(emptyFilterBtn){
+    var emptyList = document.getElementById('emptyList');
+    var emptyState = document.getElementById('emptyState');
+    var emptyReset = document.getElementById('emptyReset');
+    emptyFilterBtn.addEventListener('click', function(){
+      emptyList.style.display = 'none';
+      emptyFilterBtn.style.display = 'none';
+      emptyState.style.display = 'flex';
+    });
+    emptyReset.addEventListener('click', function(){
+      emptyState.style.display = 'none';
+      emptyList.style.display = 'flex';
+      emptyFilterBtn.style.display = 'inline-block';
+    });
+  }
+
+  /* ---------- 알림 배지 ---------- */
+  var bellBtn = document.getElementById('bellBtn');
+  if(bellBtn){
+    var badgeCount = document.getElementById('badgeCount');
+    var bellIcon = document.getElementById('bellIcon');
+    var notifCount = 2;
+    function paintBadge(pop){
+      badgeCount.textContent = notifCount > 9 ? '9+' : String(notifCount);
+      badgeCount.classList.toggle('zero', notifCount <= 0);
+      if(pop){
+        badgeCount.classList.remove('pop');
+        void badgeCount.offsetWidth;
+        badgeCount.classList.add('pop');
+      }
+    }
+    bellBtn.addEventListener('click', function(){
+      notifCount = 0;
+      paintBadge(false);
+      bellBtn.classList.remove('ring');
+      void bellIcon.offsetWidth;
+      bellBtn.classList.add('ring');
+    });
+    setInterval(function(){
+      notifCount++;
+      paintBadge(true);
+    }, 4200);
+    paintBadge(false);
+  }
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
