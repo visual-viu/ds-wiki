@@ -13,25 +13,26 @@
    (search/filter) over a responsive card grid; each card = bounded
    live-demo stage + term explanation. */
 :root{
-  --bg:#f5f2ec;
+  --bg:#f2f2f2;
   --surface:#ffffff;
-  --surface-2:#ede8df;
-  --stage:#eee9e0;
-  --ink:#1c1a22;
-  --ink-soft:#64606f;
-  --ink-faint:#938f9c;
-  --border:rgba(28,26,34,0.1);
-  --accent:#ff3864;
-  --accent-ink:#fff8f4;
-  --cat-motion:#ff3864;
-  --cat-visual:#7c5cff;
-  --cat-component:#009a8d;
-  --cat-feedback:#d98a00;
-  --cat-layout:#2f6fed;
-  --cat-popup:#c2348e;
-  --cat-form:#4d7c0f;
-  --shadow-sm:0 2px 10px -4px rgba(28,26,34,0.15);
-  --shadow-lg:0 20px 44px -18px rgba(28,26,34,0.28);
+  --surface-2:#e6e6e6;
+  --stage:#ececec;
+  --ink:#1f1f1f;
+  --ink-soft:#5c5c5c;
+  --ink-faint:#8f8f8f;
+  --border:rgba(0,0,0,0.1);
+  --accent:#303030;
+  --accent-ink:#fafafa;
+  --cat-motion:#9c5a52;
+  --cat-visual:#6b6b70;
+  --cat-component:#4f8a81;
+  --cat-feedback:#ab8a53;
+  --cat-layout:#4f6f8c;
+  --cat-popup:#8a7152;
+  --cat-form:#6f7a4f;
+  --cat-fund:#5c7d85;
+  --shadow-sm:0 2px 10px -4px rgba(0,0,0,0.12);
+  --shadow-lg:0 20px 44px -18px rgba(0,0,0,0.22);
   --radius-lg:20px;
   --radius-md:14px;
   --radius-sm:9px;
@@ -40,46 +41,48 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#15131c;
-    --surface:#1e1c27;
-    --surface-2:#262432;
-    --stage:#211f2b;
-    --ink:#f2eff8;
-    --ink-soft:#ada8ba;
-    --ink-faint:#746f82;
+    --bg:#161616;
+    --surface:#202020;
+    --surface-2:#282828;
+    --stage:#242424;
+    --ink:#f0f0f0;
+    --ink-soft:#a8a8a8;
+    --ink-faint:#787878;
     --border:rgba(255,255,255,0.1);
-    --accent:#ff5c82;
-    --accent-ink:#1a0d12;
-    --cat-motion:#ff5c82;
-    --cat-visual:#a78bfa;
-    --cat-component:#2dd4bf;
-    --cat-feedback:#fbbf24;
-    --cat-layout:#6fa0ff;
-    --cat-popup:#e879c2;
-    --cat-form:#86c232;
+    --accent:#d4d4d4;
+    --accent-ink:#161616;
+    --cat-motion:#c98f85;
+    --cat-visual:#a6a6ac;
+    --cat-component:#7fc0b5;
+    --cat-feedback:#d4b980;
+    --cat-layout:#86aed0;
+    --cat-popup:#bfa082;
+    --cat-form:#a3b183;
+    --cat-fund:#8fb3ba;
     --shadow-sm:0 2px 10px -4px rgba(0,0,0,0.5);
     --shadow-lg:0 20px 44px -18px rgba(0,0,0,0.7);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#15131c;
-  --surface:#1e1c27;
-  --surface-2:#262432;
-  --stage:#211f2b;
-  --ink:#f2eff8;
-  --ink-soft:#ada8ba;
-  --ink-faint:#746f82;
+  --bg:#161616;
+  --surface:#202020;
+  --surface-2:#282828;
+  --stage:#242424;
+  --ink:#f0f0f0;
+  --ink-soft:#a8a8a8;
+  --ink-faint:#787878;
   --border:rgba(255,255,255,0.1);
-  --accent:#ff5c82;
-  --accent-ink:#1a0d12;
-  --cat-motion:#ff5c82;
-  --cat-visual:#a78bfa;
-  --cat-component:#2dd4bf;
-  --cat-feedback:#fbbf24;
-  --cat-layout:#6fa0ff;
-  --cat-popup:#e879c2;
-  --cat-form:#86c232;
+  --accent:#d4d4d4;
+  --accent-ink:#161616;
+  --cat-motion:#c98f85;
+  --cat-visual:#a6a6ac;
+  --cat-component:#7fc0b5;
+  --cat-feedback:#d4b980;
+  --cat-layout:#86aed0;
+  --cat-popup:#bfa082;
+  --cat-form:#a3b183;
+  --cat-fund:#8fb3ba;
   --shadow-sm:0 2px 10px -4px rgba(0,0,0,0.5);
   --shadow-lg:0 20px 44px -18px rgba(0,0,0,0.7);
   color-scheme: dark;
@@ -111,25 +114,25 @@ button{font-family:inherit;}
   text-align:center;
   overflow:hidden;
   padding:60px 20px 120px;
-  background:linear-gradient(160deg,#120f1c,#1d1830 55%,#2a1f3d);
-  color:#fdfbff;
+  background:linear-gradient(160deg,#101010,#1b1b1b 55%,#242424);
+  color:#fafafa;
 }
 .hero-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:1;}
-.hero-orb.o1{width:420px;height:420px;background:#ff3864;top:-140px;left:-100px;animation:heroFloat1 14s ease-in-out infinite;}
-.hero-orb.o2{width:380px;height:380px;background:#5ad1ff;bottom:-160px;right:-80px;animation:heroFloat2 16s ease-in-out infinite;}
-.hero-orb.o3{width:300px;height:300px;background:#7c5cff;bottom:12%;left:6%;animation:heroFloat1 11s ease-in-out infinite reverse;}
-.hero-orb.o4{width:220px;height:220px;background:#ffd166;top:18%;right:12%;animation:heroFloat2 13s ease-in-out infinite reverse;}
+.hero-orb.o1{width:420px;height:420px;background:#9c5a52;top:-140px;left:-100px;animation:heroFloat1 14s ease-in-out infinite;}
+.hero-orb.o2{width:380px;height:380px;background:#4f6f8c;bottom:-160px;right:-80px;animation:heroFloat2 16s ease-in-out infinite;}
+.hero-orb.o3{width:300px;height:300px;background:#4f8a81;bottom:12%;left:6%;animation:heroFloat1 11s ease-in-out infinite reverse;}
+.hero-orb.o4{width:220px;height:220px;background:#ab8a53;top:18%;right:12%;animation:heroFloat2 13s ease-in-out infinite reverse;}
 @keyframes heroFloat1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(40px,30px) scale(1.08);}}
 @keyframes heroFloat2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-36px,-26px) scale(1.05);}}
 
 .hero-content{position:relative;z-index:3;max-width:760px;}
-.hero-eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:#ff8aa6;margin:0 0 18px;text-transform:uppercase;}
+.hero-eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,0.6);margin:0 0 18px;text-transform:uppercase;}
 .hero-title{font-family:var(--font-display);font-weight:900;font-size:clamp(36px,7vw,76px);line-height:1.1;margin:0 0 20px;text-wrap:balance;}
-.hero-title em{font-style:normal;background:linear-gradient(90deg,#ff8aa6,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.hero-sub{font-size:17px;color:rgba(253,251,255,0.78);max-width:540px;margin:0 auto 32px;}
+.hero-title em{font-style:normal;background:linear-gradient(90deg,#d6d6d6,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-sub{font-size:17px;color:rgba(255,255,255,0.72);max-width:540px;margin:0 auto 32px;}
 .hero-cta{
   display:inline-flex;align-items:center;gap:8px;
-  background:#fff;color:#171521;font-weight:800;font-size:14px;
+  background:#fff;color:#1a1a1a;font-weight:800;font-size:14px;
   padding:14px 28px;border-radius:999px;text-decoration:none;
   transition:transform .2s, box-shadow .2s;
   box-shadow:0 18px 30px -14px rgba(0,0,0,.5);
@@ -146,15 +149,15 @@ button{font-family:inherit;}
   display:flex;width:max-content;gap:28px;
   animation:marquee 26s linear infinite;
   font-family:var(--font-display);font-weight:700;font-size:14px;
-  color:rgba(253,251,255,0.5);letter-spacing:.04em;
+  color:rgba(255,255,255,0.45);letter-spacing:.04em;
   white-space:nowrap;
 }
-.marquee-track .dot{color:#ff8aa6;}
+.marquee-track .dot{color:rgba(255,255,255,0.4);}
 @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
 .scroll-cue{
   position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
-  z-index:3;color:rgba(253,251,255,0.65);font-size:12px;font-weight:700;
+  z-index:3;color:rgba(255,255,255,0.65);font-size:12px;font-weight:700;
   display:flex;flex-direction:column;align-items:center;gap:4px;
   text-decoration:none;
 }
@@ -304,9 +307,9 @@ p.site-sub strong{color:var(--ink);}
   box-shadow:var(--shadow-sm);
   display:flex;
   flex-direction:column;
-  transition:box-shadow .2s, transform .2s;
+  transition:box-shadow .2s;
 }
-.term-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);}
+.term-card:hover{box-shadow:var(--shadow-lg);}
 .term-card.hidden{display:none;}
 
 .stage{
@@ -357,6 +360,7 @@ p.site-sub strong{color:var(--ink);}
 .cat-tag[data-cat="layout"]{color:var(--cat-layout);background:color-mix(in srgb, var(--cat-layout) 14%, transparent);}
 .cat-tag[data-cat="popup"]{color:var(--cat-popup);background:color-mix(in srgb, var(--cat-popup) 14%, transparent);}
 .cat-tag[data-cat="form"]{color:var(--cat-form);background:color-mix(in srgb, var(--cat-form) 14%, transparent);}
+.cat-tag[data-cat="fund"]{color:var(--cat-fund);background:color-mix(in srgb, var(--cat-fund) 14%, transparent);}
 
 .term-card h3{
   font-family:var(--font-display);
@@ -468,11 +472,11 @@ footer{
 }
 .parallax-inner{height:420px;position:relative;}
 .pl-layer{position:absolute;left:0;right:0;will-change:transform;}
-.pl-sky{top:0;height:420px;background:linear-gradient(180deg,#9bd8ff,#eaf7ff);}
-.pl-sun{position:absolute;top:30px;right:40px;width:38px;height:38px;border-radius:50%;background:#ffd166;box-shadow:0 0 30px 6px rgba(255,209,102,.7);}
-.pl-hill-back{top:120px;height:300px;background:#7fb88f;border-radius:50% 50% 0 0 / 60px 60px 0 0;opacity:.75;}
-.pl-hill-front{top:180px;height:260px;background:#4e8a5f;border-radius:50% 50% 0 0/50px 50px 0 0;}
-.pl-tree{position:absolute;bottom:40px;width:10px;height:46px;background:#3c5e2f;border-radius:3px;}
+.pl-sky{top:0;height:420px;background:linear-gradient(180deg,#cfcfcf,#f2f2f2);}
+.pl-sun{position:absolute;top:30px;right:40px;width:38px;height:38px;border-radius:50%;background:#dcdcdc;box-shadow:0 0 30px 6px rgba(220,220,220,.7);}
+.pl-hill-back{top:120px;height:300px;background:#a8a8a8;border-radius:50% 50% 0 0 / 60px 60px 0 0;opacity:.75;}
+.pl-hill-front{top:180px;height:260px;background:#707070;border-radius:50% 50% 0 0/50px 50px 0 0;}
+.pl-tree{position:absolute;bottom:40px;width:10px;height:46px;background:#484848;border-radius:3px;}
 .pl-hint{
   position:absolute;bottom:8px;right:10px;z-index:4;
   font-size:11px;color:var(--ink-faint);
@@ -503,9 +507,9 @@ footer{
    ========================================================= */
 .glass-stage{position:relative;width:100%;height:100%;overflow:hidden;}
 .blob{position:absolute;border-radius:50%;filter:blur(6px);opacity:.85;}
-.blob.b1{width:120px;height:120px;background:#ff6fa5;top:-20px;left:-10px;animation:floatA 7s ease-in-out infinite;}
-.blob.b2{width:110px;height:110px;background:#5ad1ff;bottom:-30px;right:-10px;animation:floatB 8s ease-in-out infinite;}
-.blob.b3{width:90px;height:90px;background:#ffd166;bottom:10px;left:40px;animation:floatA 6s ease-in-out infinite reverse;}
+.blob.b1{width:120px;height:120px;background:#9c5a52;top:-20px;left:-10px;animation:floatA 7s ease-in-out infinite;}
+.blob.b2{width:110px;height:110px;background:#4f6f8c;bottom:-30px;right:-10px;animation:floatB 8s ease-in-out infinite;}
+.blob.b3{width:90px;height:90px;background:#ab8a53;bottom:10px;left:40px;animation:floatA 6s ease-in-out infinite reverse;}
 @keyframes floatA{0%,100%{transform:translate(0,0);}50%{transform:translate(18px,14px);}}
 @keyframes floatB{0%,100%{transform:translate(0,0);}50%{transform:translate(-16px,-12px);}}
 .glass-card{
@@ -545,7 +549,7 @@ footer{
    ========================================================= */
 .mesh-stage{
   width:100%;height:100%;
-  background:linear-gradient(120deg,#ff6fa5,#7c5cff,#5ad1ff,#ffd166);
+  background:linear-gradient(120deg,#9c5a52,#4f8a81,#4f6f8c,#ab8a53);
   background-size:300% 300%;
   animation:meshmove 9s ease infinite;
   display:flex;align-items:center;justify-content:center;
@@ -567,7 +571,7 @@ footer{
 .tilt-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:600px;}
 .tilt-card{
   width:140px;height:120px;border-radius:14px;
-  background:linear-gradient(145deg,#2b2740,#171521);
+  background:linear-gradient(145deg,#2e2e2e,#141414);
   position:relative;overflow:hidden;
   transform:rotateX(0) rotateY(0);
   transition:transform .12s ease-out;
@@ -673,14 +677,14 @@ footer{
    DEMO — 다크모드 토글
    ========================================================= */
 .mini-app{
-  --m-bg:#f3f1ec; --m-surface:#ffffff; --m-soft:#9b96a6; --m-border:rgba(0,0,0,.08);
+  --m-bg:#f2f2f2; --m-surface:#ffffff; --m-soft:#9a9a9a; --m-border:rgba(0,0,0,.08);
   width:84%;height:84%;border-radius:14px;background:var(--m-bg);
   border:1px solid var(--m-border);overflow:hidden;
   display:flex;flex-direction:column;
   transition:background .35s;
   box-shadow:var(--shadow-sm);
 }
-.mini-app.dark{--m-bg:#1c1a24;--m-surface:#262432;--m-soft:#7a7588;--m-border:rgba(255,255,255,.08);}
+.mini-app.dark{--m-bg:#1c1c1c;--m-surface:#262626;--m-soft:#787878;--m-border:rgba(255,255,255,.08);}
 .mini-bar{display:flex;align-items:center;gap:5px;padding:8px 10px;border-bottom:1px solid var(--m-border);}
 .mini-dot{width:7px;height:7px;border-radius:50%;background:var(--m-soft);opacity:.5;}
 .mini-toggle{margin-left:auto;width:26px;height:26px;border-radius:50%;border:none;background:var(--m-surface);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;}
@@ -871,7 +875,7 @@ footer{
   transition:opacity .25s, background .25s;
   z-index:10;
 }
-.modal-overlay.open{opacity:1;pointer-events:auto;background:rgba(10,8,14,0.55);backdrop-filter:blur(2px);}
+.modal-overlay.open{opacity:1;pointer-events:auto;background:rgba(10,10,10,0.55);backdrop-filter:blur(2px);}
 .modal-box{
   width:72%;background:var(--surface);border-radius:12px;padding:16px 16px 14px;
   transform:scale(.85) translateY(10px);transition:transform .25s;
@@ -964,7 +968,7 @@ footer{
 .sheet-stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
 .sheet-trigger{padding:10px 20px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);}
 .sheet-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);opacity:0;pointer-events:none;transition:opacity .25s, background .25s;}
-.sheet-overlay.open{opacity:1;pointer-events:auto;background:rgba(10,8,14,.5);}
+.sheet-overlay.open{opacity:1;pointer-events:auto;background:rgba(10,10,10,.5);}
 .sheet-panel{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:16px 16px 0 0;padding:10px 16px 14px;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow-lg);}
 .sheet-overlay.open .sheet-panel{transform:translateY(0);}
 .sheet-handle{width:36px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 10px;}
@@ -980,6 +984,192 @@ footer{
 .swipe-row{position:relative;width:100%;height:100%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:flex-start;padding:0 12px;transition:transform .3s cubic-bezier(.2,.8,.2,1);font-size:12px;font-weight:700;color:var(--ink);box-sizing:border-box;}
 .swipe-row.open{transform:translateX(-72px);}
 .swipe-hint{font-size:10.5px;color:var(--ink-faint);font-weight:700;background:var(--surface-2);padding:5px 10px;border-radius:999px;border:none;cursor:pointer;}
+
+/* =========================================================
+   DEMO — 드롭다운 내비게이션
+   ========================================================= */
+.dd-wrap{display:flex;align-items:flex-start;justify-content:center;width:100%;height:100%;padding-top:20px;}
+.dd-trigger{position:relative;padding:9px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:700;color:var(--ink-soft);}
+.dd-menu{
+  position:absolute;top:calc(100% + 6px);left:0;min-width:140px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  box-shadow:var(--shadow-lg);padding:6px;
+  display:flex;flex-direction:column;gap:2px;
+  opacity:0;pointer-events:none;transform:translateY(4px);
+  transition:opacity .18s, transform .18s;
+  z-index:6;
+}
+.dd-trigger:hover .dd-menu,.dd-trigger:focus-within .dd-menu{opacity:1;pointer-events:auto;transform:translateY(0);}
+.dd-menu a{display:block;padding:7px 10px;border-radius:7px;font-size:12px;font-weight:600;color:var(--ink-soft);text-decoration:none;}
+.dd-menu a:hover{background:var(--surface-2);color:var(--ink);}
+
+/* =========================================================
+   DEMO — 타입 스케일
+   ========================================================= */
+.typescale{display:flex;flex-direction:column;gap:5px;width:88%;}
+.ts-row{display:flex;align-items:baseline;gap:8px;}
+.ts-row .ts-tag{font-size:9.5px;font-weight:700;color:var(--ink-faint);width:28px;flex-shrink:0;}
+.ts-row .ts-sample{font-family:var(--font-display);font-weight:800;color:var(--ink);line-height:1;}
+
+/* =========================================================
+   DEMO — 행간 & 자간
+   ========================================================= */
+.spacing-demo{display:flex;flex-direction:column;align-items:center;gap:10px;width:88%;}
+.spacing-sample{font-size:11.5px;color:var(--ink-soft);line-height:1.1;letter-spacing:-0.02em;transition:line-height .25s, letter-spacing .25s;}
+.spacing-sample.loose{line-height:2;letter-spacing:.06em;}
+.spacing-toggle{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+
+/* =========================================================
+   DEMO — 컬러 팔레트 / 보색
+   ========================================================= */
+.swatch-row{display:flex;gap:10px;}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.swatch-chip{width:44px;height:44px;border-radius:10px;box-shadow:var(--shadow-sm);}
+.swatch span{font-size:9.5px;color:var(--ink-faint);font-weight:700;}
+.compl-row{display:flex;gap:4px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.compl-row div{width:70px;height:70px;}
+
+/* =========================================================
+   DEMO — 색상 대비(WCAG)
+   ========================================================= */
+.contrast-demo{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.contrast-box{width:150px;height:60px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;transition:background .25s, color .25s;}
+.contrast-box.bad{background:#cfcfcf;color:#a8a8a8;}
+.contrast-box.good{background:#1f1f1f;color:#ffffff;}
+.contrast-pill{font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px;}
+.contrast-pill.bad{color:#9c5a52;background:color-mix(in srgb, #9c5a52 16%, transparent);}
+.contrast-pill.good{color:#4f8a81;background:color-mix(in srgb, #4f8a81 16%, transparent);}
+.contrast-btn{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+
+/* =========================================================
+   DEMO — 화이트스페이스
+   ========================================================= */
+.white-demo{display:flex;flex-direction:column;align-items:center;gap:10px;width:88%;}
+.white-box{display:flex;flex-direction:column;gap:3px;width:100%;padding:6px;border-radius:10px;background:var(--surface-2);transition:gap .25s, padding .25s;}
+.white-box.roomy{gap:10px;padding:14px;}
+.white-row{height:9px;border-radius:4px;background:var(--ink-faint);opacity:.4;}
+.white-toggle{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+
+/* =========================================================
+   DEMO — 비주얼 하이어라키
+   ========================================================= */
+.hier-demo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:80%;}
+.hier-demo .h-title{font-family:var(--font-display);font-weight:900;font-size:20px;color:var(--ink);margin:0;}
+.hier-demo .h-sub{font-size:12px;font-weight:700;color:var(--ink-soft);margin:0;}
+.hier-demo .h-body{font-size:10.5px;color:var(--ink-faint);margin:0;}
+
+/* =========================================================
+   DEMO — 8pt 그리드 시스템
+   ========================================================= */
+.grid8-demo{position:relative;width:90%;height:84px;background-image:radial-gradient(var(--border) 1px, transparent 1px);background-size:8px 8px;border-radius:8px;}
+.grid8-block{position:absolute;background:var(--cat-fund);opacity:.75;border-radius:4px;}
+.grid8-block.a{top:8px;left:8px;width:64px;height:24px;}
+.grid8-block.b{top:40px;left:8px;width:40px;height:16px;}
+
+/* =========================================================
+   DEMO — Z 패턴 레이아웃
+   ========================================================= */
+.zpattern{position:relative;width:120px;height:100px;}
+.zpattern svg{width:100%;height:100%;}
+.zpattern path{fill:none;stroke:var(--border);stroke-width:2;stroke-dasharray:4 4;}
+.zpattern .dot{offset-path:path('M4,8 L116,8 L4,92 L116,92');animation:zmove 4s linear infinite;}
+.zpattern circle.dot{fill:var(--cat-fund);}
+@keyframes zmove{to{offset-distance:100%;}}
+
+/* =========================================================
+   DEMO — 아이소메트릭 카드
+   ========================================================= */
+.iso-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:500px;}
+.iso-card{
+  width:90px;height:70px;background:var(--cat-fund);border-radius:10px;
+  transform:rotateX(55deg) rotateZ(-45deg);
+  transition:transform .3s;
+  box-shadow:0 20px 20px -10px rgba(0,0,0,.25);
+}
+.iso-wrap:hover .iso-card{transform:rotateX(0) rotateZ(0);}
+
+/* =========================================================
+   DEMO — 듀오톤
+   ========================================================= */
+.duotone-stage{position:relative;width:100%;height:100%;overflow:hidden;background:#2a2a2a;}
+.duotone-shape{
+  position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:16px;
+  background:linear-gradient(135deg,var(--cat-motion),var(--cat-fund));
+  animation:duotoneshift 6s ease-in-out infinite;
+}
+@keyframes duotoneshift{0%,100%{background:linear-gradient(135deg,var(--cat-motion),var(--cat-fund));}50%{background:linear-gradient(135deg,var(--cat-fund),var(--cat-feedback));}}
+
+/* =========================================================
+   DEMO — 보더 래디우스 스케일
+   ========================================================= */
+.radius-row{display:flex;align-items:flex-end;gap:10px;}
+.radius-row div{width:38px;height:38px;background:var(--cat-fund);}
+.radius-row span{display:block;text-align:center;font-size:9px;color:var(--ink-faint);margin-top:4px;font-weight:700;}
+
+/* =========================================================
+   DEMO — 엘리베이션 스케일
+   ========================================================= */
+.elev-demo{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.elev-card{width:70px;height:46px;border-radius:10px;background:var(--surface);transition:box-shadow .25s;}
+.elev-card.lv1{box-shadow:0 1px 3px rgba(0,0,0,.15);}
+.elev-card.lv2{box-shadow:0 4px 8px -2px rgba(0,0,0,.2);}
+.elev-card.lv3{box-shadow:0 10px 18px -6px rgba(0,0,0,.28);}
+.elev-card.lv4{box-shadow:0 22px 32px -10px rgba(0,0,0,.36);}
+.elev-row{display:flex;gap:6px;}
+.elev-btn{width:24px;height:24px;border-radius:50%;border:1px solid var(--border);background:var(--surface);font-size:10px;font-weight:800;color:var(--ink-soft);cursor:pointer;}
+.elev-btn.active{background:var(--ink);color:var(--bg);}
+
+/* =========================================================
+   DEMO — 아이콘 스트로크 시스템
+   ========================================================= */
+.icon-sys-row{display:flex;gap:14px;}
+.icon-sys-row svg{width:24px;height:24px;fill:none;stroke:var(--ink-soft);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+/* =========================================================
+   DEMO — 반응형 브레이크포인트
+   ========================================================= */
+.bp-demo{display:flex;flex-direction:column;align-items:center;gap:10px;width:90%;}
+.bp-frame{display:grid;gap:4px;width:100%;height:56px;transition:width .3s, grid-template-columns .3s;}
+.bp-frame div{background:var(--cat-fund);border-radius:4px;opacity:.7;}
+.bp-tabs{display:flex;gap:4px;background:var(--surface-2);padding:3px;border-radius:999px;}
+.bp-tab{border:none;background:transparent;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;color:var(--ink-faint);cursor:pointer;}
+.bp-tab.active{background:var(--surface);color:var(--ink);}
+
+/* =========================================================
+   DEMO — 이징 커브
+   ========================================================= */
+.ease-demo{display:flex;flex-direction:column;align-items:center;gap:10px;width:88%;}
+.ease-track{position:relative;width:100%;height:4px;background:var(--surface-2);border-radius:999px;}
+.ease-ball{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;background:var(--cat-fund);transform:translate(0,-50%);}
+.ease-ball.run{animation:easerun 1.1s both;}
+.ease-ball.linear.run{animation-timing-function:linear;}
+.ease-ball.ease.run{animation-timing-function:cubic-bezier(.45,0,.1,1);}
+.ease-ball.bounce.run{animation-timing-function:cubic-bezier(.68,-0.55,.27,1.55);}
+@keyframes easerun{from{left:0;}to{left:calc(100% - 14px);}}
+.ease-btns{display:flex;gap:6px;}
+.ease-btn{padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:10.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+.ease-btn.active{background:var(--ink);color:var(--bg);}
+
+/* =========================================================
+   DEMO — 스태거 애니메이션
+   ========================================================= */
+.stagger-demo{display:flex;flex-direction:column;align-items:center;gap:10px;width:80%;}
+.stagger-list{display:flex;flex-direction:column;gap:6px;width:100%;}
+.stagger-item{height:16px;border-radius:6px;background:var(--cat-fund);opacity:0;transform:translateX(-10px);}
+.stagger-item.go{animation:staggerin .4s ease forwards;}
+.stagger-item:nth-child(1){animation-delay:0s;}
+.stagger-item:nth-child(2){animation-delay:.08s;}
+.stagger-item:nth-child(3){animation-delay:.16s;}
+.stagger-item:nth-child(4){animation-delay:.24s;}
+@keyframes staggerin{to{opacity:1;transform:translateX(0);}}
+.stagger-btn{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+
+/* =========================================================
+   DEMO — 마이크로카피
+   ========================================================= */
+.copy-demo{display:flex;flex-direction:column;align-items:center;gap:12px;width:86%;}
+.copy-box{width:100%;padding:12px;border-radius:10px;background:var(--surface-2);font-size:12px;font-weight:600;color:var(--ink-soft);text-align:center;transition:background .2s;}
+.copy-toggle{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
 
 @media (max-width:620px){
   .controls{flex-direction:column;align-items:stretch;}
@@ -999,7 +1189,7 @@ footer{
   <div class="hero-content">
     <p class="hero-eyebrow">LIVE WEB DESIGN GLOSSARY</p>
     <h1 class="hero-title">움직여야 <em>이해되는</em><br>웹디자인 용어 사전</h1>
-    <p class="hero-sub">그리드, 패럴랙스, 글래스모피즘, 메가 메뉴, 바텀시트까지 — 읽기만 해선 감이 안 오는 34가지 용어를 직접 호버·클릭·스크롤·스와이프하며 익혀보세요.</p>
+    <p class="hero-sub">타이포그래피·컬러 이론 같은 디자인 기초부터 그리드, 패럴랙스, 메가 메뉴, 바텀시트까지 — 읽기만 해선 감이 안 오는 53가지 용어를 직접 호버·클릭·스크롤·스와이프하며 익혀보세요.</p>
     <a class="hero-cta" href="#directory">용어 둘러보기 ↓</a>
   </div>
   <div class="hero-marquee" aria-hidden="true">
@@ -1022,7 +1212,8 @@ footer{
       <input id="searchInput" type="text" placeholder="용어 검색 (예: 그리드, 다크모드, 폼...)">
     </div>
     <div class="chips" id="chipRow">
-      <button class="chip active" data-cat="all">전체 34</button>
+      <button class="chip active" data-cat="all">전체 53</button>
+      <button class="chip" data-cat="fund">디자인 기초</button>
       <button class="chip" data-cat="layout">레이아웃 &amp; 내비게이션</button>
       <button class="chip" data-cat="motion">인터랙션 &amp; 모션</button>
       <button class="chip" data-cat="visual">비주얼 스타일</button>
@@ -1032,7 +1223,7 @@ footer{
       <button class="chip" data-cat="feedback">로딩 &amp; 피드백</button>
     </div>
   </div>
-  <p class="result-line" id="resultLine"><b>34개</b>의 용어를 보고 있습니다.</p>
+  <p class="result-line" id="resultLine"><b>53개</b>의 용어를 보고 있습니다.</p>
 
   <div class="legend">
     <div class="legend-item"><span class="legend-badge">HOVER</span> 마우스를 올려보세요</div>
@@ -1040,6 +1231,7 @@ footer{
     <div class="legend-item"><span class="legend-badge">SCROLL</span> 영역 안에서 스크롤해보세요</div>
     <div class="legend-item"><span class="legend-badge">TYPE</span> 직접 입력해보세요</div>
     <div class="legend-item"><span class="legend-badge">AUTO</span> 자동으로 반복 재생됩니다</div>
+    <div class="legend-item"><span class="legend-badge">VIEW</span> 그대로 살펴보세요</div>
   </div>
 </header>
 
@@ -1163,6 +1355,27 @@ footer{
       <h3>메가 메뉴<span class="en">Mega Menu</span></h3>
       <p class="desc">내비게이션 항목에 마우스를 올리면 여러 카테고리와 링크를 한 번에 보여주는 넓은 드롭다운 패널입니다. 일반 드롭다운보다 훨씬 많은 정보를 한 화면에서 탐색할 수 있게 해줍니다.</p>
       <p class="usage"><b>실무 활용 —</b> 쇼핑몰의 "카테고리"처럼 하위 메뉴가 아주 많은 내비게이션에서 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 드롭다운 내비게이션 -->
+  <article class="term-card" data-category="layout" data-search="드롭다운 내비게이션 dropdown navigation 호버 서브메뉴">
+    <div class="stage"><span class="stage-badge">HOVER</span>
+      <div class="dd-wrap">
+        <div class="dd-trigger" tabindex="0">설정 ▾
+          <div class="dd-menu">
+            <a href="#">프로필 수정</a>
+            <a href="#">알림 설정</a>
+            <a href="#">로그아웃</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span>
+      <h3>드롭다운 내비게이션<span class="en">Dropdown Navigation</span></h3>
+      <p class="desc">메뉴 항목에 마우스를 올리면 바로 아래에 한 줄짜리 하위 메뉴가 펼쳐지는 패턴입니다. 메가 메뉴보다 가볍고, 클릭 없이도 하위 메뉴를 미리 보여줘 탐색 속도를 높입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 계정 메뉴, 설정처럼 하위 항목이 몇 개 안 되는 메뉴를 호버만으로 빠르게 펼칠 때 사용합니다.</p>
     </div>
   </article>
 
@@ -1353,7 +1566,7 @@ footer{
 
   <!-- 글래스모피즘 -->
   <article class="term-card" data-category="visual" data-search="글래스모피즘 glassmorphism 블러 반투명 유리">
-    <div class="stage" style="background:linear-gradient(135deg,#3a2f57,#1c1830);"><span class="stage-badge">AUTO</span>
+    <div class="stage" style="background:linear-gradient(135deg,#3a3a3a,#1c1c1c);"><span class="stage-badge">AUTO</span>
       <div class="glass-stage">
         <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
         <div class="glass-card">
@@ -1747,10 +1960,332 @@ footer{
     </div>
   </article>
 
+  <!-- 타입 스케일 -->
+  <article class="term-card" data-category="fund" data-search="타입 스케일 type scale 폰트 크기 체계">
+    <div class="stage"><span class="stage-badge">VIEW</span>
+      <div class="typescale">
+        <div class="ts-row"><span class="ts-tag">32</span><span class="ts-sample" style="font-size:22px;">제목</span></div>
+        <div class="ts-row"><span class="ts-tag">24</span><span class="ts-sample" style="font-size:17px;">소제목</span></div>
+        <div class="ts-row"><span class="ts-tag">19</span><span class="ts-sample" style="font-size:14px;">본문 강조</span></div>
+        <div class="ts-row"><span class="ts-tag">15</span><span class="ts-sample" style="font-size:12px;font-weight:500;">본문</span></div>
+        <div class="ts-row"><span class="ts-tag">13</span><span class="ts-sample" style="font-size:10.5px;font-weight:500;">캡션</span></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>타입 스케일<span class="en">Type Scale</span></h3>
+      <p class="desc">제목부터 캡션까지 글자 크기를 일정한 비율로 단계화한 체계입니다. 크기를 마음대로 정하지 않고 정해진 단계 안에서만 고르면 화면 전체의 위계가 자연스럽게 통일됩니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 디자인 시스템을 처음 세울 때 색상 토큰과 함께 가장 먼저 정의하는 기본 규칙입니다.</p>
+    </div>
+  </article>
+
+  <!-- 행간 & 자간 -->
+  <article class="term-card" data-category="fund" data-search="행간 자간 line height letter spacing 가독성">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="spacing-demo">
+        <p class="spacing-sample" id="spacingSample">좋은 타이포그래피는 읽는 속도와 피로도를 결정합니다.</p>
+        <button class="spacing-toggle" id="spacingToggle">넓게 보기</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>행간 &amp; 자간<span class="en">Line-height / Letter-spacing</span></h3>
+      <p class="desc">줄과 줄 사이 간격(행간), 글자와 글자 사이 간격(자간)을 조절하는 값입니다. 같은 글자라도 이 두 값에 따라 답답해 보이거나 술술 읽히는 느낌이 완전히 달라집니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 본문은 넉넉한 행간으로 가독성을, 큰 제목은 좁은 자간으로 밀도감을 줄 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 컬러 팔레트 -->
+  <article class="term-card" data-category="fund" data-search="컬러 팔레트 color palette 스와치 색상 체계">
+    <div class="stage"><span class="stage-badge">VIEW</span>
+      <div class="swatch-row">
+        <div class="swatch"><div class="swatch-chip" style="background:var(--cat-motion);"></div><span>Primary</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:var(--cat-layout);"></div><span>Secondary</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:var(--cat-fund);"></div><span>Accent</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:var(--ink-faint);"></div><span>Neutral</span></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>컬러 팔레트<span class="en">Color Palette</span></h3>
+      <p class="desc">주 색상, 보조 색상, 강조 색상, 중립 색상처럼 역할이 정해진 색상 모음입니다. 느낌대로 색을 고르는 대신 역할별로 미리 정해두면 어디에 어떤 색을 써야 할지 고민할 필요가 없습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 브랜드 아이덴티티와 디자인 시스템의 색상 토큰을 정의할 때 가장 먼저 만드는 기준입니다.</p>
+    </div>
+  </article>
+
+  <!-- 보색 대비 -->
+  <article class="term-card" data-category="fund" data-search="보색 대비 complementary colors 색상환">
+    <div class="stage"><span class="stage-badge">VIEW</span>
+      <div class="compl-row">
+        <div style="background:var(--cat-motion);"></div>
+        <div style="background:var(--cat-component);"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>보색 대비<span class="en">Complementary Colors</span></h3>
+      <p class="desc">색상환에서 서로 정반대에 위치해 나란히 두면 가장 강한 대비를 만드는 색 조합입니다. 두 색이 서로를 더 선명해 보이게 끌어올려 줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 버튼이나 배지처럼 눈에 띄어야 하는 요소를 배경과 확실히 구분하고 싶을 때 참고합니다.</p>
+    </div>
+  </article>
+
+  <!-- 색상 대비(WCAG) -->
+  <article class="term-card" data-category="fund" data-search="색상 대비 접근성 wcag contrast ratio 명도 대비">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="contrast-demo">
+        <div class="contrast-box bad" id="contrastBox">가독성 테스트</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="contrast-pill bad" id="contrastPill">대비 부족 · 1.6:1</span>
+          <button class="contrast-btn" id="contrastBtn">대비 개선</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>색상 대비(WCAG)<span class="en">Color Contrast</span></h3>
+      <p class="desc">텍스트와 배경의 명도 차이를 수치로 나타낸 기준입니다. 웹 접근성 지침(WCAG)은 일반 텍스트에 최소 4.5:1의 대비비를 권장하며, 이를 지키지 않으면 저시력 사용자가 글자를 읽기 어렵습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 버튼 위 텍스트, 플레이스홀더처럼 자주 놓치는 저대비 영역을 점검할 때 기준으로 삼습니다.</p>
+    </div>
+  </article>
+
+  <!-- 화이트스페이스 -->
+  <article class="term-card" data-category="fund" data-search="화이트스페이스 whitespace 여백 negative space">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="white-demo">
+        <div class="white-box" id="whiteBox">
+          <div class="white-row" style="width:80%;"></div>
+          <div class="white-row" style="width:55%;"></div>
+          <div class="white-row" style="width:65%;"></div>
+        </div>
+        <button class="white-toggle" id="whiteToggle">여백 늘리기</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>화이트스페이스<span class="en">Whitespace</span></h3>
+      <p class="desc">요소 사이에 의도적으로 비워둔 공간입니다. 아무것도 없는 여백처럼 보이지만, 콘텐츠를 숨 쉬게 하고 어디까지가 한 덩어리인지 구분해주는 적극적인 디자인 요소입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 콘텐츠가 빽빽해 답답해 보일 때, 글자 크기를 줄이기 전에 먼저 여백부터 늘려보는 것이 정석입니다.</p>
+    </div>
+  </article>
+
+  <!-- 비주얼 하이어라키 -->
+  <article class="term-card" data-category="fund" data-search="비주얼 하이어라키 visual hierarchy 시각적 위계">
+    <div class="stage"><span class="stage-badge">VIEW</span>
+      <div class="hier-demo">
+        <p class="h-title">48% 성장</p>
+        <p class="h-sub">지난 분기 대비 매출</p>
+        <p class="h-body">2024년 4분기 리포트 기준, 전체 카테고리 평균 수치입니다.</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>비주얼 하이어라키<span class="en">Visual Hierarchy</span></h3>
+      <p class="desc">크기, 굵기, 색, 위치 차이를 이용해 무엇을 먼저 보고 무엇을 나중에 볼지 순서를 설계하는 것입니다. 모든 것이 같은 크기면 아무것도 중요해 보이지 않습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 대시보드의 핵심 지표, 랜딩 페이지의 핵심 메시지처럼 한눈에 들어와야 하는 정보를 설계할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 8pt 그리드 시스템 -->
+  <article class="term-card" data-category="fund" data-search="8pt 그리드 시스템 8 point grid 간격 체계">
+    <div class="stage"><span class="stage-badge">VIEW</span>
+      <div class="grid8-demo">
+        <div class="grid8-block a"></div>
+        <div class="grid8-block b"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>8pt 그리드 시스템<span class="en">8pt Grid System</span></h3>
+      <p class="desc">여백, 크기, 위치 값을 모두 8의 배수(8, 16, 24, 32…)로만 정하는 간격 규칙입니다. 숫자를 마음대로 고르지 않으니 화면 곳곳의 간격이 저절로 정돈되어 보입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 디자인 툴의 스페이싱 토큰, 컴포넌트 패딩·마진 값을 정할 때 기준 단위로 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- Z 패턴 레이아웃 -->
+  <article class="term-card" data-category="fund" data-search="z 패턴 레이아웃 z pattern 시선 흐름 eye path">
+    <div class="stage"><span class="stage-badge">AUTO</span>
+      <div class="zpattern">
+        <svg viewBox="0 0 120 100">
+          <path d="M4,8 L116,8 L4,92 L116,92"/>
+          <circle class="dot" r="5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>Z 패턴 레이아웃<span class="en">Z-Pattern Layout</span></h3>
+      <p class="desc">사람의 시선이 화면을 왼쪽 위 → 오른쪽 위 → 왼쪽 아래 → 오른쪽 아래 순서로, 알파벳 Z 모양을 그리며 훑는다는 시선 흐름 이론입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 로고는 왼쪽 위, 핵심 버튼(CTA)은 오른쪽 아래처럼 시선이 머무는 지점에 중요한 요소를 배치할 때 참고합니다.</p>
+    </div>
+  </article>
+
+  <!-- 아이소메트릭 카드 -->
+  <article class="term-card" data-category="fund" data-search="아이소메트릭 isometric illustration 3d 일러스트">
+    <div class="stage"><span class="stage-badge">HOVER</span>
+      <div class="iso-wrap"><div class="iso-card"></div></div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>아이소메트릭 일러스트<span class="en">Isometric Illustration</span></h3>
+      <p class="desc">원근감(소실점) 없이 가로·세로·높이를 같은 비율로 유지한 채 비스듬히 내려다보듯 그리는 기법입니다. 입체감은 있지만 실사처럼 과하지 않아 깔끔한 인상을 줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 서비스 소개 페이지, 빈 상태(empty state) 일러스트처럼 친근하면서도 정돈된 느낌이 필요할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 듀오톤 -->
+  <article class="term-card" data-category="fund" data-search="듀오톤 duotone 이미지 효과 투톤">
+    <div class="stage" style="padding:0;"><span class="stage-badge">AUTO</span>
+      <div class="duotone-stage"><div class="duotone-shape"></div></div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>듀오톤<span class="en">Duotone</span></h3>
+      <p class="desc">이미지의 어두운 부분과 밝은 부분을 각각 서로 다른 두 가지 색으로 치환하는 효과입니다. 사진의 디테일은 유지하면서 브랜드 색으로 분위기를 통일할 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 출처가 다른 여러 사진을 하나의 섹션에 섞어 써야 할 때, 색을 통일해 일관된 톤을 유지하는 용도로 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 보더 래디우스 스케일 -->
+  <article class="term-card" data-category="fund" data-search="보더 래디우스 스케일 border radius scale 둥근 모서리">
+    <div class="stage"><span class="stage-badge">VIEW</span>
+      <div class="radius-row">
+        <div style="border-radius:0px;"><span>0</span></div>
+        <div style="border-radius:4px;"><span>4</span></div>
+        <div style="border-radius:10px;"><span>10</span></div>
+        <div style="border-radius:16px;"><span>16</span></div>
+        <div style="border-radius:999px;"><span>Full</span></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>보더 래디우스 스케일<span class="en">Radius Scale</span></h3>
+      <p class="desc">모서리를 둥글리는 정도를 0부터 완전한 원까지 몇 단계로 미리 정해둔 값입니다. 컴포넌트마다 제각각 둥글기가 다르면 화면이 산만해 보입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 버튼은 많이 둥글게, 카드는 적당히, 모달은 크게처럼 요소의 성격에 맞춰 일관되게 적용할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 엘리베이션 스케일 -->
+  <article class="term-card" data-category="fund" data-search="엘리베이션 스케일 elevation shadow scale 그림자 단계">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="elev-demo">
+        <div class="elev-card lv1" id="elevCard"></div>
+        <div class="elev-row" id="elevRow">
+          <button class="elev-btn active" data-lv="1">1</button>
+          <button class="elev-btn" data-lv="2">2</button>
+          <button class="elev-btn" data-lv="3">3</button>
+          <button class="elev-btn" data-lv="4">4</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>엘리베이션 스케일<span class="en">Elevation Scale</span></h3>
+      <p class="desc">그림자의 크기와 흐림 정도를 단계별로 나눠 요소가 화면 위에서 얼마나 '떠' 있는지를 표현하는 체계입니다. 그림자가 클수록 더 위에 떠 있는 것처럼 보입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 카드, 드롭다운, 모달처럼 쌓이는 레이어의 순서를 사용자가 직관적으로 느끼게 할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 아이콘 스트로크 시스템 -->
+  <article class="term-card" data-category="fund" data-search="아이콘 스트로크 시스템 icon stroke system 선 굵기">
+    <div class="stage"><span class="stage-badge">VIEW</span>
+      <div class="icon-sys-row">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>아이콘 스트로크 시스템<span class="en">Icon Stroke System</span></h3>
+      <p class="desc">한 세트의 아이콘 전체가 같은 선 굵기, 같은 모서리 둥글기, 같은 크기 비율을 따르도록 통일하는 규칙입니다. 하나라도 어긋나면 눈에 거슬립니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 서로 다른 출처의 아이콘을 섞어 쓸 때, 선 굵기만 통일해도 하나의 세트처럼 보이게 만들 수 있습니다.</p>
+    </div>
+  </article>
+
+  <!-- 반응형 브레이크포인트 -->
+  <article class="term-card" data-category="fund" data-search="반응형 브레이크포인트 responsive breakpoint 모바일 태블릿 데스크톱">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="bp-demo">
+        <div class="bp-frame" id="bpFrame" style="grid-template-columns:repeat(1,1fr);width:40%;">
+          <div></div>
+        </div>
+        <div class="bp-tabs" id="bpTabs">
+          <button class="bp-tab active" data-cols="1" data-w="40%">모바일</button>
+          <button class="bp-tab" data-cols="2" data-w="70%">태블릿</button>
+          <button class="bp-tab" data-cols="3" data-w="100%">데스크톱</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>반응형 브레이크포인트<span class="en">Responsive Breakpoints</span></h3>
+      <p class="desc">화면 너비가 특정 기준을 넘을 때 레이아웃을 바꾸는 분기점입니다. 그 기준값 자체를 브레이크포인트라고 부릅니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 모바일에서는 1열, 태블릿에서는 2열, 데스크톱에서는 3열처럼 화면 크기별로 레이아웃을 다르게 설계할 때 기준으로 삼습니다.</p>
+    </div>
+  </article>
+
+  <!-- 이징 커브 -->
+  <article class="term-card" data-category="fund" data-search="이징 커브 easing function 애니메이션 가속 곡선">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="ease-demo">
+        <div class="ease-track"><div class="ease-ball linear" id="easeBall"></div></div>
+        <div class="ease-btns" id="easeBtns">
+          <button class="ease-btn active" data-type="linear">Linear</button>
+          <button class="ease-btn" data-type="ease">Ease</button>
+          <button class="ease-btn" data-type="bounce">Bounce</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>이징 커브<span class="en">Easing Curve</span></h3>
+      <p class="desc">애니메이션이 시간에 따라 얼마나 빠르거나 느리게 움직이는지를 결정하는 가속 곡선입니다. 등속으로 움직이는 linear보다 자연스럽게 붙었다 떨어지는 커브가 훨씬 생동감 있게 느껴집니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 모달이 열리거나 버튼이 눌릴 때, 어색한 기계적인 움직임 대신 자연스러운 움직임을 만들고 싶을 때 선택합니다.</p>
+    </div>
+  </article>
+
+  <!-- 스태거 애니메이션 -->
+  <article class="term-card" data-category="fund" data-search="스태거 애니메이션 stagger animation 순차 등장">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="stagger-demo">
+        <div class="stagger-list" id="staggerList">
+          <div class="stagger-item" style="width:90%;"></div>
+          <div class="stagger-item" style="width:70%;"></div>
+          <div class="stagger-item" style="width:80%;"></div>
+          <div class="stagger-item" style="width:55%;"></div>
+        </div>
+        <button class="stagger-btn" id="staggerBtn">다시 재생</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>스태거 애니메이션<span class="en">Staggered Animation</span></h3>
+      <p class="desc">여러 요소가 동시에 나타나지 않고, 아주 짧은 시간차를 두고 순서대로 하나씩 나타나는 효과입니다. 목록이 쏟아지듯 생동감 있게 등장합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 리스트, 카드 그리드, 메뉴 항목처럼 여러 개가 한 번에 등장하는 화면에서 리듬감을 주고 싶을 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 마이크로카피 -->
+  <article class="term-card" data-category="fund" data-search="마이크로카피 microcopy ux writing 문구">
+    <div class="stage"><span class="stage-badge">CLICK</span>
+      <div class="copy-demo">
+        <p class="copy-box" id="copyBox">오류: 요청이 실패했습니다. (코드 500)</p>
+        <button class="copy-toggle" id="copyToggle">더 친절하게</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <span class="cat-tag" data-cat="fund">디자인 기초</span>
+      <h3>마이크로카피<span class="en">Microcopy</span></h3>
+      <p class="desc">버튼, 오류 메시지, 빈 상태 안내문처럼 화면 속 아주 짧은 문구입니다. 몇 글자 안 되지만 사용자가 그 순간 느끼는 안도감이나 짜증을 좌우합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 딱딱한 시스템 오류 메시지를 사람이 이해하기 쉽고 다음 행동을 알려주는 말투로 바꿀 때 사용합니다.</p>
+    </div>
+  </article>
+
 </div>
 </main>
 
-<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 34개 용어 수록</footer>
+<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 53개 용어 수록</footer>
 
 <script>
 (function(){
@@ -2233,6 +2768,123 @@ footer{
       paintBadge(true);
     }, 4200);
     paintBadge(false);
+  }
+
+  /* ---------- 행간 & 자간 ---------- */
+  var spacingToggle = document.getElementById('spacingToggle');
+  if(spacingToggle){
+    var spacingSample = document.getElementById('spacingSample');
+    spacingToggle.addEventListener('click', function(){
+      var loose = spacingSample.classList.toggle('loose');
+      spacingToggle.textContent = loose ? '좁게 보기' : '넓게 보기';
+    });
+  }
+
+  /* ---------- 색상 대비(WCAG) ---------- */
+  var contrastBtn = document.getElementById('contrastBtn');
+  if(contrastBtn){
+    var contrastBox = document.getElementById('contrastBox');
+    var contrastPill = document.getElementById('contrastPill');
+    contrastBtn.addEventListener('click', function(){
+      var good = contrastBox.classList.toggle('good');
+      contrastBox.classList.toggle('bad', !good);
+      contrastPill.classList.toggle('good', good);
+      contrastPill.classList.toggle('bad', !good);
+      contrastPill.textContent = good ? 'AA 통과 · 15.8:1' : '대비 부족 · 1.6:1';
+      contrastBtn.textContent = good ? '원래대로' : '대비 개선';
+    });
+  }
+
+  /* ---------- 화이트스페이스 ---------- */
+  var whiteToggle = document.getElementById('whiteToggle');
+  if(whiteToggle){
+    var whiteBox = document.getElementById('whiteBox');
+    whiteToggle.addEventListener('click', function(){
+      var roomy = whiteBox.classList.toggle('roomy');
+      whiteToggle.textContent = roomy ? '여백 줄이기' : '여백 늘리기';
+    });
+  }
+
+  /* ---------- 엘리베이션 스케일 ---------- */
+  var elevRow = document.getElementById('elevRow');
+  if(elevRow){
+    var elevCard = document.getElementById('elevCard');
+    elevRow.addEventListener('click', function(e){
+      var btn = e.target.closest('.elev-btn');
+      if(!btn) return;
+      elevRow.querySelectorAll('.elev-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      elevCard.className = 'elev-card lv' + btn.dataset.lv;
+    });
+  }
+
+  /* ---------- 반응형 브레이크포인트 ---------- */
+  var bpTabs = document.getElementById('bpTabs');
+  if(bpTabs){
+    var bpFrame = document.getElementById('bpFrame');
+    bpTabs.addEventListener('click', function(e){
+      var btn = e.target.closest('.bp-tab');
+      if(!btn) return;
+      bpTabs.querySelectorAll('.bp-tab').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var cols = parseInt(btn.dataset.cols, 10);
+      bpFrame.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
+      bpFrame.style.width = btn.dataset.w;
+      bpFrame.innerHTML = '';
+      for(var i = 0; i < cols; i++){
+        bpFrame.appendChild(document.createElement('div'));
+      }
+    });
+  }
+
+  /* ---------- 이징 커브 ---------- */
+  var easeBtns = document.getElementById('easeBtns');
+  if(easeBtns){
+    var easeBall = document.getElementById('easeBall');
+    easeBtns.addEventListener('click', function(e){
+      var btn = e.target.closest('.ease-btn');
+      if(!btn) return;
+      easeBtns.querySelectorAll('.ease-btn').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      easeBall.classList.remove('linear', 'ease', 'bounce', 'run');
+      void easeBall.offsetWidth;
+      easeBall.classList.add(btn.dataset.type);
+      void easeBall.offsetWidth;
+      easeBall.classList.add('run');
+    });
+    easeBall.addEventListener('click', function(){
+      easeBall.classList.remove('run');
+      void easeBall.offsetWidth;
+      easeBall.classList.add('run');
+    });
+  }
+
+  /* ---------- 스태거 애니메이션 ---------- */
+  var staggerBtn = document.getElementById('staggerBtn');
+  if(staggerBtn){
+    var staggerList = document.getElementById('staggerList');
+    function playStagger(){
+      var items = staggerList.querySelectorAll('.stagger-item');
+      items.forEach(function(it){ it.classList.remove('go'); });
+      void staggerList.offsetWidth;
+      items.forEach(function(it){ it.classList.add('go'); });
+    }
+    staggerBtn.addEventListener('click', playStagger);
+    playStagger();
+  }
+
+  /* ---------- 마이크로카피 ---------- */
+  var copyToggle = document.getElementById('copyToggle');
+  if(copyToggle){
+    var copyBox = document.getElementById('copyBox');
+    var copyFriendly = false;
+    copyToggle.addEventListener('click', function(){
+      copyFriendly = !copyFriendly;
+      copyBox.textContent = copyFriendly
+        ? '앗, 저장에 실패했어요. 인터넷 연결을 확인하고 다시 시도해주세요.'
+        : '오류: 요청이 실패했습니다. (코드 500)';
+      copyToggle.textContent = copyFriendly ? '원래 문구로' : '더 친절하게';
+    });
   }
 
   applyFilter();
