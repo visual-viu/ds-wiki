@@ -1177,11 +1177,162 @@ footer{
   .hero{padding:50px 20px 130px;}
   .hero-marquee{bottom:78px;}
 }
+
+/* =========================================================
+   VIEWS — 인트로 ↔ 대시보드
+   ========================================================= */
+body.view-dash .hero{display:none;}
+body.view-intro .dash{display:none;}
+.dash[hidden]{display:none;}
+
+.dash{
+  display:grid;
+  grid-template-columns:272px minmax(0,1fr);
+  min-height:100vh;min-height:100dvh;
+  animation:dashIn .45s ease both;
+}
+@keyframes dashIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+.dash-side{
+  position:sticky;top:0;
+  height:100vh;height:100dvh;
+  overflow-y:auto;
+  display:flex;flex-direction:column;gap:22px;
+  padding:22px 18px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.brand-mark{
+  width:36px;height:36px;border-radius:11px;flex:none;
+  display:grid;place-items:center;
+  background:var(--ink);color:var(--bg);
+  font-family:var(--font-display);font-weight:900;font-size:17px;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;}
+.brand-text b{font-family:var(--font-display);font-weight:800;font-size:15px;}
+.brand-text small{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--ink-faint);}
+.side-close{display:none;border:0;background:var(--surface-2);color:var(--ink);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:14px;}
+
+.dash-side .search-box{flex:none;min-width:0;}
+.dash-side .search-box input{padding:10px 14px 10px 38px;font-size:14px;background:var(--bg);}
+
+.side-label{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-faint);margin:0 0 8px 6px;text-transform:uppercase;}
+.nav-list{flex-direction:column;flex-wrap:nowrap;gap:2px;}
+.chip.nav-item{
+  display:flex;align-items:center;gap:10px;
+  width:100%;text-align:left;
+  border:0;border-radius:10px;
+  padding:9px 10px;
+  background:transparent;color:var(--ink-soft);
+  font-size:14px;font-weight:500;
+}
+.chip.nav-item:hover{background:var(--surface-2);color:var(--ink);}
+.chip.nav-item.active{background:var(--ink);color:var(--bg);}
+.nav-dot{width:9px;height:9px;border-radius:50%;flex:none;}
+.nav-dot.all{background:conic-gradient(var(--cat-fund),var(--cat-layout),var(--cat-motion),var(--cat-visual),var(--cat-component),var(--cat-popup),var(--cat-form),var(--cat-feedback),var(--cat-fund));}
+.nav-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.nav-count{font-size:12px;font-weight:700;opacity:.65;font-variant-numeric:tabular-nums;}
+.chip.nav-item.active .nav-count{opacity:.85;}
+
+.side-legend .legend{flex-direction:column;gap:8px;margin:0;padding:12px;background:var(--bg);}
+.side-legend .legend-item{font-size:12.5px;}
+.side-legend .legend-badge{min-width:52px;justify-content:center;}
+
+.side-back{margin-top:auto;font-size:13px;font-weight:700;color:var(--ink-soft);text-decoration:none;padding:8px 6px;}
+.side-back:hover{color:var(--ink);}
+.side-scrim{display:none;}
+
+.dash-main{min-width:0;display:flex;flex-direction:column;}
+.dash-main .wrap{width:100%;max-width:1320px;margin:0;padding:0 32px 60px;}
+.dash-main .grid{margin-top:22px;}
+.dash-main footer{margin-top:auto;}
+
+.dash-top{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:14px;
+  padding:22px 32px 16px;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.dash-top .eyebrow{margin:0 0 4px;font-size:11px;}
+.dash-top h1.site-title{font-size:clamp(22px,2.6vw,30px);margin:0;}
+.dash-top .result-line{margin:2px 0 0;}
+.menu-btn{
+  display:none;flex:none;
+  width:42px;height:42px;border-radius:12px;
+  border:1px solid var(--border);background:var(--surface);
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);}
+
+.stat-row{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);
+  gap:14px;
+  padding:22px 32px 0;
+  max-width:1320px;
+}
+.stat{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
+  padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;
+}
+.stat-label{font-size:12px;font-weight:700;color:var(--ink-faint);}
+.stat-value{font-family:var(--font-display);font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;}
+.dist-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;margin-top:6px;}
+.dist-seg{height:100%;border:0;padding:0;cursor:pointer;transition:opacity .2s, flex-grow .3s;}
+.dist-seg.dim{opacity:.25;}
+.dist-seg:hover{opacity:1;filter:brightness(1.1);}
+
+.empty-result{
+  margin:22px 32px 0;padding:36px 20px;text-align:center;
+  background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-lg);
+  color:var(--ink-soft);
+}
+.empty-result b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px;}
+.empty-result p{margin:0 0 14px;font-size:14px;}
+.empty-result button{border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px;cursor:pointer;}
+.empty-result[hidden]{display:none;}
+
+@media (max-width:1100px){
+  .stat-row{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .stat-wide{grid-column:1 / -1;}
+}
+@media (max-width:860px){
+  .dash{grid-template-columns:minmax(0,1fr);}
+  .dash-side{
+    position:fixed;left:0;top:0;bottom:0;z-index:60;
+    width:min(300px,86vw);
+    transform:translateX(-100%);
+    transition:transform .28s ease;
+    box-shadow:var(--shadow-lg);
+  }
+  .dash.side-open .dash-side{transform:none;}
+  .side-close{display:block;}
+  .side-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;}
+  .dash.side-open .side-scrim{opacity:1;pointer-events:auto;}
+  .menu-btn{display:flex;}
+  .dash-top{padding:14px 18px 12px;}
+  .stat-row{padding:16px 18px 0;gap:10px;}
+  .dash-main .wrap{padding:0 18px 48px;}
+  .empty-result{margin:16px 18px 0;}
+}
+@media (max-width:520px){
+  .stat{padding:12px;}
+  .stat-value{font-size:22px;}
+  .stat-label{font-size:11px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .dash{animation:none;}
+  .dash-side{transition:none;}
+}
 </style>
 </head>
 <body>
 
-<section class="hero">
+<section class="hero" id="intro">
   <div class="hero-orb o1"></div>
   <div class="hero-orb o2"></div>
   <div class="hero-orb o3"></div>
@@ -1190,7 +1341,7 @@ footer{
     <p class="hero-eyebrow">LIVE WEB DESIGN GLOSSARY</p>
     <h1 class="hero-title">움직여야 <em>이해되는</em><br>웹디자인 용어 사전</h1>
     <p class="hero-sub">타이포그래피·컬러 이론 같은 디자인 기초부터 그리드, 패럴랙스, 메가 메뉴, 바텀시트까지 — 읽기만 해선 감이 안 오는 53가지 용어를 직접 호버·클릭·스크롤·스와이프하며 익혀보세요.</p>
-    <a class="hero-cta" href="#directory">용어 둘러보기 ↓</a>
+    <a class="hero-cta" href="#dashboard" data-go="dashboard">용어 둘러보기 →</a>
   </div>
   <div class="hero-marquee" aria-hidden="true">
     <div class="marquee-track">
@@ -1198,42 +1349,77 @@ footer{
       <span>HOVER EFFECT</span><span class="dot">·</span><span>PARALLAX SCROLL</span><span class="dot">·</span><span>GLASSMORPHISM</span><span class="dot">·</span><span>DARK MODE</span><span class="dot">·</span><span>INFINITE SCROLL</span><span class="dot">·</span><span>CSS GRID</span><span class="dot">·</span><span>MEGA MENU</span><span class="dot">·</span><span>BOTTOM SHEET</span><span class="dot">·</span><span>SWIPE ACTIONS</span><span class="dot">·</span><span>MODAL</span><span class="dot">·</span><span>TOOLTIP</span><span class="dot">·</span><span>SKELETON SCREEN</span><span class="dot">·</span>
     </div>
   </div>
-  <a class="scroll-cue" href="#directory"><span>용어 보러가기</span><span class="chev">⌄</span></a>
+  <a class="scroll-cue" href="#dashboard" data-go="dashboard"><span>용어 보러가기</span><span class="chev">⌄</span></a>
 </section>
 
-<header class="top" id="directory">
-  <p class="eyebrow">TERM DIRECTORY</p>
-  <h1 class="site-title">전체 용어 살펴보기</h1>
-  <p class="site-sub">각 카드의 미리보기 영역을 <strong>호버하거나 클릭하거나 스크롤하거나 직접 입력</strong>해보면 실제 동작을 확인할 수 있습니다.</p>
+<div class="dash" id="dashboard" hidden>
+  <aside class="dash-side" id="dashSide" aria-label="용어 카테고리">
+    <div class="side-head">
+      <a class="brand" href="#intro" data-go="intro" title="인트로로 돌아가기">
+        <span class="brand-mark">W</span>
+        <span class="brand-text"><b>웹디자인 용어 사전</b><small>LIVE GLOSSARY</small></span>
+      </a>
+      <button class="side-close" id="sideClose" aria-label="메뉴 닫기">✕</button>
+    </div>
 
-  <div class="controls">
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="searchInput" type="text" placeholder="용어 검색 (예: 그리드, 다크모드, 폼...)">
+      <input id="searchInput" type="text" placeholder="용어 검색 (예: 그리드, 폼)">
     </div>
-    <div class="chips" id="chipRow">
-      <button class="chip active" data-cat="all">전체 53</button>
-      <button class="chip" data-cat="fund">디자인 기초</button>
-      <button class="chip" data-cat="layout">레이아웃 &amp; 내비게이션</button>
-      <button class="chip" data-cat="motion">인터랙션 &amp; 모션</button>
-      <button class="chip" data-cat="visual">비주얼 스타일</button>
-      <button class="chip" data-cat="component">UI 컴포넌트</button>
-      <button class="chip" data-cat="popup">팝업 &amp; 오버레이</button>
-      <button class="chip" data-cat="form">폼 &amp; 입력</button>
-      <button class="chip" data-cat="feedback">로딩 &amp; 피드백</button>
-    </div>
-  </div>
-  <p class="result-line" id="resultLine"><b>53개</b>의 용어를 보고 있습니다.</p>
 
-  <div class="legend">
-    <div class="legend-item"><span class="legend-badge">HOVER</span> 마우스를 올려보세요</div>
-    <div class="legend-item"><span class="legend-badge">CLICK</span> 클릭해보세요</div>
-    <div class="legend-item"><span class="legend-badge">SCROLL</span> 영역 안에서 스크롤해보세요</div>
-    <div class="legend-item"><span class="legend-badge">TYPE</span> 직접 입력해보세요</div>
-    <div class="legend-item"><span class="legend-badge">AUTO</span> 자동으로 반복 재생됩니다</div>
-    <div class="legend-item"><span class="legend-badge">VIEW</span> 그대로 살펴보세요</div>
-  </div>
-</header>
+    <nav class="side-nav">
+      <p class="side-label">카테고리</p>
+      <div class="chips nav-list" id="chipRow">
+        <button class="chip nav-item active" data-cat="all"><span class="nav-dot all"></span><span class="nav-label">전체 용어</span><span class="nav-count" data-count="all"></span></button>
+        <button class="chip nav-item" data-cat="fund"><span class="nav-dot" style="background:var(--cat-fund)"></span><span class="nav-label">디자인 기초</span><span class="nav-count" data-count="fund"></span></button>
+        <button class="chip nav-item" data-cat="layout"><span class="nav-dot" style="background:var(--cat-layout)"></span><span class="nav-label">레이아웃 &amp; 내비게이션</span><span class="nav-count" data-count="layout"></span></button>
+        <button class="chip nav-item" data-cat="motion"><span class="nav-dot" style="background:var(--cat-motion)"></span><span class="nav-label">인터랙션 &amp; 모션</span><span class="nav-count" data-count="motion"></span></button>
+        <button class="chip nav-item" data-cat="visual"><span class="nav-dot" style="background:var(--cat-visual)"></span><span class="nav-label">비주얼 스타일</span><span class="nav-count" data-count="visual"></span></button>
+        <button class="chip nav-item" data-cat="component"><span class="nav-dot" style="background:var(--cat-component)"></span><span class="nav-label">UI 컴포넌트</span><span class="nav-count" data-count="component"></span></button>
+        <button class="chip nav-item" data-cat="popup"><span class="nav-dot" style="background:var(--cat-popup)"></span><span class="nav-label">팝업 &amp; 오버레이</span><span class="nav-count" data-count="popup"></span></button>
+        <button class="chip nav-item" data-cat="form"><span class="nav-dot" style="background:var(--cat-form)"></span><span class="nav-label">폼 &amp; 입력</span><span class="nav-count" data-count="form"></span></button>
+        <button class="chip nav-item" data-cat="feedback"><span class="nav-dot" style="background:var(--cat-feedback)"></span><span class="nav-label">로딩 &amp; 피드백</span><span class="nav-count" data-count="feedback"></span></button>
+      </div>
+    </nav>
+
+    <div class="side-legend">
+      <p class="side-label">미리보기 사용법</p>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-badge">HOVER</span> 마우스를 올려보세요</div>
+        <div class="legend-item"><span class="legend-badge">CLICK</span> 클릭해보세요</div>
+        <div class="legend-item"><span class="legend-badge">SCROLL</span> 영역 안에서 스크롤</div>
+        <div class="legend-item"><span class="legend-badge">TYPE</span> 직접 입력해보세요</div>
+        <div class="legend-item"><span class="legend-badge">AUTO</span> 자동 반복 재생</div>
+        <div class="legend-item"><span class="legend-badge">VIEW</span> 그대로 살펴보세요</div>
+      </div>
+    </div>
+
+    <a class="side-back" href="#intro" data-go="intro">← 인트로로 돌아가기</a>
+  </aside>
+  <div class="side-scrim" id="sideScrim"></div>
+
+  <div class="dash-main">
+    <header class="dash-top" id="directory">
+      <button class="menu-btn" id="menuBtn" aria-label="카테고리 메뉴 열기" aria-controls="dashSide" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="dash-heading">
+        <p class="eyebrow">TERM DASHBOARD</p>
+        <h1 class="site-title" id="dashTitle">전체 용어</h1>
+        <p class="result-line" id="resultLine"><b>53개</b>의 용어를 보고 있습니다.</p>
+      </div>
+    </header>
+
+    <section class="stat-row" aria-label="요약">
+      <div class="stat"><span class="stat-label">전체 용어</span><span class="stat-value" id="statTotal">53</span></div>
+      <div class="stat"><span class="stat-label">카테고리</span><span class="stat-value">8</span></div>
+      <div class="stat"><span class="stat-label">지금 보는 용어</span><span class="stat-value" id="statVisible">53</span></div>
+      <div class="stat stat-wide"><span class="stat-label">카테고리 분포</span><div class="dist-bar" id="distBar"></div></div>
+    </section>
+
+    <div class="empty-result" id="emptyResult" hidden>
+      <b>검색 결과가 없어요</b>
+      <p>다른 키워드로 검색하거나 카테고리를 ‘전체 용어’로 바꿔보세요.</p>
+      <button type="button" id="resetFilter">필터 초기화</button>
+    </div>
 
 <main class="wrap">
 <div class="grid" id="grid">
@@ -2286,6 +2472,8 @@ footer{
 </main>
 
 <footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 53개 용어 수록</footer>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -2887,7 +3075,111 @@ footer{
     });
   }
 
+
+  /* ---------- 카테고리 개수 · 분포 · 제목 ---------- */
+  var catNames = {};
+  chipRow.querySelectorAll('.chip').forEach(function(c){
+    catNames[c.dataset.cat] = c.querySelector('.nav-label').textContent;
+  });
+  var catCounts = { all: cards.length };
+  cards.forEach(function(card){
+    var k = card.dataset.category;
+    catCounts[k] = (catCounts[k] || 0) + 1;
+  });
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    el.textContent = catCounts[el.dataset.count] || 0;
+  });
+  document.getElementById('statTotal').textContent = cards.length;
+
+  var distBar = document.getElementById('distBar');
+  Object.keys(catNames).forEach(function(k){
+    if(k === 'all' || !catCounts[k]) return;
+    var seg = document.createElement('button');
+    seg.type = 'button';
+    seg.className = 'dist-seg';
+    seg.dataset.cat = k;
+    seg.style.flexGrow = catCounts[k];
+    seg.style.background = 'var(--cat-' + k + ')';
+    seg.title = catNames[k] + ' · ' + catCounts[k] + '개';
+    seg.setAttribute('aria-label', seg.title);
+    distBar.appendChild(seg);
+  });
+  distBar.addEventListener('click', function(e){
+    var seg = e.target.closest('.dist-seg');
+    if(!seg) return;
+    var chip = chipRow.querySelector('.chip[data-cat="' + seg.dataset.cat + '"]');
+    if(chip) chip.click();
+  });
+
+  var dashTitle = document.getElementById('dashTitle');
+  var statVisible = document.getElementById('statVisible');
+  var emptyResult = document.getElementById('emptyResult');
+  function updateDashboard(){
+    var visible = cards.filter(function(c){ return !c.classList.contains('hidden'); }).length;
+    dashTitle.textContent = catNames[activeCat] || '전체 용어';
+    statVisible.textContent = visible;
+    emptyResult.hidden = visible !== 0;
+    distBar.querySelectorAll('.dist-seg').forEach(function(seg){
+      seg.classList.toggle('dim', activeCat !== 'all' && seg.dataset.cat !== activeCat);
+    });
+  }
+  searchInput.addEventListener('input', updateDashboard);
+  chipRow.addEventListener('click', function(e){
+    if(!e.target.closest('.chip')) return;
+    updateDashboard();
+    closeSide();
+    window.scrollTo(0, 0);
+  });
+  document.getElementById('resetFilter').addEventListener('click', function(){
+    searchInput.value = '';
+    chipRow.querySelector('.chip[data-cat="all"]').click();
+  });
+
+  /* ---------- 모바일 사이드바 ---------- */
+  var dash = document.getElementById('dashboard');
+  var menuBtn = document.getElementById('menuBtn');
+  function openSide(){ dash.classList.add('side-open'); menuBtn.setAttribute('aria-expanded', 'true'); }
+  function closeSide(){ dash.classList.remove('side-open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', openSide);
+  document.getElementById('sideClose').addEventListener('click', closeSide);
+  document.getElementById('sideScrim').addEventListener('click', closeSide);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSide(); });
+
+  /* ---------- 화면 전환 (인트로 ↔ 대시보드) ---------- */
+  function isDashHash(){
+    return location.hash === '#dashboard' || location.hash === '#directory';
+  }
+  function render(){
+    var toDash = isDashHash();
+    var wasDash = document.body.classList.contains('view-dash');
+    document.body.classList.toggle('view-dash', toDash);
+    document.body.classList.toggle('view-intro', !toDash);
+    dash.hidden = !toDash;
+    closeSide();
+    if(toDash !== wasDash) window.scrollTo(0, 0);
+    if(toDash && !wasDash){
+      var sb = document.getElementById('staggerBtn');
+      if(sb) sb.click();
+    }
+  }
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('[data-go]');
+    if(!link) return;
+    e.preventDefault();
+    var target = link.dataset.go === 'dashboard' ? '#dashboard' : '';
+    if(target === '' ){
+      if(location.hash){ history.pushState(null, '', location.pathname + location.search); }
+    } else if(location.hash !== target){
+      history.pushState(null, '', target);
+    }
+    render();
+  });
+  window.addEventListener('popstate', render);
+  window.addEventListener('hashchange', render);
+  render();
+
   applyFilter();
+  updateDashboard();
 })();
 </script>
 </body>
