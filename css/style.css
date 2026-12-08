@@ -1411,3 +1411,4 @@ body::before{inset:0;background:radial-gradient(40% 36% at 96% 0%, rgba(155,107,
 .grid[hidden],.compare[hidden],.empty-demo:not(.is-empty) .empty-state,.empty-demo.is-empty .empty-list,.empty-demo.is-empty .empty-filter{display:none;}
 .copy-buffer{position:fixed;opacity:0;}
 .term-card .desc b{color:var(--ink);font-weight:700;}
+.site-footer{margin:48px 0 8px;padding-top:20px;border-top:1px solid var(--line-soft);font-size:12px;line-height:1.7;color:var(--ink-faint);text-align:center;word-break:keep-all;}

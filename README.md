@@ -13,3 +13,9 @@
 ## 배포
 
 정적 HTML 한 장으로 구성되어 있어 Vercel, GitHub Pages, Netlify 등 어디에든 바로 배포할 수 있습니다.
+
+## 저작권
+
+© 2026 ViU (Visual UI). All rights reserved.
+
+이 저장소의 디자인, 콘텐츠, 코드는 저작권자의 허락 없이 복제, 수정, 배포할 수 없습니다.
