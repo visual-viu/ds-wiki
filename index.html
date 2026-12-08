@@ -730,15 +730,19 @@ footer{
 /* =========================================================
    DEMO — 스피너 & 프로그레스
    ========================================================= */
-.sp-stage{display:flex;flex-direction:column;align-items:center;gap:16px;width:80%;}
+.sp-stage{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.sp-label{font-size:12px;font-weight:600;color:var(--ink-soft);}
 .spinner{
   width:34px;height:34px;border-radius:50%;
-  border:3px solid var(--border);border-top-color:var(--cat-feedback);
+  border:3px solid rgba(0,0,0,0.1);border-top-color:var(--ink);
   animation:spin 0.8s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg);}}
-.progress-track{width:100%;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;}
-.progress-bar{height:100%;width:0%;background:var(--cat-feedback);border-radius:999px;animation:fillbar 3s ease-in-out infinite;}
+.progress-track{width:100%;height:8px;border-radius:999px;background:rgba(0,0,0,0.08);overflow:hidden;}
+.pg-stage{display:flex;flex-direction:column;gap:10px;width:78%;}
+.pg-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink);}
+.pg-file{font-weight:500;color:var(--ink-faint);}
+.progress-bar{height:100%;width:0%;background:var(--ink);border-radius:999px;animation:fillbar 3s ease-in-out infinite;}
 @keyframes fillbar{0%{width:0%;}70%{width:100%;}100%{width:100%;}}
 
 /* =========================================================
@@ -1427,12 +1431,12 @@ body::before{
   <div class="dash-main">
     <header class="dash-intro">
       <h1 class="intro-title">움직여야 이해되는 웹디자인 용어 사전</h1>
-      <p class="intro-sub">읽기만 해선 감이 안 오는 54가지 웹디자인·UI 용어를 모았어요. 카드 위쪽 미리보기를 직접 클릭하고, 올리고, 스크롤하며 익혀보세요.</p>
+      <p class="intro-sub">읽기만 해선 감이 안 오는 55가지 웹디자인·UI 용어를 모았어요. 카드 위쪽 미리보기를 직접 클릭하고, 올리고, 스크롤하며 익혀보세요.</p>
     </header>
 
     <div class="dash-top" id="directory">
       <h2 class="dash-title" id="dashTitle">전체 용어</h2>
-      <p class="result-line" id="resultLine"><b>54개</b>의 용어를 보고 있습니다.</p>
+      <p class="result-line" id="resultLine"><b>55개</b>의 용어를 보고 있습니다.</p>
     </div>
 
     <div class="empty-result" id="emptyResult" hidden>
@@ -2077,18 +2081,33 @@ body::before{
     </div>
   </article>
 
-  <!-- 스피너 & 프로그레스 -->
-  <article class="term-card" data-interact="auto" data-category="feedback" data-search="스피너 프로그레스 바 spinner progress bar 로딩 진행률">
+  <!-- 스피너 -->
+  <article class="term-card" data-interact="auto" data-category="feedback" data-search="스피너 spinner 로딩 인디케이터 loading indicator 대기">
     <div class="stage"><div class="sp-stage">
         <div class="spinner"></div>
+        <span class="sp-label">불러오는 중…</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-auto"/></svg>자동으로 재생돼요</span></div>
+      <h3>스피너<span class="en">Spinner</span></h3>
+      <p class="desc">빙글빙글 도는 표시로 "지금 처리 중"임을 알리는 로딩 인디케이터입니다. 언제 끝날지는 알려주지 않고, 시스템이 멈추지 않았다는 것만 보여줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 로그인, 검색, 버튼 제출처럼 몇 초 안에 끝나지만 남은 시간을 계산할 수 없는 짧은 요청에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 프로그레스 바 -->
+  <article class="term-card" data-interact="auto" data-category="feedback" data-search="프로그레스 바 progress bar 진행률 진행 표시줄 업로드">
+    <div class="stage"><div class="pg-stage">
+        <div class="pg-head"><span>파일 업로드 중</span><span class="pg-file">design.fig</span></div>
         <div class="progress-track"><div class="progress-bar"></div></div>
       </div>
     </div>
     <div class="card-body">
       <div class="card-meta"><span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-auto"/></svg>자동으로 재생돼요</span></div>
-      <h3>스피너 &amp; 프로그레스 바<span class="en">Spinner &amp; Progress Bar</span></h3>
-      <p class="desc">작업이 진행 중임을 알리는 두 방식입니다. 스피너는 "끝을 알 수 없는 대기"를, 프로그레스 바는 "얼마나 남았는지 알 수 있는 진행 상황"을 표현합니다.</p>
-      <p class="usage"><b>실무 활용 —</b> 남은 시간을 알 수 없는 짧은 요청엔 스피너를, 파일 업로드처럼 진행률 계산이 가능할 땐 프로그레스 바를 사용합니다.</p>
+      <h3>프로그레스 바<span class="en">Progress Bar</span></h3>
+      <p class="desc">막대가 차오르는 길이로 작업이 얼마나 진행됐는지, 얼마나 남았는지를 보여주는 진행 표시줄입니다. 끝이 보이기 때문에 사용자가 기다림을 더 잘 견딥니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 파일 업로드·다운로드, 설치, 여러 단계의 폼처럼 진행률을 계산할 수 있는 긴 작업에 사용합니다.</p>
     </div>
   </article>
 
@@ -2458,7 +2477,7 @@ body::before{
 </div>
 </main>
 
-<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 54개 용어 수록</footer>
+<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 55개 용어 수록</footer>
   </div>
 </div>
 
