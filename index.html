@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== Design tokens =====
-   Layout idea: full-bleed animated hero, then a sticky-feel directory
-   (search/filter) over a responsive card grid; each card = bounded
-   live-demo stage + term explanation. */
+   Layout: sidebar (search + categories) beside a card grid; on mobile the
+   sidebar becomes a sticky search bar with scrollable category chips.
+   Each card = bounded live-demo stage + term explanation. */
 :root{
   --bg:#ffffff;
   --surface:#ffffff;
@@ -48,73 +48,13 @@ body{
   font-family:var(--font-body);
   -webkit-font-smoothing:antialiased;
   line-height:1.6;
+  word-break:keep-all;
+  overflow-wrap:break-word;
 }
 a{color:inherit;}
 button{font-family:inherit;}
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px;}
-
-/* ---- Hero (full screen intro) ---- */
-.hero{
-  position:relative;
-  min-height:100vh;
-  min-height:100dvh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  overflow:hidden;
-  padding:60px 20px 120px;
-  background:linear-gradient(180deg,#ffffff,#fafafa 60%,#f4f4f4);
-  color:var(--ink);
-}
-.hero-orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.22;z-index:1;}
-.hero-orb.o1{width:420px;height:420px;background:#9c5a52;top:-140px;left:-100px;animation:heroFloat1 14s ease-in-out infinite;}
-.hero-orb.o2{width:380px;height:380px;background:#4f6f8c;bottom:-160px;right:-80px;animation:heroFloat2 16s ease-in-out infinite;}
-.hero-orb.o3{width:300px;height:300px;background:#4f8a81;bottom:12%;left:6%;animation:heroFloat1 11s ease-in-out infinite reverse;}
-.hero-orb.o4{width:220px;height:220px;background:#ab8a53;top:18%;right:12%;animation:heroFloat2 13s ease-in-out infinite reverse;}
-@keyframes heroFloat1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(40px,30px) scale(1.08);}}
-@keyframes heroFloat2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-36px,-26px) scale(1.05);}}
-
-.hero-content{position:relative;z-index:3;max-width:760px;}
-.hero-eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--ink-faint);margin:0 0 18px;text-transform:uppercase;}
-.hero-title{font-family:var(--font-display);font-weight:900;font-size:clamp(36px,7vw,76px);line-height:1.1;margin:0 0 20px;text-wrap:balance;}
-.hero-title em{font-style:normal;background:linear-gradient(90deg,#1f1f1f,#6b6b6b);-webkit-background-clip:text;background-clip:text;color:transparent;}
-.hero-sub{font-size:17px;color:var(--ink-soft);max-width:540px;margin:0 auto 32px;}
-.hero-cta{
-  display:inline-flex;align-items:center;gap:8px;
-  background:#1f1f1f;color:#fff;font-weight:800;font-size:14px;
-  padding:14px 28px;border-radius:999px;text-decoration:none;
-  transition:transform .2s, box-shadow .2s;
-  box-shadow:0 18px 30px -14px rgba(0,0,0,.35);
-}
-.hero-cta:hover{transform:translateY(-4px);box-shadow:0 22px 36px -12px rgba(0,0,0,.4);}
-
-.hero-marquee{
-  position:absolute;bottom:70px;left:0;right:0;z-index:2;
-  overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
-}
-.marquee-track{
-  display:flex;width:max-content;gap:28px;
-  animation:marquee 26s linear infinite;
-  font-family:var(--font-display);font-weight:700;font-size:14px;
-  color:rgba(0,0,0,0.35);letter-spacing:.04em;
-  white-space:nowrap;
-}
-.marquee-track .dot{color:rgba(0,0,0,0.25);}
-@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-.scroll-cue{
-  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
-  z-index:3;color:var(--ink-soft);font-size:12px;font-weight:700;
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  text-decoration:none;
-}
-.scroll-cue .chev{animation:chevBounce 1.6s ease-in-out infinite;font-size:16px;}
-@keyframes chevBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
 
 /* ---- Header / directory controls ---- */
 header.top{
@@ -1126,59 +1066,37 @@ footer{
 @media (max-width:620px){
   .controls{flex-direction:column;align-items:stretch;}
   .chips{justify-content:flex-start;}
-  .hero{padding:50px 20px 130px;}
-  .hero-marquee{bottom:78px;}
 }
 
 /* =========================================================
-   VIEWS — 인트로 ↔ 대시보드
+   DASHBOARD LAYOUT
    ========================================================= */
-body.view-dash .hero{display:none;}
-body.view-intro .dash{display:none;}
-.dash[hidden]{display:none;}
-
-.dash{
-  display:grid;
-  grid-template-columns:272px minmax(0,1fr);
-  min-height:100vh;min-height:100dvh;
-  animation:dashIn .45s ease both;
-}
-@keyframes dashIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.dash{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh;min-height:100dvh;}
 
 .dash-side{
   position:sticky;top:0;
-  height:100vh;height:100dvh;
-  overflow-y:auto;
+  height:100vh;height:100dvh;overflow-y:auto;
   display:flex;flex-direction:column;gap:22px;
   padding:22px 18px;
   background:var(--surface);
   border-right:1px solid var(--border);
 }
-.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.brand-mark{
-  width:36px;height:36px;border-radius:11px;flex:none;
-  display:grid;place-items:center;
-  background:var(--ink);color:var(--bg);
-  font-family:var(--font-display);font-weight:900;font-size:17px;
-}
+.brand-mark{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-family:var(--font-display);font-weight:900;font-size:17px;}
 .brand-text{display:flex;flex-direction:column;line-height:1.25;}
 .brand-text b{font-family:var(--font-display);font-weight:800;font-size:15px;}
 .brand-text small{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--ink-faint);}
-.side-close{display:none;border:0;background:var(--surface-2);color:var(--ink);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:14px;}
 
 .dash-side .search-box{flex:none;min-width:0;}
-.dash-side .search-box input{padding:10px 14px 10px 38px;font-size:14px;background:var(--bg);}
+.dash-side .search-box input{padding:10px 14px 10px 38px;font-size:14px;background:#fafafa;}
+.dash-side .search-box input::-webkit-search-cancel-button{cursor:pointer;}
 
-.side-label{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-faint);margin:0 0 8px 6px;text-transform:uppercase;}
+.side-label{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-faint);margin:0 0 8px 6px;}
 .nav-list{flex-direction:column;flex-wrap:nowrap;gap:2px;}
 .chip.nav-item{
-  display:flex;align-items:center;gap:10px;
-  width:100%;text-align:left;
-  border:0;border-radius:10px;
-  padding:9px 10px;
-  background:transparent;color:var(--ink-soft);
-  font-size:14px;font-weight:500;
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  border:0;border-radius:10px;padding:9px 10px;
+  background:transparent;color:var(--ink-soft);font-size:14px;font-weight:500;
 }
 .chip.nav-item:hover{background:var(--surface-2);color:var(--ink);}
 .chip.nav-item.active{background:var(--ink);color:var(--bg);}
@@ -1188,94 +1106,88 @@ body.view-intro .dash{display:none;}
 .nav-count{font-size:12px;font-weight:700;opacity:.65;font-variant-numeric:tabular-nums;}
 .chip.nav-item.active .nav-count{opacity:.85;}
 
-
-.side-back{margin-top:auto;font-size:13px;font-weight:700;color:var(--ink-soft);text-decoration:none;padding:8px 6px;}
-.side-back:hover{color:var(--ink);}
-.side-scrim{display:none;}
-
 .dash-main{min-width:0;display:flex;flex-direction:column;}
-.dash-main .wrap{width:100%;max-width:1320px;margin:0;padding:0 32px 60px;}
-.dash-main .grid{margin-top:22px;}
-.dash-main footer{margin-top:auto;}
+.dash-intro{padding:44px 32px 26px;max-width:1320px;}
+.intro-title{font-family:var(--font-display);font-weight:900;font-size:clamp(26px,3.3vw,40px);line-height:1.2;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance;}
+.intro-sub{margin:0;color:var(--ink-soft);font-size:15.5px;max-width:640px;}
 
 .dash-top{
   position:sticky;top:0;z-index:20;
-  display:flex;align-items:center;gap:14px;
-  padding:22px 32px 16px;
-  background:rgba(255,255,255,0.88);
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;
+  padding:14px 32px 13px;
+  background:rgba(255,255,255,0.9);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
 }
-.dash-top .eyebrow{margin:0 0 4px;font-size:11px;}
-.dash-top h1.site-title{font-size:clamp(22px,2.6vw,30px);margin:0;}
-.dash-top .result-line{margin:2px 0 0;}
-.menu-btn{
-  display:none;flex:none;
-  width:42px;height:42px;border-radius:12px;
-  border:1px solid var(--border);background:var(--surface);
-  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-}
-.menu-btn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);}
+.dash-title{font-family:var(--font-display);font-weight:900;font-size:21px;margin:0;}
+.dash-top .result-line{margin:0;}
 
-.stat-row{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr);
-  gap:14px;
-  padding:22px 32px 0;
-  max-width:1320px;
-}
-.stat{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);
-  padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;
-}
-.stat-label{font-size:12px;font-weight:700;color:var(--ink-faint);}
-.stat-value{font-family:var(--font-display);font-weight:900;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;}
-.dist-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;margin-top:6px;}
-.dist-seg{height:100%;border:0;padding:0;cursor:pointer;transition:opacity .2s, flex-grow .3s;}
-.dist-seg.dim{opacity:.25;}
-.dist-seg:hover{opacity:1;filter:brightness(1.1);}
+.dash-main .wrap{width:100%;max-width:1320px;margin:0;padding:0 32px 60px;}
+.dash-main .grid{margin-top:24px;}
+.dash-main footer{margin-top:auto;}
 
-.empty-result{
-  margin:22px 32px 0;padding:36px 20px;text-align:center;
-  background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius-lg);
-  color:var(--ink-soft);
-}
+.empty-result{margin:24px 32px 0;padding:36px 20px;text-align:center;background:var(--surface);border:1px dashed rgba(0,0,0,.18);border-radius:var(--radius-lg);color:var(--ink-soft);}
 .empty-result b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px;}
 .empty-result p{margin:0 0 14px;font-size:14px;}
-.empty-result button{border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px;cursor:pointer;}
+.empty-result button{border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;cursor:pointer;}
 .empty-result[hidden]{display:none;}
 
-@media (max-width:1100px){
-  .stat-row{grid-template-columns:repeat(3,minmax(0,1fr));}
-  .stat-wide{grid-column:1 / -1;}
+.to-top{
+  position:fixed;right:22px;bottom:22px;z-index:40;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);
+  box-shadow:var(--shadow-lg);cursor:pointer;
+  display:grid;place-items:center;
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .2s, transform .2s;
 }
+.to-top.show{opacity:1;transform:none;pointer-events:auto;}
+.to-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* 키보드 사용자를 위한 포커스 표시 */
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+.search-box input:focus-visible{outline:none;}
+
+/* 화면 밖 카드의 애니메이션은 멈춰서 배터리·성능 절약 */
+.term-card.paused,.term-card.paused *{animation-play-state:paused !important;}
+
+/* 터치 기기: '마우스를 올려보세요' 대신 '탭해보세요' */
+.hint-touch{display:none;}
+@media (hover:none){
+  .hint-mouse{display:none;}
+  .hint-touch{display:inline;}
+  .term-card[data-interact="hover"] .stage *{cursor:pointer;}
+}
+
 @media (max-width:860px){
-  .dash{grid-template-columns:minmax(0,1fr);}
+  .dash{display:flex;flex-direction:column;}
+  .dash-main{display:contents;}
+  .dash-intro{order:-1;padding:28px 16px 18px;}
+  .intro-sub{font-size:14.5px;}
   .dash-side{
-    position:fixed;left:0;top:0;bottom:0;z-index:60;
-    width:min(300px,86vw);
-    transform:translateX(-100%);
-    transition:transform .28s ease;
-    box-shadow:var(--shadow-lg);
+    position:sticky;top:0;z-index:30;
+    height:auto;overflow:visible;gap:10px;
+    padding:10px 0;
+    border-right:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    background:rgba(255,255,255,0.94);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   }
-  .dash.side-open .dash-side{transform:none;}
-  .side-close{display:block;}
-  .side-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s;}
-  .dash.side-open .side-scrim{opacity:1;pointer-events:auto;}
-  .menu-btn{display:flex;}
-  .dash-top{padding:14px 18px 12px;}
-  .stat-row{padding:16px 18px 0;gap:10px;}
-  .dash-main .wrap{padding:0 18px 48px;}
-  .empty-result{margin:16px 18px 0;}
-}
-@media (max-width:520px){
-  .stat{padding:12px;}
-  .stat-value{font-size:22px;}
-  .stat-label{font-size:11px;}
+  .side-head,.side-label{display:none;}
+  .dash-side .search-box{margin:0 16px;}
+  .nav-list{flex-direction:row;overflow-x:auto;gap:6px;padding:0 16px;scrollbar-width:none;}
+  .nav-list::-webkit-scrollbar{display:none;}
+  .chip.nav-item{width:auto;flex:none;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;white-space:nowrap;}
+  .chip.nav-item.active{border-color:var(--ink);}
+  .nav-icon{width:15px;height:15px;}
+  .nav-label{overflow:visible;}
+  .dash-top{position:static;padding:18px 16px 0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;}
+  .dash-main .wrap{padding:0 16px 48px;}
+  .dash-main .grid{margin-top:16px;gap:18px;}
+  .empty-result{margin:16px 16px 0;}
+  .to-top{right:16px;bottom:16px;}
 }
 @media (prefers-reduced-motion: reduce){
-  .dash{animation:none;}
-  .dash-side{transition:none;}
+  .to-top{transition:none;}
 }
 
 /* ---- 카드 체험 안내 (배지 대체) ---- */
@@ -1322,39 +1234,18 @@ body.view-intro .dash{display:none;}
   </defs>
 </svg>
 
-<section class="hero" id="intro">
-  <div class="hero-orb o1"></div>
-  <div class="hero-orb o2"></div>
-  <div class="hero-orb o3"></div>
-  <div class="hero-orb o4"></div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">LIVE WEB DESIGN GLOSSARY</p>
-    <h1 class="hero-title">움직여야 <em>이해되는</em><br>웹디자인 용어 사전</h1>
-    <p class="hero-sub">타이포그래피·컬러 이론 같은 디자인 기초부터 그리드, 패럴랙스, 메가 메뉴, 바텀시트까지 — 읽기만 해선 감이 안 오는 54가지 용어를 직접 호버·클릭·스크롤·스와이프하며 익혀보세요.</p>
-    <a class="hero-cta" href="#dashboard" data-go="dashboard">용어 둘러보기 →</a>
-  </div>
-  <div class="hero-marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>HOVER EFFECT</span><span class="dot">·</span><span>PARALLAX SCROLL</span><span class="dot">·</span><span>GLASSMORPHISM</span><span class="dot">·</span><span>DARK MODE</span><span class="dot">·</span><span>INFINITE SCROLL</span><span class="dot">·</span><span>CSS GRID</span><span class="dot">·</span><span>MEGA MENU</span><span class="dot">·</span><span>BOTTOM SHEET</span><span class="dot">·</span><span>SWIPE ACTIONS</span><span class="dot">·</span><span>MODAL</span><span class="dot">·</span><span>TOOLTIP</span><span class="dot">·</span><span>SKELETON SCREEN</span><span class="dot">·</span>
-      <span>HOVER EFFECT</span><span class="dot">·</span><span>PARALLAX SCROLL</span><span class="dot">·</span><span>GLASSMORPHISM</span><span class="dot">·</span><span>DARK MODE</span><span class="dot">·</span><span>INFINITE SCROLL</span><span class="dot">·</span><span>CSS GRID</span><span class="dot">·</span><span>MEGA MENU</span><span class="dot">·</span><span>BOTTOM SHEET</span><span class="dot">·</span><span>SWIPE ACTIONS</span><span class="dot">·</span><span>MODAL</span><span class="dot">·</span><span>TOOLTIP</span><span class="dot">·</span><span>SKELETON SCREEN</span><span class="dot">·</span>
-    </div>
-  </div>
-  <a class="scroll-cue" href="#dashboard" data-go="dashboard"><span>용어 보러가기</span><span class="chev">⌄</span></a>
-</section>
-
-<div class="dash" id="dashboard" hidden>
+<div class="dash" id="dashboard">
   <aside class="dash-side" id="dashSide" aria-label="용어 카테고리">
     <div class="side-head">
-      <a class="brand" href="#intro" data-go="intro" title="인트로로 돌아가기">
+      <a class="brand" href="#" id="brandLink" title="맨 위로">
         <span class="brand-mark">W</span>
         <span class="brand-text"><b>웹디자인 용어 사전</b><small>LIVE GLOSSARY</small></span>
       </a>
-      <button class="side-close" id="sideClose" aria-label="메뉴 닫기">✕</button>
     </div>
 
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="searchInput" type="text" placeholder="용어 검색 (예: 그리드, 폼)">
+      <input id="searchInput" type="search" placeholder="용어 검색 (예: 그리드, 폼)" aria-label="용어 검색" autocomplete="off">
     </div>
 
     <nav class="side-nav">
@@ -1372,25 +1263,18 @@ body.view-intro .dash{display:none;}
       </div>
     </nav>
 
-    <a class="side-back" href="#intro" data-go="intro">← 인트로로 돌아가기</a>
   </aside>
-  <div class="side-scrim" id="sideScrim"></div>
 
   <div class="dash-main">
-    <header class="dash-top" id="directory">
-      <button class="menu-btn" id="menuBtn" aria-label="카테고리 메뉴 열기" aria-controls="dashSide" aria-expanded="false"><span></span><span></span><span></span></button>
-      <div class="dash-heading">
-        <h1 class="site-title" id="dashTitle">전체 용어</h1>
-        <p class="result-line" id="resultLine"><b>54개</b>의 용어를 보고 있습니다.</p>
-      </div>
+    <header class="dash-intro">
+      <h1 class="intro-title">움직여야 이해되는 웹디자인 용어 사전</h1>
+      <p class="intro-sub">읽기만 해선 감이 안 오는 54가지 웹디자인·UI 용어를 모았어요. 카드 위쪽 미리보기를 직접 클릭하고, 올리고, 스크롤하며 익혀보세요.</p>
     </header>
 
-    <section class="stat-row" aria-label="요약">
-      <div class="stat"><span class="stat-label">전체 용어</span><span class="stat-value" id="statTotal">54</span></div>
-      <div class="stat"><span class="stat-label">카테고리</span><span class="stat-value">8</span></div>
-      <div class="stat"><span class="stat-label">지금 보는 용어</span><span class="stat-value" id="statVisible">54</span></div>
-      <div class="stat stat-wide"><span class="stat-label">카테고리 분포</span><div class="dist-bar" id="distBar"></div></div>
-    </section>
+    <div class="dash-top" id="directory">
+      <h2 class="dash-title" id="dashTitle">전체 용어</h2>
+      <p class="result-line" id="resultLine"><b>54개</b>의 용어를 보고 있습니다.</p>
+    </div>
 
     <div class="empty-result" id="emptyResult" hidden>
       <b>검색 결과가 없어요</b>
@@ -1450,7 +1334,7 @@ body.view-intro .dash{display:none;}
     <div class="stage"><div class="mini-app" id="miniApp">
         <div class="mini-bar">
           <span class="mini-dot"></span><span class="mini-dot"></span><span class="mini-dot"></span>
-          <button class="mini-toggle" id="miniToggle">
+          <button class="mini-toggle" id="miniToggle" aria-label="다크모드 전환">
             <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g stroke-width="2"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></g></svg>
             <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.5A9 9 0 1 1 11.5 3 7 7 0 0 0 21 12.5z"/></svg>
           </button>
@@ -1474,7 +1358,7 @@ body.view-intro .dash{display:none;}
   <article class="term-card" data-interact="click" data-category="layout" data-search="햄버거 메뉴 hamburger menu 모바일 내비게이션">
     <div class="stage" style="padding:0;"><div class="ham-stage">
         <div class="ham-bg"></div>
-        <button class="ham-btn" id="hamBtn"><span></span><span></span><span></span></button>
+        <button class="ham-btn" id="hamBtn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
         <div class="ham-panel" id="hamPanel">
           <a href="#">홈</a><a href="#">소개</a><a href="#">연락처</a>
         </div>
@@ -1509,7 +1393,7 @@ body.view-intro .dash{display:none;}
       </div>
     </div>
     <div class="card-body">
-      <div class="card-meta"><span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg>마우스를 올려보세요</span></div>
+      <div class="card-meta"><span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
       <h3>메가 메뉴<span class="en">Mega Menu</span></h3>
       <p class="desc">내비게이션 항목에 마우스를 올리면 여러 카테고리와 링크를 한 번에 보여주는 넓은 드롭다운 패널입니다. 일반 드롭다운보다 훨씬 많은 정보를 한 화면에서 탐색할 수 있게 해줍니다.</p>
       <p class="usage"><b>실무 활용 —</b> 쇼핑몰의 "카테고리"처럼 하위 메뉴가 아주 많은 내비게이션에서 사용합니다.</p>
@@ -1529,7 +1413,7 @@ body.view-intro .dash{display:none;}
       </div>
     </div>
     <div class="card-body">
-      <div class="card-meta"><span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg>마우스를 올려보세요</span></div>
+      <div class="card-meta"><span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
       <h3>드롭다운 내비게이션<span class="en">Dropdown Navigation</span></h3>
       <p class="desc">메뉴 항목에 마우스를 올리면 바로 아래에 한 줄짜리 하위 메뉴가 펼쳐지는 패턴입니다. 메가 메뉴보다 가볍고, 클릭 없이도 하위 메뉴를 미리 보여줘 탐색 속도를 높입니다.</p>
       <p class="usage"><b>실무 활용 —</b> 계정 메뉴, 설정처럼 하위 항목이 몇 개 안 되는 메뉴를 호버만으로 빠르게 펼칠 때 사용합니다.</p>
@@ -1592,7 +1476,7 @@ body.view-intro .dash{display:none;}
   <article class="term-card" data-interact="click" data-category="layout" data-search="사이드바 내비게이션 sidebar navigation 접기 관리자 메뉴">
     <div class="stage" style="padding:0;"><div class="sidebar-demo">
         <div class="sidebar-nav" id="sidebarNav">
-          <button class="sb-toggle" id="sbToggle">
+          <button class="sb-toggle" id="sbToggle" aria-label="사이드바 접기·펼치기">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
           <button class="sb-item active" data-label="대시보드">
@@ -1624,7 +1508,7 @@ body.view-intro .dash{display:none;}
     <div class="stage"><button class="demo-hover-btn">지금 구매하기</button>
     </div>
     <div class="card-body">
-      <div class="card-meta"><span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg>마우스를 올려보세요</span></div>
+      <div class="card-meta"><span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
       <h3>호버 이펙트<span class="en">Hover Effect</span></h3>
       <p class="desc">마우스 포인터가 요소 위에 올라갔을 때 색상, 크기, 그림자 등이 즉시 바뀌는 효과입니다. 클릭하기 전에 "이 요소는 반응한다"는 신호를 줘서 인터페이스를 더 직관적으로 만듭니다.</p>
       <p class="usage"><b>실무 활용 —</b> 버튼, 카드, 내비게이션 링크 등 클릭 가능한 모든 요소에 기본으로 적용해 클릭 유도성을 높입니다.</p>
@@ -1634,7 +1518,7 @@ body.view-intro .dash{display:none;}
   <!-- 마이크로 인터랙션 -->
   <article class="term-card" data-interact="click" data-category="motion" data-search="마이크로 인터랙션 micro interaction 좋아요 애니메이션">
     <div class="stage"><div class="demo-like">
-        <button class="like-btn" id="likeBtn">
+        <button class="like-btn" id="likeBtn" aria-label="좋아요">
           <span class="burst" id="likeBurst">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </span>
@@ -1765,7 +1649,7 @@ body.view-intro .dash{display:none;}
       </div>
     </div>
     <div class="card-body">
-      <div class="card-meta"><span class="cat-tag" data-cat="visual">비주얼 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg>마우스를 올려보세요</span></div>
+      <div class="card-meta"><span class="cat-tag" data-cat="visual">비주얼 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
       <h3>3D 틸트 카드<span class="en">3D Tilt Card</span></h3>
       <p class="desc">마우스 위치에 따라 카드가 입체적으로 기울어지며 빛 반사가 함께 움직이는 효과입니다. perspective와 rotateX/rotateY 값을 커서 좌표로 계산해 만듭니다.</p>
       <p class="usage"><b>실무 활용 —</b> 제품 카드나 게임 카드처럼 "손에 쥔 물체" 같은 실재감을 주고 싶은 쇼케이스 요소에 사용합니다.</p>
@@ -1864,7 +1748,7 @@ body.view-intro .dash{display:none;}
       </div>
     </div>
     <div class="card-body">
-      <div class="card-meta"><span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg>마우스를 올려보세요</span></div>
+      <div class="card-meta"><span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
       <h3>툴팁<span class="en">Tooltip</span></h3>
       <p class="desc">요소에 마우스를 올리거나 포커스를 두면 설명하는 짧은 텍스트가 말풍선 형태로 떠오르는 패턴입니다. 화면 공간을 차지하지 않으면서 필요한 순간에만 보조 설명을 제공합니다.</p>
       <p class="usage"><b>실무 활용 —</b> 아이콘 전용 버튼처럼 레이블이 생략된 요소나, 전문 용어·약어를 짧게 풀어 설명할 때 사용합니다.</p>
@@ -2263,7 +2147,7 @@ body.view-intro .dash{display:none;}
     <div class="stage"><div class="iso-wrap"><div class="iso-card"></div></div>
     </div>
     <div class="card-body">
-      <div class="card-meta"><span class="cat-tag" data-cat="fund">디자인 기초</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg>마우스를 올려보세요</span></div>
+      <div class="card-meta"><span class="cat-tag" data-cat="fund">디자인 기초</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
       <h3>아이소메트릭 일러스트<span class="en">Isometric Illustration</span></h3>
       <p class="desc">원근감(소실점) 없이 가로·세로·높이를 같은 비율로 유지한 채 비스듬히 내려다보듯 그리는 기법입니다. 입체감은 있지만 실사처럼 과하지 않아 깔끔한 인상을 줍니다.</p>
       <p class="usage"><b>실무 활용 —</b> 서비스 소개 페이지, 빈 상태(empty state) 일러스트처럼 친근하면서도 정돈된 느낌이 필요할 때 사용합니다.</p>
@@ -2418,6 +2302,8 @@ body.view-intro .dash{display:none;}
 <footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 54개 용어 수록</footer>
   </div>
 </div>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 (function(){
@@ -3030,7 +2916,7 @@ body.view-intro .dash{display:none;}
     });
   }
 
-  /* ---------- 카테고리 개수 · 분포 · 제목 ---------- */
+  /* ---------- 카테고리 개수 · 제목 ---------- */
   var catNames = {};
   chipRow.querySelectorAll('.chip').forEach(function(c){
     catNames[c.dataset.cat] = c.querySelector('.nav-label').textContent;
@@ -3043,94 +2929,59 @@ body.view-intro .dash{display:none;}
   document.querySelectorAll('[data-count]').forEach(function(el){
     el.textContent = catCounts[el.dataset.count] || 0;
   });
-  document.getElementById('statTotal').textContent = cards.length;
-
-  var distBar = document.getElementById('distBar');
-  Object.keys(catNames).forEach(function(k){
-    if(k === 'all' || !catCounts[k]) return;
-    var seg = document.createElement('button');
-    seg.type = 'button';
-    seg.className = 'dist-seg';
-    seg.dataset.cat = k;
-    seg.style.flexGrow = catCounts[k];
-    seg.style.background = 'var(--cat-' + k + ')';
-    seg.title = catNames[k] + ' · ' + catCounts[k] + '개';
-    seg.setAttribute('aria-label', seg.title);
-    distBar.appendChild(seg);
-  });
-  distBar.addEventListener('click', function(e){
-    var seg = e.target.closest('.dist-seg');
-    if(!seg) return;
-    var chip = chipRow.querySelector('.chip[data-cat="' + seg.dataset.cat + '"]');
-    if(chip) chip.click();
-  });
 
   var dashTitle = document.getElementById('dashTitle');
-  var statVisible = document.getElementById('statVisible');
   var emptyResult = document.getElementById('emptyResult');
+  var dashIntro = document.querySelector('.dash-intro');
   function updateDashboard(){
     var visible = cards.filter(function(c){ return !c.classList.contains('hidden'); }).length;
-    dashTitle.textContent = catNames[activeCat] || '전체 용어';
-    statVisible.textContent = visible;
+    var q = searchInput.value.trim();
+    dashTitle.textContent = q ? '‘' + q + '’ 검색 결과' : (catNames[activeCat] || '전체 용어');
+    if(q && activeCat !== 'all') dashTitle.textContent += ' · ' + catNames[activeCat];
     emptyResult.hidden = visible !== 0;
-    distBar.querySelectorAll('.dist-seg').forEach(function(seg){
-      seg.classList.toggle('dim', activeCat !== 'all' && seg.dataset.cat !== activeCat);
-    });
   }
-  searchInput.addEventListener('input', updateDashboard);
+  // 필터를 바꾸면 결과 목록의 맨 앞이 보이도록 (이미 위에 있으면 그대로)
+  function revealResults(){
+    var y = dashIntro.offsetTop + dashIntro.offsetHeight;
+    if(window.scrollY > y) window.scrollTo(0, y);
+  }
+  searchInput.addEventListener('input', function(){ updateDashboard(); revealResults(); });
   chipRow.addEventListener('click', function(e){
-    if(!e.target.closest('.chip')) return;
+    var chip = e.target.closest('.chip');
+    if(!chip) return;
     updateDashboard();
-    closeSide();
-    window.scrollTo(0, 0);
+    revealResults();
+    if(chipRow.scrollWidth > chipRow.clientWidth){
+      chipRow.scrollTo({ left: chip.offsetLeft - chipRow.clientWidth / 2 + chip.offsetWidth / 2, behavior: 'smooth' });
+    }
   });
   document.getElementById('resetFilter').addEventListener('click', function(){
     searchInput.value = '';
     chipRow.querySelector('.chip[data-cat="all"]').click();
   });
 
-  /* ---------- 모바일 사이드바 ---------- */
-  var dash = document.getElementById('dashboard');
-  var menuBtn = document.getElementById('menuBtn');
-  function openSide(){ dash.classList.add('side-open'); menuBtn.setAttribute('aria-expanded', 'true'); }
-  function closeSide(){ dash.classList.remove('side-open'); menuBtn.setAttribute('aria-expanded', 'false'); }
-  menuBtn.addEventListener('click', openSide);
-  document.getElementById('sideClose').addEventListener('click', closeSide);
-  document.getElementById('sideScrim').addEventListener('click', closeSide);
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSide(); });
+  /* ---------- 맨 위로 ---------- */
+  var toTop = document.getElementById('toTop');
+  function goTop(e){ if(e) e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  toTop.addEventListener('click', goTop);
+  document.getElementById('brandLink').addEventListener('click', goTop);
+  var topTicking = false;
+  window.addEventListener('scroll', function(){
+    if(topTicking) return;
+    topTicking = true;
+    requestAnimationFrame(function(){
+      toTop.classList.toggle('show', window.scrollY > 1200);
+      topTicking = false;
+    });
+  }, { passive: true });
 
-  /* ---------- 화면 전환 (인트로 ↔ 대시보드) ---------- */
-  function isDashHash(){
-    return location.hash === '#dashboard' || location.hash === '#directory';
+  /* ---------- 화면 밖 카드 애니메이션 일시정지 ---------- */
+  if('IntersectionObserver' in window){
+    var pauseIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ en.target.classList.toggle('paused', !en.isIntersecting); });
+    }, { rootMargin: '200px 0px' });
+    cards.forEach(function(c){ pauseIO.observe(c); });
   }
-  function render(){
-    var toDash = isDashHash();
-    var wasDash = document.body.classList.contains('view-dash');
-    document.body.classList.toggle('view-dash', toDash);
-    document.body.classList.toggle('view-intro', !toDash);
-    dash.hidden = !toDash;
-    closeSide();
-    if(toDash !== wasDash) window.scrollTo(0, 0);
-    if(toDash && !wasDash){
-      var sb = document.getElementById('staggerBtn');
-      if(sb) sb.click();
-    }
-  }
-  document.addEventListener('click', function(e){
-    var link = e.target.closest('[data-go]');
-    if(!link) return;
-    e.preventDefault();
-    var target = link.dataset.go === 'dashboard' ? '#dashboard' : '';
-    if(target === '' ){
-      if(location.hash){ history.pushState(null, '', location.pathname + location.search); }
-    } else if(location.hash !== target){
-      history.pushState(null, '', target);
-    }
-    render();
-  });
-  window.addEventListener('popstate', render);
-  window.addEventListener('hashchange', render);
-  render();
 
   applyFilter();
   updateDashboard();
