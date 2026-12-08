@@ -1088,6 +1088,8 @@ p.site-sub strong{color:var(--ink);}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
 .brand-mark{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;background:var(--neon);color:var(--ink);font-family:var(--font-display);font-weight:900;font-size:17px;}
 .brand-text{display:flex;flex-direction:column;line-height:1.25;}
+.brand-text small{font-size:11px;font-weight:400;letter-spacing:.02em;color:var(--ink-faint);}
+.brand-text small em{font-style:normal;font-weight:800;color:var(--ink);}
 .brand-text b{font-family:var(--font-display);font-weight:800;font-size:15px;}
 
 .dash-side .search-box{flex:none;min-width:0;}
@@ -1806,7 +1808,7 @@ body::before{
     <div class="side-head">
       <a class="brand" href="#" id="brandLink" title="맨 위로">
         <span class="brand-mark" role="img" aria-label="ViU"><svg viewBox="2 13 60 38" width="25" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21 L15.5 43 L23 21"/><path d="M31.5 30 V43"/><path d="M40 21 V35 a8 8 0 0 0 16 0 V21"/></g><circle cx="31.5" cy="21.5" r="3.3" fill="currentColor"/></svg></span>
-        <span class="brand-text"><b>웹디자인 용어 사전</b></span>
+        <span class="brand-text"><b>웹디자인 용어 사전</b><small aria-label="Visual UI"><em>V</em><em>i</em>sual <em>U</em>I</small></span>
       </a>
     </div>
 
