@@ -1227,6 +1227,423 @@ footer{
 .eb-toggle{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
 
 /* =========================================================
+   NEW TERMS (56–100) — demos share the "x-" prefix.
+   Monochrome first: ink, grays and the single lime accent.
+   ========================================================= */
+.x-col-stage{display:flex;flex-direction:column;align-items:center;gap:12px;width:86%;}
+.x-mini-btn{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--ink);cursor:pointer;}
+.x-mini-btn:hover{border-color:var(--ink);}
+.x-chips-txt{margin:0;font-size:11.5px;font-weight:600;color:var(--ink-soft);}
+.x-row{height:10px;border-radius:5px;background:rgba(0,0,0,.07);margin:11px 14px;}
+.x-row.s{width:55%;}
+
+/* scroll boxes (sticky header, scroll progress) */
+.x-scrollbox{position:relative;width:84%;height:150px;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px;scrollbar-width:thin;overscroll-behavior:contain;}
+.x-sticky-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;font-size:11.5px;font-weight:800;letter-spacing:.08em;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:padding .25s, border-color .25s, box-shadow .25s;}
+.x-sh-menu{font-size:10.5px;letter-spacing:0;font-weight:700;color:var(--ink-soft);}
+.x-scrollbox.scrolled .x-sticky-head{padding:7px 14px;border-color:var(--border);box-shadow:0 8px 14px -10px rgba(0,0,0,.3);}
+.x-sp-bar{position:sticky;top:0;z-index:2;height:4px;background:rgba(0,0,0,.06);}
+.x-sp-bar i{display:block;height:100%;width:0;background:var(--ink);}
+.x-sp-title{margin:12px 14px 4px;font-size:13px;font-weight:800;}
+
+/* bento */
+.x-bento{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;width:86%;height:146px;}
+.x-bento>div{border-radius:12px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:11px;font-weight:700;}
+.x-bento .b1{grid-row:span 2;background:var(--ink);color:#fff;}
+.x-bento .b1 b{font-size:24px;font-weight:900;color:var(--neon);line-height:1.1;}
+.x-bento .b1 span{font-size:10.5px;opacity:.75;}
+.x-bento .b2{background:var(--neon);color:#111;font-size:15px;font-weight:900;}
+.x-bento .b3{grid-row:span 2;background:linear-gradient(160deg,#d9d9d9,#9a9a9a);}
+.x-bento .b4{background:var(--surface);border:1px solid var(--border);}
+
+/* masonry */
+.x-masonry{columns:4;column-gap:6px;width:100%;height:112px;overflow:hidden;}
+.x-masonry i{display:block;break-inside:avoid;margin-bottom:6px;border-radius:6px;background:#cfcfcf;transition:height .4s cubic-bezier(.2,.8,.2,1);}
+.x-masonry i:nth-child(3n+1){background:#111;}
+.x-masonry i:nth-child(3n+2){background:#8a8a8a;}
+
+/* pagination */
+.x-page{display:flex;gap:4px;}
+.x-page button{min-width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;}
+.x-page button:hover{border-color:var(--ink);}
+.x-page button.on{background:var(--ink);border-color:var(--ink);color:var(--neon);}
+.x-page button:disabled{opacity:.35;cursor:default;}
+.x-page-info{margin:0;font-size:11.5px;color:var(--ink-soft);font-weight:600;}
+
+/* hero */
+.x-hero{position:relative;overflow:hidden;width:86%;height:146px;border-radius:14px;background:#111;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:0 18px;}
+.x-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle, rgba(198,255,0,.55), transparent 70%);}
+.x-hero-eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--neon);}
+.x-hero b{font-size:19px;font-weight:900;line-height:1.2;position:relative;z-index:1;}
+.x-hero-sub{font-size:10.5px;opacity:.7;}
+.x-hero-cta{margin-top:5px;padding:6px 12px;border-radius:999px;background:var(--neon);color:#111;font-size:10.5px;font-weight:800;}
+
+/* page transition */
+.x-pt{position:relative;width:150px;height:150px;border-radius:16px;background:var(--surface);border:1px solid var(--border);overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm);}
+.x-pt-screen{position:absolute;inset:0;padding:14px 12px;display:flex;flex-direction:column;gap:7px;background:var(--surface);transition:transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s;}
+.x-pt-screen b{font-size:12px;font-weight:800;}
+.x-pt-item{height:16px;border-radius:5px;background:rgba(0,0,0,.08);}
+.x-pt-item.s{width:60%;}
+.x-pt-img{height:52px;border-radius:8px;background:linear-gradient(135deg,#111,#777);}
+.x-pt-link{font-size:10px;font-weight:700;color:var(--ink-soft);}
+.x-pt-screen.a .x-pt-link{margin-top:auto;align-self:flex-end;}
+.x-pt-screen.b{transform:translateX(100%);box-shadow:-10px 0 20px -12px rgba(0,0,0,.4);}
+.x-pt.go .x-pt-screen.a{transform:translateX(-30%);opacity:.4;}
+.x-pt.go .x-pt-screen.b{transform:translateX(0);}
+
+/* cursor follower */
+.x-cursor-zone{position:absolute;inset:0;cursor:none;display:flex;align-items:center;justify-content:center;touch-action:none;}
+.x-cursor-text{font-size:12px;font-weight:700;color:var(--ink-faint);pointer-events:none;}
+.x-cursor-dot,.x-cursor-ring{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .2s;}
+.x-cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--ink);}
+.x-cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--ink);background:rgba(198,255,0,.35);}
+.x-cursor-zone.on .x-cursor-dot,.x-cursor-zone.on .x-cursor-ring{opacity:1;}
+
+/* magnetic button */
+.x-mag-zone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.x-mag-btn{padding:14px 26px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-size:13px;font-weight:800;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1), background .2s, color .2s;}
+.x-mag-zone:hover .x-mag-btn{background:var(--neon);color:#111;}
+
+/* typewriter */
+.x-type{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:22px;font-weight:900;letter-spacing:-.01em;}
+.x-type-pre{font-size:12px;font-weight:700;color:var(--ink-faint);}
+.x-caret{display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:var(--ink);animation:xBlink .9s steps(1) infinite;}
+@keyframes xBlink{50%{opacity:0;}}
+
+/* marquee */
+.x-marquee-wrap{width:100%;display:flex;flex-direction:column;gap:10px;}
+.x-marquee{overflow:hidden;background:var(--ink);color:var(--neon);padding:9px 0;transform:rotate(-2deg);}
+.x-marquee.alt{background:var(--neon);color:#111;transform:rotate(2deg);}
+.x-marquee-track{display:flex;width:max-content;animation:xMarquee 14s linear infinite;}
+.x-marquee.alt .x-marquee-track{animation-direction:reverse;animation-duration:18s;}
+.x-marquee-track span{font-size:13px;font-weight:900;letter-spacing:.06em;white-space:pre;}
+@keyframes xMarquee{to{transform:translateX(-50%);}}
+
+/* pull to refresh */
+.x-ptr{position:relative;width:170px;height:150px;border-radius:16px;background:var(--surface);border:1px solid var(--border);overflow:hidden;}
+.x-ptr-spin{position:absolute;left:50%;top:12px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2.5px solid rgba(0,0,0,.12);border-top-color:var(--ink);opacity:0;}
+.x-ptr.loading .x-ptr-spin{opacity:1;animation:spin .7s linear infinite;}
+.x-ptr-list{position:absolute;inset:0;background:var(--surface);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;}
+.x-ptr-list.back{transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+.x-ptr-row{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--border);font-size:11px;}
+.x-ptr-row span{color:var(--ink-faint);font-size:10px;}
+.x-ptr-row.new{background:rgba(198,255,0,.35);}
+
+/* brutalism */
+.x-brutal{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 20px;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;}
+.x-brutal b{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1;}
+.x-brutal-tag{position:absolute;top:-12px;right:-14px;padding:3px 8px;background:var(--neon);border:2px solid #111;font-size:10px;font-weight:900;transform:rotate(8deg);}
+.x-brutal-btn{padding:7px 12px;border:2px solid #111;background:#ff3d9a;color:#111;font-size:11px;font-weight:900;box-shadow:3px 3px 0 #111;cursor:pointer;transition:transform .12s, box-shadow .12s;}
+.term-card:hover .x-brutal-btn,.x-brutal-btn:hover{transform:translate(3px,3px);box-shadow:0 0 0 #111;}
+
+/* claymorphism */
+.x-clay-stage{display:flex;gap:16px;align-items:center;}
+.x-clay{display:grid;place-items:center;width:66px;height:66px;border-radius:24px;font-size:24px;color:rgba(0,0,0,.55);box-shadow:10px 12px 22px -6px rgba(0,0,0,.18), inset -6px -8px 14px rgba(0,0,0,.08), inset 6px 8px 14px rgba(255,255,255,.75);transition:transform .35s cubic-bezier(.3,1.6,.5,1);}
+.x-clay.a{background:#ffc2dd;}
+.x-clay.b{background:#e2ff8a;width:78px;height:78px;border-radius:28px;}
+.x-clay.c{background:#cfd8ff;}
+.term-card:hover .x-clay{transform:scale(1.08,.94);}
+.term-card:hover .x-clay.b{transform:scale(.94,1.08);}
+
+/* grain */
+.x-grain{position:relative;overflow:hidden;width:100%;height:104px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 75% 20%, #c6ff00, transparent 55%), linear-gradient(135deg,#1a1a1a,#555);}
+.x-grain b{position:relative;z-index:1;color:#fff;font-size:24px;font-weight:900;letter-spacing:.2em;}
+.x-grain::after{content:"";position:absolute;inset:0;opacity:.55;mix-blend-mode:overlay;transition:opacity .3s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.x-grain.off::after{opacity:0;}
+
+/* gradient text */
+.x-gtext{margin:0;font-size:38px;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#111 0%,#6b6b6b 25%,#9bd400 50%,#111 75%,#6b6b6b 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xGtext 4s linear infinite;}
+@keyframes xGtext{to{background-position:-200% 0;}}
+
+/* neon + glitch share a dark stage */
+.x-neon-stage{position:absolute;inset:0;background:#0b0b0b;display:grid;place-items:center;}
+.x-neon{margin:0;font-size:40px;font-weight:900;letter-spacing:.12em;color:#efffb0;text-shadow:0 0 4px #c6ff00,0 0 12px #c6ff00,0 0 26px rgba(198,255,0,.6);transition:text-shadow .3s;}
+.term-card:hover .x-neon{text-shadow:0 0 4px #fff,0 0 14px #c6ff00,0 0 34px #c6ff00,0 0 60px rgba(198,255,0,.8);animation:xFlicker 2.4s infinite;}
+@keyframes xFlicker{0%,18%,22%,62%,64%,100%{opacity:1;}20%,63%{opacity:.4;}}
+.x-glitch{position:relative;margin:0;font-size:36px;font-weight:900;letter-spacing:.06em;color:#fff;}
+.x-glitch::before,.x-glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0;}
+.x-glitch::before{color:#ff3d9a;}
+.x-glitch::after{color:#22d3ee;}
+.term-card:hover .x-glitch::before{opacity:.9;animation:xGlitchA .5s steps(2) infinite;}
+.term-card:hover .x-glitch::after{opacity:.9;animation:xGlitchB .5s steps(2) infinite;}
+.term-card:hover .x-glitch{animation:xGlitchC 1.2s steps(1) infinite;}
+@keyframes xGlitchA{0%{clip-path:inset(0 0 60% 0);transform:translate(-3px,-1px);}50%{clip-path:inset(40% 0 20% 0);transform:translate(3px,1px);}100%{clip-path:inset(70% 0 0 0);transform:translate(-2px,0);}}
+@keyframes xGlitchB{0%{clip-path:inset(55% 0 10% 0);transform:translate(3px,1px);}50%{clip-path:inset(10% 0 60% 0);transform:translate(-3px,-1px);}100%{clip-path:inset(30% 0 40% 0);transform:translate(2px,0);}}
+@keyframes xGlitchC{0%,90%{transform:none;}92%{transform:skewX(8deg);}96%{transform:skewX(-6deg);}}
+
+/* blob */
+.x-blob{width:118px;height:118px;background:linear-gradient(135deg,#111 20%,#7a7a7a 60%,#c6ff00);animation:xBlob 9s ease-in-out infinite;}
+@keyframes xBlob{0%,100%{border-radius:42% 58% 62% 38%/45% 40% 60% 55%;transform:rotate(0);}33%{border-radius:62% 38% 45% 55%/58% 62% 38% 42%;}66%{border-radius:38% 62% 55% 45%/40% 55% 45% 60%;transform:rotate(120deg);}}
+
+/* chips */
+.x-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
+.x-chips button{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s, color .15s;}
+.x-chips button.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.x-chips button.on::before{content:"✓";color:var(--neon);font-weight:900;}
+
+/* segmented control */
+.x-seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:210px;padding:3px;border-radius:12px;background:rgba(0,0,0,.07);}
+.x-seg button{position:relative;z-index:1;border:0;background:none;padding:8px 0;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:color .2s;}
+.x-seg button.on{color:var(--ink);}
+.x-seg-thumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:9px;background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.14);transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+
+/* avatar group */
+.x-avatars{display:flex;}
+.x-avatars span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:3px solid var(--stage);margin-left:-12px;font-size:13px;font-weight:800;color:#fff;background:#3a3a3a;transition:margin .3s cubic-bezier(.2,.8,.2,1), transform .3s;}
+.x-avatars span:first-child{margin-left:0;background:#111;}
+.x-avatars span:nth-child(3){background:#6b6b6b;}
+.x-avatars span:nth-child(4){background:#9a9a9a;}
+.x-avatars span.more{background:var(--neon);color:#111;font-size:12px;}
+.term-card:hover .x-avatars span{margin-left:4px;}
+.term-card:hover .x-avatars span:first-child{margin-left:0;}
+
+/* rating */
+.x-rate{display:flex;gap:2px;}
+.x-rate button{border:0;background:none;font-size:32px;line-height:1;color:#d4d4d4;cursor:pointer;padding:0 2px;transition:transform .15s, color .15s;}
+.x-rate button.on{color:var(--ink);}
+.x-rate button.pre{color:#7a7a7a;}
+.x-rate button:hover{transform:scale(1.15);}
+
+/* quantity */
+.x-qty{display:flex;align-items:center;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden;}
+.x-qty button{width:42px;height:42px;border:0;background:none;font-size:18px;font-weight:700;color:var(--ink);cursor:pointer;}
+.x-qty button:hover:not(:disabled){background:rgba(0,0,0,.05);}
+.x-qty button:disabled{color:#c4c4c4;cursor:default;}
+.x-qty output{min-width:44px;text-align:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
+
+/* FAB */
+.x-fab-screen{position:relative;width:170px;height:150px;border-radius:16px;background:var(--surface);border:1px solid var(--border);overflow:hidden;padding-top:4px;}
+.x-fab{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--neon);font-size:24px;font-weight:400;line-height:1;cursor:pointer;box-shadow:0 8px 16px -6px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+.x-fab-screen.open .x-fab{transform:rotate(45deg);}
+.x-fab-screen::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.7);opacity:0;pointer-events:none;transition:opacity .25s;}
+.x-fab-screen.open::after{opacity:1;}
+.x-fab-actions{position:absolute;right:12px;bottom:64px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.x-fab-actions button{padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-sm);opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;transition:opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1);cursor:pointer;}
+.x-fab-screen.open .x-fab-actions button{opacity:1;transform:none;pointer-events:auto;}
+.x-fab-screen.open .x-fab-actions button:nth-child(2){transition-delay:.04s;}
+.x-fab-screen.open .x-fab-actions button:nth-child(1){transition-delay:.08s;}
+.x-fab{z-index:3;}
+
+/* flip card */
+.x-flip{width:190px;height:118px;perspective:800px;cursor:pointer;}
+.x-flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+.x-flip.on .x-flip-inner{transform:rotateY(180deg);}
+.x-flip-face{position:absolute;inset:0;border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:var(--shadow-sm);}
+.x-flip-face small{font-size:9.5px;font-weight:800;letter-spacing:.14em;opacity:.6;}
+.x-flip-face b{font-size:15px;font-weight:800;}
+.x-flip-face.front{background:var(--surface);border:1px solid var(--border);}
+.x-flip-face.back{background:var(--ink);color:#fff;transform:rotateY(180deg);}
+.x-flip-face.back small{color:var(--neon);opacity:1;}
+
+/* before / after */
+.x-ba{--p:50%;position:relative;width:86%;height:140px;border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none;}
+.x-ba-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 22px;}
+.x-ba-face b{font-size:12px;font-weight:900;letter-spacing:.14em;}
+.x-ba-face i{display:block;height:9px;border-radius:5px;width:80%;}
+.x-ba-face i.s{width:50%;}
+.x-ba-face.after{background:var(--surface);align-items:flex-end;text-align:right;}
+.x-ba-face.after i{background:var(--ink);}
+.x-ba-face.after b{color:var(--ink);}
+.x-ba-face.before{background:#bdbdbd;filter:blur(.6px) contrast(.8);clip-path:inset(0 calc(100% - var(--p)) 0 0);}
+.x-ba-face.before i{background:#8a8a8a;}
+.x-ba-face.before b{color:#6b6b6b;}
+.x-ba-handle{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--ink);pointer-events:none;}
+.x-ba-handle::after{content:"↔";position:absolute;top:50%;left:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--neon);border:2px solid var(--ink);display:grid;place-items:center;font-size:12px;font-weight:900;}
+.x-ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;}
+
+/* context menu */
+.x-ctx-area{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:0 24px;}
+.x-ctx-file{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:600;color:var(--ink);cursor:context-menu;}
+.x-ctx-file i{width:14px;height:17px;border-radius:2px 5px 2px 2px;background:var(--ink);}
+.x-ctx-file.sel{border-color:var(--ink);box-shadow:0 0 0 2px rgba(198,255,0,.7);}
+.x-ctx-menu{position:absolute;min-width:118px;padding:5px;border-radius:10px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;opacity:0;transform:scale(.95);transform-origin:top left;pointer-events:none;transition:opacity .15s, transform .15s;z-index:3;}
+.x-ctx-menu.open{opacity:1;transform:none;pointer-events:auto;}
+.x-ctx-menu span{padding:5px 9px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;}
+.x-ctx-menu span:hover{background:rgba(0,0,0,.06);}
+.x-ctx-menu span.danger{color:#ff2e4d;}
+.x-ctx-menu hr{border:0;border-top:1px solid var(--border);margin:3px 0;}
+
+/* lightbox */
+.x-lb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;}
+.x-lb-thumb{width:76px;height:76px;border-radius:10px;border:0;cursor:zoom-in;transition:transform .2s;}
+.x-lb-thumb:hover{transform:scale(1.05);}
+.t1{background:linear-gradient(135deg,#111,#6b6b6b);}
+.t2{background:radial-gradient(circle at 30% 30%,#c6ff00,#5f7a00);}
+.t3{background:linear-gradient(200deg,#d4d4d4,#5a5a5a);}
+.x-lb-overlay{position:absolute;inset:0;background:rgba(10,10,10,.82);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out;z-index:3;}
+.x-lb-overlay.open{opacity:1;pointer-events:auto;}
+.x-lb-big{width:180px;height:130px;border-radius:12px;transform:scale(.6);transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+.x-lb-overlay.open .x-lb-big{transform:none;}
+.x-lb-close{position:absolute;top:8px;right:12px;color:#fff;font-size:22px;line-height:1;}
+
+/* cookie banner */
+.x-cookie-page{position:relative;width:86%;height:150px;border-radius:12px;background:var(--surface);border:1px solid var(--border);overflow:hidden;padding-top:4px;}
+.x-cookie{position:absolute;left:8px;right:8px;bottom:8px;padding:9px 10px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;transition:transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s;}
+.x-cookie p{margin:0;flex:1;font-size:10.5px;line-height:1.4;}
+.x-cookie div{display:flex;gap:4px;flex:none;}
+.x-cookie button{padding:5px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:10px;font-weight:700;cursor:pointer;}
+.x-cookie button.ok{background:var(--neon);border-color:var(--neon);color:#111;}
+.x-cookie.hide{transform:translateY(130%);opacity:0;}
+
+/* coach mark */
+.x-coach{position:relative;width:180px;height:150px;border-radius:16px;background:var(--surface);border:1px solid var(--border);overflow:hidden;}
+.x-coach-bar{display:flex;justify-content:flex-end;gap:6px;padding:10px 10px 2px;}
+.x-coach-t{display:inline-grid;place-items:center;padding:4px 7px;border-radius:7px;background:rgba(0,0,0,.06);font-size:10px;font-weight:700;}
+.x-coach-t.fab{position:absolute;right:10px;bottom:10px;width:30px;height:30px;padding:0;border-radius:50%;background:var(--ink);color:var(--neon);font-size:16px;}
+.x-coach-spot{position:absolute;border-radius:10px;box-shadow:0 0 0 999px rgba(10,10,10,.6);border:2px solid var(--neon);pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1);}
+.x-coach-tip{position:absolute;left:10px;right:10px;padding:8px 9px;border-radius:9px;background:#fff;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;box-shadow:var(--shadow-lg);transition:top .35s cubic-bezier(.2,.8,.2,1);}
+.x-coach-tip span{flex:1;}
+.x-coach-tip button{flex:none;padding:4px 8px;border-radius:6px;border:0;background:var(--ink);color:var(--neon);font-size:10px;font-weight:800;cursor:pointer;}
+
+/* checkbox & radio */
+.x-checks{display:flex;gap:26px;}
+.x-checks p{margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-faint);}
+.x-checks label{display:flex;align-items:center;gap:7px;margin:5px 0;font-size:12.5px;font-weight:600;cursor:pointer;}
+.x-checks input{appearance:none;-webkit-appearance:none;margin:0;width:18px;height:18px;border:1.5px solid #9a9a9a;background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:background .15s, border-color .15s;}
+.x-checks input[type=checkbox]{border-radius:5px;}
+.x-checks input[type=radio]{border-radius:50%;}
+.x-checks input:checked{border-color:var(--ink);background:var(--ink);}
+.x-checks input[type=checkbox]:checked::after{content:"";width:5px;height:9px;margin-top:-2px;border:solid var(--neon);border-width:0 2px 2px 0;transform:rotate(45deg);}
+.x-checks input[type=radio]:checked::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--neon);}
+
+/* range slider */
+.x-range-wrap{gap:10px;align-items:stretch;}
+.x-range-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;}
+.x-range-head output{font-variant-numeric:tabular-nums;}
+.x-range-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-faint);font-weight:600;}
+.x-range{--v:50%;-webkit-appearance:none;appearance:none;width:100%;height:6px;margin:6px 0;border-radius:999px;background:linear-gradient(90deg,var(--ink) var(--v),rgba(0,0,0,.1) var(--v));cursor:pointer;}
+.x-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--neon);border:2px solid var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.25);}
+.x-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--neon);border:2px solid var(--ink);}
+
+/* password strength */
+.x-pw-wrap{align-items:stretch;gap:9px;}
+.x-pw-field{display:flex;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden;}
+.x-pw-field:focus-within{border-color:var(--ink);}
+.x-pw-field input{flex:1;min-width:0;border:0;background:none;padding:10px 12px;font-size:13px;font-family:inherit;outline:none;color:var(--ink);}
+.x-pw-field button{border:0;background:none;padding:0 12px;font-size:11px;font-weight:700;color:var(--ink-soft);cursor:pointer;}
+.x-pw-meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;}
+.x-pw-meter i{height:5px;border-radius:3px;background:rgba(0,0,0,.1);transition:background .25s;}
+.x-pw-meter[data-s="1"] i:nth-child(-n+1){background:#ff2e4d;}
+.x-pw-meter[data-s="2"] i:nth-child(-n+2){background:#ff9f1a;}
+.x-pw-meter[data-s="3"] i:nth-child(-n+3){background:#9bd400;}
+.x-pw-meter[data-s="4"] i{background:#00b85c;}
+.x-pw-txt{margin:0;font-size:11px;font-weight:600;color:var(--ink-soft);}
+
+/* dropzone */
+.x-drop{position:relative;width:86%;height:140px;border-radius:14px;border:2px dashed #b4b4b4;background:var(--surface);display:grid;place-items:center;cursor:pointer;transition:border-color .2s, background .2s;}
+.x-drop:hover,.x-drop.over{border-color:var(--ink);background:rgba(198,255,0,.18);}
+.x-drop-idle{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;}
+.x-drop-idle svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px;}
+.x-drop-idle b{font-size:12px;font-weight:800;}
+.x-drop-idle span{font-size:10.5px;color:var(--ink-faint);}
+.x-drop-file{display:none;width:80%;flex-direction:column;gap:6px;font-size:11.5px;font-weight:700;}
+.x-drop-bar{height:6px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden;}
+.x-drop-bar i{display:block;height:100%;width:0;background:var(--ink);}
+.x-drop-file em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink-soft);}
+.x-drop.busy{cursor:default;border-style:solid;}
+.x-drop.busy .x-drop-idle{display:none;}
+.x-drop.busy .x-drop-file{display:flex;}
+.x-drop.busy .x-drop-bar i{animation:xFill 1.4s ease-out forwards;}
+@keyframes xFill{to{width:100%;}}
+
+/* date picker */
+.x-date{width:220px;padding:8px 10px;border-radius:12px;background:var(--surface);border:1px solid var(--border);}
+.x-date-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;font-size:11.5px;font-weight:800;}
+.x-date-head span+span{font-size:10px;font-weight:600;color:var(--ink-soft);}
+.x-date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center;}
+.x-date-grid em{font-style:normal;font-size:9px;font-weight:700;color:var(--ink-faint);padding-bottom:2px;}
+.x-date-grid em:first-child{color:#ff2e4d;}
+.x-date-grid button{height:20px;border:0;border-radius:6px;background:none;font-size:10.5px;font-weight:600;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;}
+.x-date-grid button:hover{background:rgba(0,0,0,.07);}
+.x-date-grid button.today{box-shadow:inset 0 0 0 1px var(--ink);}
+.x-date-grid button.on{background:var(--ink);color:var(--neon);}
+
+/* OTP */
+.x-otp{display:flex;gap:6px;}
+.x-otp input{width:34px;height:42px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface);text-align:center;font-size:18px;font-weight:800;font-family:inherit;color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s;}
+.x-otp input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(198,255,0,.6);}
+.x-otp.done input{border-color:#00b85c;}
+
+/* tag input */
+.x-tagin{display:flex;flex-wrap:wrap;align-items:center;gap:5px;width:100%;min-height:44px;padding:6px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);cursor:text;}
+.x-tagin:focus-within{border-color:var(--ink);}
+.x-tag{display:inline-flex;align-items:center;gap:3px;padding:3px 4px 3px 9px;border-radius:999px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;animation:xPop .2s ease-out;}
+.x-tag button{border:0;background:none;color:var(--neon);font-size:13px;line-height:1;cursor:pointer;padding:0 3px;}
+.x-tagin input{flex:1;min-width:80px;border:0;outline:none;background:none;font-size:12px;font-family:inherit;color:var(--ink);padding:3px;}
+@keyframes xPop{from{transform:scale(.7);opacity:0;}}
+
+/* character counter */
+.x-count-wrap{align-items:stretch;gap:6px;}
+.x-count-wrap textarea{width:100%;height:78px;resize:none;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:9px 11px;font-size:12.5px;font-family:inherit;color:var(--ink);outline:none;line-height:1.5;}
+.x-count-wrap textarea:focus{border-color:var(--ink);}
+.x-count-txt{margin:0;text-align:right;font-size:11px;font-weight:700;color:var(--ink-faint);font-variant-numeric:tabular-nums;}
+.x-count-txt.warn{color:#ff9f1a;}
+.x-count-txt.max{color:#ff2e4d;}
+
+/* alert banners */
+.x-alerts{display:flex;flex-direction:column;align-items:center;gap:5px;width:88%;}
+.x-alert{display:flex;align-items:center;gap:7px;width:100%;padding:7px 8px 7px 11px;border-radius:9px;font-size:11px;font-weight:500;border-left:4px solid;transition:opacity .2s, transform .2s;}
+.x-alert b{font-weight:800;}
+.x-alert button{margin-left:auto;border:0;background:none;font-size:15px;line-height:1;color:inherit;opacity:.6;cursor:pointer;}
+.x-alert.info{background:#f0f0f0;border-color:#111;}
+.x-alert.ok{background:#e7f8ee;border-color:#00b85c;}
+.x-alert.warn{background:#fff6e0;border-color:#ff9f1a;}
+.x-alert.gone{display:none;}
+.x-alerts-reset{display:none;}
+.x-alerts.empty .x-alerts-reset{display:inline-block;}
+
+/* success animation */
+.x-success{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;cursor:pointer;color:var(--ink);font-family:inherit;}
+.x-success svg{width:64px;height:64px;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;}
+.x-success circle{stroke:var(--ink);stroke-dasharray:146;stroke-dashoffset:146;animation:xDraw .6s ease-out forwards;}
+.x-success path{stroke:var(--ink);stroke-dasharray:40;stroke-dashoffset:40;animation:xDraw .35s .55s ease-out forwards;}
+.x-success svg{border-radius:50%;animation:xFillCheck .3s .9s ease-out forwards;}
+.x-success b{font-size:14px;font-weight:800;}
+.x-success span{font-size:10.5px;color:var(--ink-faint);font-weight:600;}
+@keyframes xDraw{to{stroke-dashoffset:0;}}
+@keyframes xFillCheck{to{background:var(--neon);}}
+
+/* loading button */
+.x-loadbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:150px;padding:13px 20px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;transition:background .2s, color .2s;}
+.x-lb-spin{display:none;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite;}
+.x-loadbtn.loading{background:#4a4a4a;cursor:progress;}
+.x-loadbtn.loading .x-lb-spin{display:inline-block;}
+.x-loadbtn.done{background:var(--neon);color:#111;}
+
+/* optimistic UI */
+.x-opt{display:flex;gap:12px;}
+.x-opt-col{display:flex;flex-direction:column;align-items:center;gap:7px;width:130px;padding:12px 8px;border-radius:12px;background:var(--surface);border:1px solid var(--border);}
+.x-opt-col p{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--ink-faint);}
+.x-opt-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;border:1px solid var(--ink);background:var(--surface);font-size:12px;font-weight:800;color:var(--ink);font-family:inherit;cursor:pointer;transition:background .15s, color .15s;}
+.x-opt-btn.on{background:var(--ink);color:var(--neon);}
+.x-opt-btn.wait{opacity:.5;cursor:progress;}
+.x-opt-col span{font-size:10px;font-weight:600;color:var(--ink-soft);text-align:center;min-height:15px;}
+
+/* undo */
+.x-undo{position:relative;width:86%;height:150px;border-radius:12px;background:var(--surface);border:1px solid var(--border);overflow:hidden;}
+.x-undo-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--border);font-size:11.5px;transition:opacity .2s;}
+.x-undo-row button{border:0;background:rgba(0,0,0,.06);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;color:var(--ink);cursor:pointer;}
+.x-undo-row.gone{display:none;}
+.x-undo-toast{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:9px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+.x-undo-toast.show{transform:none;}
+.x-undo-toast button{border:0;background:none;color:var(--neon);font-size:11px;font-weight:800;cursor:pointer;}
+
+/* shake */
+.x-shake-wrap{width:200px;gap:8px;}
+.x-shake-field{width:100%;}
+.x-shake-field input{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);font-size:13px;font-family:inherit;color:var(--ink);outline:none;}
+.x-shake-btn{width:100%;padding:10px;border-radius:10px;border:0;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;}
+.x-shake-msg{margin:0;font-size:11px;font-weight:700;color:#ff2e4d;opacity:0;transition:opacity .2s;}
+.x-shake-wrap.err .x-shake-field input{border-color:#ff2e4d;}
+.x-shake-wrap.err .x-shake-msg{opacity:1;}
+.x-shake-wrap.shaking .x-shake-field{animation:xShake .45s cubic-bezier(.36,.07,.19,.97);}
+@keyframes xShake{10%,90%{transform:translateX(-2px);}20%,80%{transform:translateX(4px);}30%,50%,70%{transform:translateX(-7px);}40%,60%{transform:translateX(7px);}}
+
+@media (prefers-reduced-motion: reduce){
+  .x-marquee-track,.x-gtext,.x-blob{animation:none;}
+}
+
+/* =========================================================
    LIGHT GLASS THEME
    Soft neon light blobs behind the page; chrome (sidebar, sticky header,
    card bodies, controls) is frosted white glass. Demo stages stay opaque
@@ -1431,12 +1848,12 @@ body::before{
   <div class="dash-main">
     <header class="dash-intro">
       <h1 class="intro-title">움직여야 이해되는 웹디자인 용어 사전</h1>
-      <p class="intro-sub">읽기만 해선 감이 안 오는 55가지 웹디자인·UI 용어를 모았어요. 카드 위쪽 미리보기를 직접 클릭하고, 올리고, 스크롤하며 익혀보세요.</p>
+      <p class="intro-sub">읽기만 해선 감이 안 오는 100가지 웹디자인·UI 용어를 모았어요. 카드 위쪽 미리보기를 직접 클릭하고, 올리고, 스크롤하며 익혀보세요.</p>
     </header>
 
     <div class="dash-top" id="directory">
       <h2 class="dash-title" id="dashTitle">전체 용어</h2>
-      <p class="result-line" id="resultLine"><b>55개</b>의 용어를 보고 있습니다.</p>
+      <p class="result-line" id="resultLine"><b>100개</b>의 용어를 보고 있습니다.</p>
     </div>
 
     <div class="empty-result" id="emptyResult" hidden>
@@ -1666,6 +2083,66 @@ body::before{
     </div>
   </article>
 
+  <!-- 스티키 헤더 -->
+  <article class="term-card" data-interact="scroll" data-category="layout" data-search="스티키 헤더 Sticky Header 고정 헤더 sticky navigation 상단 고정">
+    <div class="stage"><div class="x-scrollbox" data-sticky><div class="x-sticky-head"><span>STUDIO</span><span class="x-sh-menu">메뉴</span></div><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div><div class="x-row"></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-scroll"/></svg>안에서 스크롤해보세요</span></div>
+      <h3>스티키 헤더<span class="en">Sticky Header</span></h3>
+      <p class="desc">스크롤을 내려도 화면 위쪽에 붙어 따라오는 헤더입니다. 스크롤이 시작되면 높이를 줄이고 그림자를 더해, 콘텐츠를 가리지 않으면서도 언제든 메뉴에 닿을 수 있게 합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 긴 상세 페이지, 쇼핑몰, 블로그처럼 스크롤이 길어도 검색·장바구니·메뉴를 계속 써야 하는 화면에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 벤토 그리드 -->
+  <article class="term-card" data-interact="view" data-category="layout" data-search="벤토 그리드 Bento Grid 벤토 박스 비대칭 그리드 타일">
+    <div class="stage"><div class="x-bento"><div class="b1"><b>128K</b><span>월간 방문자</span></div><div class="b2">+24%</div><div class="b3"></div><div class="b4">AI 요약</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span></div>
+      <h3>벤토 그리드<span class="en">Bento Grid</span></h3>
+      <p class="desc">도시락 칸처럼 크기가 다른 사각형 타일을 한 화면에 꽉 맞춰 배치하는 레이아웃입니다. 중요한 정보는 큰 칸, 보조 정보는 작은 칸에 담아 한눈에 위계가 보입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 제품 소개 랜딩 페이지의 기능 요약, 대시보드 위젯, 포트폴리오 메인처럼 여러 정보를 한 화면에 보여줄 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 메이슨리 레이아웃 -->
+  <article class="term-card" data-interact="click" data-category="layout" data-search="메이슨리 레이아웃 Masonry Layout 메이슨리 핀터레스트 벽돌 레이아웃">
+    <div class="stage"><div class="x-col-stage"><div class="x-masonry" id="xMasonry"><i style="height:46px"></i><i style="height:28px"></i><i style="height:58px"></i><i style="height:34px"></i><i style="height:50px"></i><i style="height:24px"></i><i style="height:40px"></i><i style="height:30px"></i></div><button class="x-mini-btn" id="xMasonryBtn">높이 섞기</button></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>메이슨리 레이아웃<span class="en">Masonry Layout</span></h3>
+      <p class="desc">높이가 제각각인 카드를 빈틈없이 위로 쌓아 올리는 벽돌식 레이아웃입니다. 행 높이를 맞추지 않기 때문에 이미지 비율을 자르지 않고도 화면을 촘촘하게 채웁니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 핀터레스트 같은 이미지 피드, 포트폴리오 갤러리, 후기 모음처럼 콘텐츠 길이가 서로 다른 목록에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 페이지네이션 -->
+  <article class="term-card" data-interact="click" data-category="layout" data-search="페이지네이션 Pagination 페이지 번호 목록 나누기">
+    <div class="stage"><div class="x-col-stage"><div class="x-page" id="xPage"><button data-p="prev" aria-label="이전">‹</button><button data-p="1" class="on">1</button><button data-p="2">2</button><button data-p="3">3</button><button data-p="4">4</button><button data-p="5">5</button><button data-p="next" aria-label="다음">›</button></div><p class="x-page-info" id="xPageInfo">총 5페이지 중 1페이지</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>페이지네이션<span class="en">Pagination</span></h3>
+      <p class="desc">많은 목록을 일정 개수씩 여러 페이지로 나누고, 번호를 눌러 이동하게 하는 내비게이션입니다. 무한 스크롤과 달리 "지금 어디쯤인지"와 "다시 돌아갈 위치"가 분명합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 검색 결과, 게시판, 관리자 표처럼 특정 위치를 기억하거나 공유해야 하는 목록에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 히어로 섹션 -->
+  <article class="term-card" data-interact="view" data-category="layout" data-search="히어로 섹션 Hero Section 히어로 영역 첫 화면 메인 배너">
+    <div class="stage"><div class="x-hero"><span class="x-hero-eyebrow">NEW · v2.0</span><b>아이디어를 더 빠르게</b><span class="x-hero-sub">한 문장으로 서비스를 소개하는 자리</span><span class="x-hero-cta">무료로 시작하기 →</span></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="layout">레이아웃 &amp; 내비게이션</span></div>
+      <h3>히어로 섹션<span class="en">Hero Section</span></h3>
+      <p class="desc">웹사이트에 들어오자마자 보이는 첫 화면의 큰 영역입니다. 핵심 메시지 한 줄, 짧은 설명, 행동 버튼(CTA)으로 "무엇을 하는 곳이고 무엇을 하면 되는지"를 몇 초 안에 전달합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 서비스 랜딩 페이지, 캠페인 페이지, 제품 출시 페이지의 맨 위에 배치합니다.</p>
+    </div>
+  </article>
+
   <!-- 호버 이펙트 -->
   <article class="term-card" data-interact="hover" data-category="motion" data-search="호버 이펙트 hover effect 마우스 올리면 반응">
     <div class="stage"><button class="demo-hover-btn">지금 구매하기</button>
@@ -1760,6 +2237,90 @@ body::before{
     </div>
   </article>
 
+  <!-- 페이지 전환 -->
+  <article class="term-card" data-interact="click" data-category="motion" data-search="페이지 전환 Page Transition 화면 전환 라우트 트랜지션 슬라이드">
+    <div class="stage"><div class="x-pt" id="xPt"><div class="x-pt-screen a"><b>목록</b><div class="x-pt-item"></div><div class="x-pt-item"></div><div class="x-pt-item"></div><span class="x-pt-link">상세 보기 →</span></div><div class="x-pt-screen b"><span class="x-pt-link">← 뒤로</span><div class="x-pt-img"></div><b>상세 화면</b><div class="x-pt-item s"></div></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>페이지 전환<span class="en">Page Transition</span></h3>
+      <p class="desc">한 화면에서 다른 화면으로 넘어갈 때 그냥 바뀌지 않고 밀려나거나 겹치며 이동하는 애니메이션입니다. 화면이 어디에서 왔고 어디로 돌아갈 수 있는지 공간 감각을 만들어줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 모바일 앱의 목록→상세 이동, 온보딩 단계 이동, 탭 사이 전환처럼 화면 간 관계를 보여줘야 할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 스크롤 프로그레스 -->
+  <article class="term-card" data-interact="scroll" data-category="motion" data-search="스크롤 프로그레스 Scroll Progress Indicator 읽기 진행률 스크롤 인디케이터 진행 막대">
+    <div class="stage"><div class="x-scrollbox" id="xSp"><div class="x-sp-bar"><i id="xSpFill"></i></div><div class="x-sp-title">글 제목이 들어가는 자리</div><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-scroll"/></svg>안에서 스크롤해보세요</span></div>
+      <h3>스크롤 프로그레스<span class="en">Scroll Progress Indicator</span></h3>
+      <p class="desc">페이지를 얼마나 읽었는지 화면 위쪽의 가는 막대로 보여주는 표시입니다. 스크롤할수록 막대가 차올라 남은 분량을 짐작하게 해주고, 끝까지 읽을 동기를 줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 블로그 아티클, 뉴스 기사, 긴 약관이나 가이드 문서처럼 읽는 분량이 긴 페이지에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 커서 팔로워 -->
+  <article class="term-card" data-interact="hover" data-category="motion" data-search="커서 팔로워 Cursor Follower 커스텀 커서 마우스 따라다니는 커서">
+    <div class="stage"><div class="x-cursor-zone" id="xCursor"><span class="x-cursor-text">이 안에서 마우스를 움직여보세요</span><span class="x-cursor-ring"></span><span class="x-cursor-dot"></span></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">안에서 움직여보세요</span><span class="hint-touch">안에서 끌어보세요</span></span></div>
+      <h3>커서 팔로워<span class="en">Cursor Follower</span></h3>
+      <p class="desc">기본 화살표 대신 점이나 원이 마우스를 살짝 늦게 따라오도록 만든 커스텀 커서입니다. 움직임에 탄력이 생겨 사이트 전체에 개성과 손맛을 더합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 에이전시·포트폴리오 사이트, 브랜드 캠페인 페이지처럼 감각적인 인상이 중요한 곳에 사용합니다. 모바일에선 동작하지 않으니 장식으로만 씁니다.</p>
+    </div>
+  </article>
+
+  <!-- 마그네틱 버튼 -->
+  <article class="term-card" data-interact="hover" data-category="motion" data-search="마그네틱 버튼 Magnetic Button 마그네틱 효과 끌어당기는 버튼">
+    <div class="stage"><div class="x-mag-zone" id="xMag"><button class="x-mag-btn">Get started</button></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">안에서 움직여보세요</span><span class="hint-touch">안에서 끌어보세요</span></span></div>
+      <h3>마그네틱 버튼<span class="en">Magnetic Button</span></h3>
+      <p class="desc">마우스가 가까이 다가가면 버튼이 자석처럼 커서 쪽으로 살짝 끌려오는 효과입니다. 클릭하기 전부터 반응해 "눌러도 된다"는 신호를 재미있게 전달합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 랜딩 페이지의 핵심 CTA 버튼, 포트폴리오의 연락하기 버튼처럼 시선을 꼭 끌어야 하는 버튼 하나에만 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 타이프라이터 효과 -->
+  <article class="term-card" data-interact="auto" data-category="motion" data-search="타이프라이터 효과 Typewriter Effect 타자기 효과 타이핑 애니메이션">
+    <div class="stage"><div class="x-type"><span class="x-type-pre">우리는</span><span><span id="xTypeText"></span><i class="x-caret"></i></span></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-auto"/></svg>자동으로 재생돼요</span></div>
+      <h3>타이프라이터 효과<span class="en">Typewriter Effect</span></h3>
+      <p class="desc">글자가 한 자씩 타이핑되듯 나타났다가 지워지며 다른 문구로 바뀌는 텍스트 애니메이션입니다. 한 자리에서 여러 메시지를 순서대로 보여줄 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 히어로 섹션의 헤드라인에서 서비스가 할 수 있는 일을 여러 개 번갈아 보여줄 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 마키 -->
+  <article class="term-card" data-interact="auto" data-category="motion" data-search="마키 Marquee / Ticker 마키 티커 흐르는 텍스트 띠 배너">
+    <div class="stage"><div class="x-marquee-wrap"><div class="x-marquee"><div class="x-marquee-track"><span>FREE SHIPPING ✦ NEW ARRIVALS ✦ 50% OFF ✦ </span><span>FREE SHIPPING ✦ NEW ARRIVALS ✦ 50% OFF ✦ </span></div></div><div class="x-marquee alt"><div class="x-marquee-track"><span>WEB DESIGN ✦ UI ✦ UX ✦ MOTION ✦ </span><span>WEB DESIGN ✦ UI ✦ UX ✦ MOTION ✦ </span></div></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-auto"/></svg>자동으로 재생돼요</span></div>
+      <h3>마키<span class="en">Marquee / Ticker</span></h3>
+      <p class="desc">텍스트나 로고가 띠처럼 끊김 없이 옆으로 계속 흘러가는 효과입니다. 정적인 화면에 리듬을 주고, 좁은 공간에 여러 문구를 반복해서 노출합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 쇼핑몰 상단 공지 띠, 브랜드 사이트의 키워드 배너, 고객사 로고 나열 영역에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 풀 투 리프레시 -->
+  <article class="term-card" data-interact="scroll" data-category="motion" data-search="풀 투 리프레시 Pull to Refresh 당겨서 새로고침 PTR 모바일 제스처">
+    <div class="stage"><div class="x-ptr" id="xPtr"><div class="x-ptr-spin" id="xPtrSpin"></div><div class="x-ptr-list" id="xPtrList"><div class="x-ptr-row"><b>새 소식</b><span>어제</span></div><div class="x-ptr-row"><b>업데이트 안내</b><span>2일 전</span></div><div class="x-ptr-row"><b>이벤트 당첨</b><span>3일 전</span></div><div class="x-ptr-row"><b>주간 리포트</b><span>5일 전</span></div></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="motion">인터랙션 &amp; 모션</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-scroll"/></svg>아래로 당겨보세요</span></div>
+      <h3>풀 투 리프레시<span class="en">Pull to Refresh</span></h3>
+      <p class="desc">목록 맨 위에서 화면을 아래로 끌어당겼다 놓으면 새 콘텐츠를 불러오는 모바일 제스처입니다. 당기는 거리만큼 표시가 반응해 언제 놓으면 되는지 알려줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> SNS 피드, 메일함, 알림 목록처럼 새 내용이 수시로 쌓이는 모바일 화면에 사용합니다.</p>
+    </div>
+  </article>
+
   <!-- 글래스모피즘 -->
   <article class="term-card" data-interact="auto" data-category="visual" data-search="글래스모피즘 glassmorphism 블러 반투명 유리">
     <div class="stage" style="background:linear-gradient(135deg,#ff3d9a,#3d7bff);"><div class="glass-stage">
@@ -1816,6 +2377,90 @@ body::before{
       <h3>3D 틸트 카드<span class="en">3D Tilt Card</span></h3>
       <p class="desc">마우스 위치에 따라 카드가 입체적으로 기울어지며 빛 반사가 함께 움직이는 효과입니다. perspective와 rotateX/rotateY 값을 커서 좌표로 계산해 만듭니다.</p>
       <p class="usage"><b>실무 활용 —</b> 제품 카드나 게임 카드처럼 "손에 쥔 물체" 같은 실재감을 주고 싶은 쇼케이스 요소에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 브루탈리즘 -->
+  <article class="term-card" data-interact="hover" data-category="visual" data-search="브루탈리즘 Neo-Brutalism 네오 브루탈리즘 굵은 테두리 하드 섀도">
+    <div class="stage"><div class="x-brutal"><span class="x-brutal-tag">NEW!</span><b>BIG SALE</b><button class="x-brutal-btn">BUY NOW →</button></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="visual">비주얼 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
+      <h3>브루탈리즘<span class="en">Neo-Brutalism</span></h3>
+      <p class="desc">두꺼운 검은 테두리, 번짐 없는 딱딱한 그림자, 원색을 그대로 드러내는 거칠고 직설적인 스타일입니다. 일부러 다듬지 않은 듯한 느낌으로 강한 개성을 만듭니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 스타트업 랜딩 페이지, 이벤트 페이지, 젊은 타깃의 브랜드처럼 눈에 확 띄어야 하는 곳에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 클레이모피즘 -->
+  <article class="term-card" data-interact="hover" data-category="visual" data-search="클레이모피즘 Claymorphism 클레이 점토 질감 말랑한 3D">
+    <div class="stage"><div class="x-clay-stage"><div class="x-clay a">♥</div><div class="x-clay b">★</div><div class="x-clay c">●</div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="visual">비주얼 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
+      <h3>클레이모피즘<span class="en">Claymorphism</span></h3>
+      <p class="desc">점토로 빚은 듯 둥글고 말랑해 보이는 3D 스타일입니다. 큰 모서리 곡률, 안쪽과 바깥쪽에 겹친 부드러운 그림자, 파스텔 색으로 친근하고 장난감 같은 느낌을 줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 어린이·교육 서비스, 캐주얼 앱, 친근한 인상이 필요한 아이콘과 일러스트에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 그레인 텍스처 -->
+  <article class="term-card" data-interact="click" data-category="visual" data-search="그레인 텍스처 Grain Texture 노이즈 텍스처 그레인 효과 질감">
+    <div class="stage"><div class="x-col-stage"><div class="x-grain" id="xGrain"><b>GRAIN</b></div><button class="x-mini-btn" id="xGrainBtn">그레인 끄기</button></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="visual">비주얼 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>그레인 텍스처<span class="en">Grain Texture</span></h3>
+      <p class="desc">매끈한 화면 위에 필름 사진 같은 미세한 노이즈 입자를 얹는 기법입니다. 디지털 특유의 차가운 느낌을 덜고, 그라데이션의 계단 현상도 자연스럽게 가려줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 그라데이션 배경, 히어로 이미지, 감성적인 브랜드 사이트에서 따뜻하고 아날로그한 분위기를 낼 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 그라데이션 텍스트 -->
+  <article class="term-card" data-interact="auto" data-category="visual" data-search="그라데이션 텍스트 Gradient Text 텍스트 그라데이션 글자 그라디언트">
+    <div class="stage"><p class="x-gtext">Make it pop</p>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="visual">비주얼 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-auto"/></svg>자동으로 재생돼요</span></div>
+      <h3>그라데이션 텍스트<span class="en">Gradient Text</span></h3>
+      <p class="desc">글자 안쪽을 단색 대신 그라데이션으로 채우는 기법입니다. 배경 그라데이션을 글자 모양으로 잘라내는 방식이라, 색을 천천히 흘려 움직이게 만들 수도 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 히어로 헤드라인의 핵심 단어, 가격·수치 강조처럼 한두 단어만 돋보이게 할 때 사용합니다. 본문에 쓰면 가독성이 떨어집니다.</p>
+    </div>
+  </article>
+
+  <!-- 네온 글로우 -->
+  <article class="term-card" data-interact="hover" data-category="visual" data-search="네온 글로우 Neon Glow 네온 사인 발광 효과 텍스트 섀도">
+    <div class="stage"><div class="x-neon-stage"><p class="x-neon">OPEN</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="visual">비주얼 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
+      <h3>네온 글로우<span class="en">Neon Glow</span></h3>
+      <p class="desc">글자나 테두리 주변에 같은 색의 빛 번짐을 여러 겹 겹쳐 네온사인처럼 빛나게 하는 효과입니다. 어두운 배경 위에서 특히 강렬하게 보입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 게임·음악·나이트라이프 브랜드, 다크 테마의 강조 버튼이나 배지에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 블롭 셰이프 -->
+  <article class="term-card" data-interact="auto" data-category="visual" data-search="블롭 셰이프 Blob Shape 블롭 유기적 도형 모핑">
+    <div class="stage"><div class="x-blob"></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="visual">비주얼 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-auto"/></svg>자동으로 재생돼요</span></div>
+      <h3>블롭 셰이프<span class="en">Blob Shape</span></h3>
+      <p class="desc">물방울이나 세포처럼 불규칙하고 둥근 유기적 도형입니다. 모서리 곡률을 계속 바꿔주면 살아 있는 듯 천천히 꿈틀거리는 배경 장식이 됩니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 히어로 배경 장식, 프로필 사진 마스크, 일러스트 뒤 포인트 도형처럼 딱딱한 화면을 부드럽게 만들 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 글리치 효과 -->
+  <article class="term-card" data-interact="hover" data-category="visual" data-search="글리치 효과 Glitch Effect 글리치 디지털 오류 효과 RGB 분리">
+    <div class="stage"><div class="x-neon-stage"><p class="x-glitch" data-text="GLITCH">GLITCH</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="visual">비주얼 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
+      <h3>글리치 효과<span class="en">Glitch Effect</span></h3>
+      <p class="desc">화면이 고장 난 것처럼 글자가 어긋나고 색이 갈라지며 떨리는 효과입니다. 디지털 노이즈 특유의 불안정함으로 긴장감과 테크 감성을 만듭니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 게임, 테크·사이버 콘셉트 브랜드, 404 에러 페이지의 타이틀에 짧게 사용합니다.</p>
     </div>
   </article>
 
@@ -1897,6 +2542,102 @@ body::before{
       <h3>캐러셀<span class="en">Carousel</span></h3>
       <p class="desc">여러 장의 콘텐츠를 가로로 넘겨보는 슬라이드 패턴입니다. 좌우 화살표나 하단 점(dot)을 눌러 이동하거나, 직접 좌우로 스와이프·스크롤해서 넘길 수 있습니다.</p>
       <p class="usage"><b>실무 활용 —</b> 메인 배너, 상품 이미지, 추천 콘텐츠처럼 한정된 공간에 여러 항목을 번갈아 보여주고 싶을 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 칩 -->
+  <article class="term-card" data-interact="click" data-category="component" data-search="칩 Chip 칩 태그 필터 선택">
+    <div class="stage"><div class="x-col-stage"><div class="x-chips" id="xChips"><button class="on">디자인</button><button>개발</button><button class="on">마케팅</button><button>기획</button><button>데이터</button><button>영상</button></div><p class="x-chips-txt" id="xChipsTxt">2개 선택됨</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="component">UI 컴포넌트</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>칩<span class="en">Chip</span></h3>
+      <p class="desc">짧은 키워드를 둥근 알약 모양에 담은 작은 버튼입니다. 눌러서 켜고 끌 수 있어 여러 조건을 빠르게 고르는 필터나, 입력한 값을 보여주는 태그로 쓰입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 검색 필터, 관심사 선택, 상품 옵션 선택처럼 여러 개를 가볍게 고르는 곳에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 세그먼트 컨트롤 -->
+  <article class="term-card" data-interact="click" data-category="component" data-search="세그먼트 컨트롤 Segmented Control 세그먼트 버튼 그룹 전환 스위치">
+    <div class="stage"><div class="x-col-stage"><div class="x-seg" id="xSeg"><span class="x-seg-thumb"></span><button class="on">일간</button><button>주간</button><button>월간</button></div><p class="x-chips-txt" id="xSegTxt">오늘 방문자 1,284명</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="component">UI 컴포넌트</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>세그먼트 컨트롤<span class="en">Segmented Control</span></h3>
+      <p class="desc">2~5개의 선택지를 한 줄로 붙여놓고 그중 하나만 고르게 하는 버튼 묶음입니다. 선택 표시가 미끄러지듯 움직여 지금 어떤 보기인지 분명히 보여줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 차트의 기간 전환, 목록/그리드 보기 전환, 지도/위성 전환처럼 같은 데이터를 다른 방식으로 볼 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 아바타 그룹 -->
+  <article class="term-card" data-interact="hover" data-category="component" data-search="아바타 그룹 Avatar Group 아바타 스택 프로필 겹치기">
+    <div class="stage"><div class="x-col-stage"><div class="x-avatars"><span>김</span><span>이</span><span>박</span><span>최</span><span class="more">+8</span></div><p class="x-chips-txt">12명이 함께 편집 중</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="component">UI 컴포넌트</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-hover"/></svg><span class="hint-mouse">마우스를 올려보세요</span><span class="hint-touch">탭해보세요</span></span></div>
+      <h3>아바타 그룹<span class="en">Avatar Group</span></h3>
+      <p class="desc">여러 사람의 프로필 사진을 살짝 겹쳐 한 줄로 보여주는 컴포넌트입니다. 좁은 공간에서도 "누가, 몇 명이" 참여하고 있는지 한눈에 알려줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 협업 툴의 동시 편집자 표시, 이벤트 참가자, 댓글 참여자 목록에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 레이팅 -->
+  <article class="term-card" data-interact="click" data-category="component" data-search="레이팅 Star Rating 별점 평점 리뷰 스타 레이팅">
+    <div class="stage"><div class="x-col-stage"><div class="x-rate" id="xRate"><button data-v="1" aria-label="1점">★</button><button data-v="2" aria-label="2점">★</button><button data-v="3" aria-label="3점">★</button><button data-v="4" aria-label="4점">★</button><button data-v="5" aria-label="5점">★</button></div><p class="x-chips-txt" id="xRateTxt">별을 눌러 평가해보세요</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="component">UI 컴포넌트</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>레이팅<span class="en">Star Rating</span></h3>
+      <p class="desc">별 개수로 만족도를 표시하거나 입력받는 컴포넌트입니다. 마우스를 올리면 미리 채워지고, 누르면 점수가 확정되며 짧은 문구로 의미를 함께 알려줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 상품 리뷰, 앱 평가 요청, 강의·콘텐츠 만족도 조사에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 수량 스테퍼 -->
+  <article class="term-card" data-interact="click" data-category="component" data-search="수량 스테퍼 Quantity Stepper 수량 선택 플러스 마이너스 카운터">
+    <div class="stage"><div class="x-col-stage"><div class="x-qty" id="xQty"><button data-d="-1" aria-label="빼기">−</button><output id="xQtyVal">1</output><button data-d="1" aria-label="더하기">+</button></div><p class="x-chips-txt" id="xQtyTxt">합계 12,000원</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="component">UI 컴포넌트</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>수량 스테퍼<span class="en">Quantity Stepper</span></h3>
+      <p class="desc">−와 + 버튼으로 숫자를 하나씩 줄이고 늘리는 입력 컴포넌트입니다. 키보드로 숫자를 칠 필요가 없고, 최솟값·최댓값에 닿으면 버튼이 비활성화되어 잘못된 값을 막습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 장바구니 수량, 인원 선택, 객실·좌석 수 선택처럼 작은 범위의 정수를 입력받을 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- FAB -->
+  <article class="term-card" data-interact="click" data-category="component" data-search="FAB Floating Action Button 플로팅 액션 버튼 스피드 다이얼">
+    <div class="stage"><div class="x-fab-screen" id="xFab"><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div><div class="x-row"></div><div class="x-fab-actions"><button>사진</button><button>파일</button><button>메모</button></div><button class="x-fab" aria-label="추가">+</button></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="component">UI 컴포넌트</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>FAB<span class="en">Floating Action Button</span></h3>
+      <p class="desc">화면 구석에 떠 있는 둥근 버튼으로, 그 화면에서 가장 중요한 행동 하나를 담습니다. 누르면 관련 행동 여러 개가 펼쳐지는 스피드 다이얼로 확장하기도 합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 메모 앱의 새 글 쓰기, 메신저의 새 대화, 지도 앱의 내 위치 버튼처럼 어디서든 바로 눌러야 하는 행동에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 플립 카드 -->
+  <article class="term-card" data-interact="click" data-category="component" data-search="플립 카드 Flip Card 카드 뒤집기 플립 애니메이션">
+    <div class="stage"><div class="x-flip" id="xFlip"><div class="x-flip-inner"><div class="x-flip-face front"><small>QUESTION</small><b>여백의 다른 말은?</b></div><div class="x-flip-face back"><small>ANSWER</small><b>화이트스페이스</b></div></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="component">UI 컴포넌트</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>플립 카드<span class="en">Flip Card</span></h3>
+      <p class="desc">카드를 누르면 3D로 빙글 뒤집히며 뒷면의 정보가 나타나는 컴포넌트입니다. 한정된 공간에 앞뒤 두 겹의 정보를 담고, 확인하는 재미를 더합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 단어 암기 카드, 팀원 소개(사진↔약력), 요금제의 상세 혜택 보기처럼 정보를 단계적으로 보여줄 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 비포/애프터 슬라이더 -->
+  <article class="term-card" data-interact="click" data-category="component" data-search="비포/애프터 슬라이더 Before / After Slider 비포 애프터 이미지 비교 슬라이더">
+    <div class="stage"><div class="x-ba" id="xBa"><div class="x-ba-face after"><b>AFTER</b><i></i><i class="s"></i></div><div class="x-ba-face before"><b>BEFORE</b><i></i><i class="s"></i></div><span class="x-ba-handle"></span><input type="range" min="0" max="100" value="50" aria-label="비교 위치"></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="component">UI 컴포넌트</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>드래그해보세요</span></div>
+      <h3>비포/애프터 슬라이더<span class="en">Before / After Slider</span></h3>
+      <p class="desc">두 이미지를 겹쳐놓고 가운데 손잡이를 좌우로 끌어 변화 전후를 비교하게 하는 컴포넌트입니다. 같은 자리에서 차이를 직접 확인하게 해 설득력이 큽니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 사진 보정 결과, 리모델링 전후, 리디자인 시안 비교처럼 변화를 증명해야 할 때 사용합니다.</p>
     </div>
   </article>
 
@@ -1996,6 +2737,54 @@ body::before{
     </div>
   </article>
 
+  <!-- 컨텍스트 메뉴 -->
+  <article class="term-card" data-interact="click" data-category="popup" data-search="컨텍스트 메뉴 Context Menu 우클릭 메뉴 컨텍스트 메뉴">
+    <div class="stage"><div class="x-ctx-area" id="xCtx"><button class="x-ctx-file"><i></i>보고서_최종.pdf</button><button class="x-ctx-file"><i></i>디자인_시안.fig</button><div class="x-ctx-menu" id="xCtxMenu"><span>열기</span><span>이름 바꾸기</span><span>복사</span><hr><span class="danger">삭제</span></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>컨텍스트 메뉴<span class="en">Context Menu</span></h3>
+      <p class="desc">특정 대상 위에서 우클릭(모바일은 길게 누르기)하면 그 자리에 나타나는 메뉴입니다. 지금 선택한 대상에 할 수 있는 행동만 골라 보여줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 파일 탐색기, 디자인 툴의 레이어, 표의 행처럼 대상마다 여러 행동이 필요한 데스크톱형 화면에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 라이트박스 -->
+  <article class="term-card" data-interact="click" data-category="popup" data-search="라이트박스 Lightbox 라이트박스 이미지 확대 보기">
+    <div class="stage"><div class="x-lb" id="xLb"><button class="x-lb-thumb t1" aria-label="사진 1"></button><button class="x-lb-thumb t2" aria-label="사진 2"></button><button class="x-lb-thumb t3" aria-label="사진 3"></button><div class="x-lb-overlay" id="xLbOverlay"><div class="x-lb-big" id="xLbBig"></div><span class="x-lb-close">×</span></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>라이트박스<span class="en">Lightbox</span></h3>
+      <p class="desc">작은 썸네일을 누르면 화면을 어둡게 덮고 이미지를 크게 띄워 보여주는 오버레이입니다. 페이지를 떠나지 않고 이미지에만 집중하게 합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 상품 상세 이미지, 포트폴리오 갤러리, 게시글의 첨부 사진 확대 보기에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 쿠키 배너 -->
+  <article class="term-card" data-interact="click" data-category="popup" data-search="쿠키 배너 Cookie Consent Banner 쿠키 동의 배너 개인정보 고지">
+    <div class="stage"><div class="x-cookie-page"><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div><div class="x-row"></div><div class="x-row"></div><div class="x-cookie" id="xCookie"><p>더 나은 경험을 위해 쿠키를 사용해요.</p><div><button>설정</button><button class="ok">모두 허용</button></div></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>쿠키 배너<span class="en">Cookie Consent Banner</span></h3>
+      <p class="desc">사이트에 처음 들어왔을 때 화면 아래쪽에 떠서 쿠키 사용 동의를 받는 배너입니다. 법적 고지이면서도 콘텐츠를 너무 가리지 않도록 작고 분명하게 만드는 것이 핵심입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 개인정보 보호 규정(GDPR 등)을 지켜야 하는 해외 대상 서비스, 광고·분석 쿠키를 쓰는 모든 웹사이트에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 코치마크 -->
+  <article class="term-card" data-interact="click" data-category="popup" data-search="코치마크 Coach Mark 코치마크 온보딩 가이드 투어 스포트라이트">
+    <div class="stage"><div class="x-coach" id="xCoach"><div class="x-coach-bar"><span class="x-coach-t" data-step="0">검색</span><span class="x-coach-t" data-step="1">알림</span><span class="x-coach-t" data-step="2">MY</span></div><div class="x-row"></div><div class="x-row"></div><div class="x-row s"></div><span class="x-coach-t fab" data-step="3">+</span><div class="x-coach-spot" id="xCoachSpot"></div><div class="x-coach-tip" id="xCoachTip"><span id="xCoachMsg">여기서 검색할 수 있어요</span><button id="xCoachNext">다음 1/4</button></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="popup">팝업 &amp; 오버레이</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>코치마크<span class="en">Coach Mark</span></h3>
+      <p class="desc">처음 쓰는 사용자에게 화면의 주요 기능을 하나씩 비춰주며 설명하는 온보딩 오버레이입니다. 주변을 어둡게 하고 대상만 밝게 남겨 시선을 정확히 안내합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 앱 첫 실행, 새 기능 출시 안내, 복잡한 대시보드의 사용법 안내에 사용합니다. 단계는 3~5개 이내로 짧게 유지합니다.</p>
+    </div>
+  </article>
+
   <!-- 플로팅 레이블 -->
   <article class="term-card" data-interact="click" data-category="form" data-search="플로팅 레이블 floating label input 입력 폼">
     <div class="stage"><div class="float-field">
@@ -2059,6 +2848,102 @@ body::before{
       <h3>콤보박스 / 자동완성<span class="en">Combobox / Autocomplete</span></h3>
       <p class="desc">입력창에 글자를 치는 즉시 일치하는 선택지를 목록으로 보여주고, 그중 하나를 골라 바로 채워 넣을 수 있는 입력 패턴입니다. 직접 타이핑과 선택을 모두 지원해 빠르고 정확한 입력을 돕습니다.</p>
       <p class="usage"><b>실무 활용 —</b> 도시·국가 선택, 태그 입력, 사용자 검색처럼 선택지는 정해져 있지만 수가 많은 경우에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 체크박스 &amp; 라디오 -->
+  <article class="term-card" data-interact="click" data-category="form" data-search="체크박스 &amp; 라디오 Checkbox &amp; Radio 체크박스 라디오 버튼 선택 입력">
+    <div class="stage"><div class="x-checks"><div><p>알림 설정</p><label><input type="checkbox" checked> 이메일</label><label><input type="checkbox"> 문자</label><label><input type="checkbox" checked> 푸시</label></div><div><p>배송 방법</p><label><input type="radio" name="xShip" checked> 일반 배송</label><label><input type="radio" name="xShip"> 빠른 배송</label><label><input type="radio" name="xShip"> 매장 픽업</label></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="form">폼 &amp; 입력</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>체크박스 &amp; 라디오<span class="en">Checkbox &amp; Radio</span></h3>
+      <p class="desc">체크박스는 여러 개를 동시에 고를 수 있고, 라디오 버튼은 묶음 안에서 하나만 고를 수 있습니다. 네모와 동그라미라는 모양 차이만으로 이 규칙을 전달합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 약관 동의·알림 설정에는 체크박스를, 배송 방법·결제 수단처럼 하나만 골라야 하는 선택에는 라디오 버튼을 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 레인지 슬라이더 -->
+  <article class="term-card" data-interact="click" data-category="form" data-search="레인지 슬라이더 Range Slider 레인지 슬라이더 범위 입력 가격 필터">
+    <div class="stage"><div class="x-col-stage x-range-wrap"><div class="x-range-head"><span>최대 가격</span><output id="xRangeVal">50,000원</output></div><input type="range" class="x-range" id="xRange" min="0" max="100000" step="5000" value="50000" aria-label="최대 가격"><div class="x-range-scale"><span>0</span><span>10만원</span></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="form">폼 &amp; 입력</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>드래그해보세요</span></div>
+      <h3>레인지 슬라이더<span class="en">Range Slider</span></h3>
+      <p class="desc">막대 위의 손잡이를 좌우로 끌어 범위 안의 값을 고르는 입력 컴포넌트입니다. 정확한 숫자보다 "대략 이 정도"를 빠르게 정할 때 직관적입니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 쇼핑몰의 가격 필터, 볼륨·밝기 조절, 대출 금액 계산기처럼 연속적인 값을 다룰 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 비밀번호 강도 표시 -->
+  <article class="term-card" data-interact="type" data-category="form" data-search="비밀번호 강도 표시 Password Strength Meter 비밀번호 보안 강도 미터">
+    <div class="stage"><div class="x-col-stage x-pw-wrap"><div class="x-pw-field"><input type="password" id="xPw" placeholder="비밀번호 입력" autocomplete="new-password"><button id="xPwEye" type="button">보기</button></div><div class="x-pw-meter" id="xPwMeter"><i></i><i></i><i></i><i></i></div><p class="x-pw-txt" id="xPwTxt">8자 이상, 숫자·대문자·기호를 섞어보세요</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="form">폼 &amp; 입력</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-type"/></svg>직접 입력해보세요</span></div>
+      <h3>비밀번호 강도 표시<span class="en">Password Strength Meter</span></h3>
+      <p class="desc">입력하는 비밀번호가 얼마나 안전한지 막대와 문구로 실시간 표시하는 피드백입니다. 규칙을 미리 길게 나열하지 않아도 사용자가 스스로 더 강한 비밀번호를 만들게 유도합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 회원가입, 비밀번호 변경 화면에서 보기 버튼과 함께 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 파일 드롭존 -->
+  <article class="term-card" data-interact="click" data-category="form" data-search="파일 드롭존 File Dropzone 파일 업로드 드래그 앤 드롭 영역">
+    <div class="stage"><div class="x-drop" id="xDrop"><div class="x-drop-idle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b>파일을 끌어다 놓거나 클릭</b><span>PNG, JPG · 최대 10MB</span></div><div class="x-drop-file"><span>photo_2026.png</span><div class="x-drop-bar"><i></i></div><em id="xDropState">업로드 중…</em></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="form">폼 &amp; 입력</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>파일 드롭존<span class="en">File Dropzone</span></h3>
+      <p class="desc">파일을 끌어다 놓거나 눌러서 선택할 수 있는 넓은 업로드 영역입니다. 끌어오는 순간 영역이 강조되고, 올린 뒤에는 진행률과 결과를 그 자리에서 보여줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 이미지 업로드, 이력서 첨부, 대량 데이터 파일 등록처럼 파일을 받아야 하는 모든 폼에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 데이트 피커 -->
+  <article class="term-card" data-interact="click" data-category="form" data-search="데이트 피커 Date Picker 날짜 선택 캘린더 달력 입력">
+    <div class="stage"><div class="x-date" id="xDate"><div class="x-date-head"><span>2026년 12월</span><span id="xDateSel">날짜를 고르세요</span></div><div class="x-date-grid"><em>일</em><em>월</em><em>화</em><em>수</em><em>목</em><em>금</em><em>토</em><i></i><i></i><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>10</button><button>11</button><button>12</button><button>13</button><button>14</button><button>15</button><button>16</button><button>17</button><button>18</button><button>19</button><button>20</button><button>21</button><button>22</button><button>23</button><button>24</button><button>25</button><button>26</button><button>27</button><button>28</button><button>29</button><button>30</button><button>31</button></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="form">폼 &amp; 입력</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>데이트 피커<span class="en">Date Picker</span></h3>
+      <p class="desc">날짜를 직접 타이핑하는 대신 달력에서 눌러 고르게 하는 입력 컴포넌트입니다. 요일과 주 단위가 함께 보여 "다음 주 금요일" 같은 선택이 쉬워집니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 예약·예매, 여행 일정, 일정 등록처럼 요일 감각이 중요한 날짜 입력에 사용합니다. 생년월일처럼 먼 과거는 직접 입력이 더 빠릅니다.</p>
+    </div>
+  </article>
+
+  <!-- OTP 입력 -->
+  <article class="term-card" data-interact="type" data-category="form" data-search="OTP 입력 One-time Code Input 인증번호 입력 OTP 코드 PIN">
+    <div class="stage"><div class="x-col-stage"><div class="x-otp" id="xOtp"><input inputmode="numeric" maxlength="1" aria-label="1번째 숫자"><input inputmode="numeric" maxlength="1" aria-label="2번째 숫자"><input inputmode="numeric" maxlength="1" aria-label="3번째 숫자"><input inputmode="numeric" maxlength="1" aria-label="4번째 숫자"><input inputmode="numeric" maxlength="1" aria-label="5번째 숫자"><input inputmode="numeric" maxlength="1" aria-label="6번째 숫자"></div><p class="x-chips-txt" id="xOtpTxt">문자로 받은 6자리를 입력하세요</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="form">폼 &amp; 입력</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-type"/></svg>직접 입력해보세요</span></div>
+      <h3>OTP 입력<span class="en">One-time Code Input</span></h3>
+      <p class="desc">인증번호 숫자를 한 칸에 한 자씩 입력하는 분리형 입력란입니다. 한 자를 치면 자동으로 다음 칸으로 넘어가고, 지우면 앞 칸으로 돌아와 빠르게 입력할 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 휴대폰 본인 인증, 2단계 로그인, 결제 비밀번호 입력에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 태그 입력 -->
+  <article class="term-card" data-interact="type" data-category="form" data-search="태그 입력 Tag Input 태그 입력 키워드 입력 칩 인풋">
+    <div class="stage"><div class="x-col-stage"><div class="x-tagin" id="xTagin"><span class="x-tag">디자인<button aria-label="삭제">×</button></span><span class="x-tag">UI<button aria-label="삭제">×</button></span><input id="xTaginInput" placeholder="입력 후 Enter"></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="form">폼 &amp; 입력</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-type"/></svg>직접 입력해보세요</span></div>
+      <h3>태그 입력<span class="en">Tag Input</span></h3>
+      <p class="desc">단어를 입력하고 Enter를 누르면 하나의 칩으로 묶여 쌓이는 입력란입니다. 여러 값을 쉼표로 이어 쓰는 것보다 무엇이 입력됐는지 분명하고, ×로 하나씩 지울 수 있습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 블로그 태그, 이메일 받는 사람, 관심 키워드, 기술 스택 입력처럼 여러 개의 짧은 값을 받을 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 글자 수 카운터 -->
+  <article class="term-card" data-interact="type" data-category="form" data-search="글자 수 카운터 Character Counter 글자 수 카운터 제한 표시">
+    <div class="stage"><div class="x-col-stage x-count-wrap"><textarea id="xCount" maxlength="60" placeholder="한 줄 소개를 적어주세요"></textarea><p class="x-count-txt"><span id="xCountTxt">0</span> / 60</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="form">폼 &amp; 입력</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-type"/></svg>직접 입력해보세요</span></div>
+      <h3>글자 수 카운터<span class="en">Character Counter</span></h3>
+      <p class="desc">입력한 글자 수와 최대 허용 글자 수를 실시간으로 보여주는 보조 표시입니다. 제한에 가까워지면 색을 바꿔 경고해, 다 쓰고 나서야 잘리는 일을 막아줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 프로필 소개, 리뷰, SNS 게시글, 문자 메시지처럼 길이 제한이 있는 입력란에 사용합니다.</p>
     </div>
   </article>
 
@@ -2147,6 +3032,78 @@ body::before{
       <h3>알림 배지<span class="en">Notification Badge</span></h3>
       <p class="desc">아이콘 위에 작은 숫자나 점으로 확인하지 않은 새 항목이 있음을 알려주는 요소입니다. 전체 화면을 바꾸지 않고도 주의를 끌 수 있는 가장 작은 단위의 알림입니다.</p>
       <p class="usage"><b>실무 활용 —</b> 알림, 메시지함, 장바구니 아이콘처럼 새로운 것이 쌓이고 있다는 상태를 숫자로 압축해 보여줄 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 알림 배너 -->
+  <article class="term-card" data-interact="click" data-category="feedback" data-search="알림 배너 Alert Banner 알림 배너 경고 메시지 얼럿">
+    <div class="stage"><div class="x-alerts" id="xAlerts"><div class="x-alert info"><b>안내</b> 내일 새벽 2시 점검 예정<button aria-label="닫기">×</button></div><div class="x-alert ok"><b>완료</b> 변경 사항이 저장됐어요<button aria-label="닫기">×</button></div><div class="x-alert warn"><b>주의</b> 저장 공간이 10% 남았어요<button aria-label="닫기">×</button></div><button class="x-mini-btn x-alerts-reset">다시 보기</button></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>알림 배너<span class="en">Alert Banner</span></h3>
+      <p class="desc">페이지 안에 고정된 띠 형태로 중요한 상태나 안내를 알리는 메시지입니다. 정보·성공·경고·오류를 색과 아이콘으로 구분하고, 확인한 뒤 닫을 수 있게 합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 서비스 점검 공지, 결제 실패 안내, 계정 인증 요청처럼 사라지면 안 되는 중요한 알림에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 성공 애니메이션 -->
+  <article class="term-card" data-interact="click" data-category="feedback" data-search="성공 애니메이션 Success Animation 성공 체크 애니메이션 완료 상태">
+    <div class="stage"><button class="x-success" id="xSuccess"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg><b>결제 완료</b><span>다시 보려면 클릭</span></button>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>성공 애니메이션<span class="en">Success Animation</span></h3>
+      <p class="desc">작업이 끝났을 때 원이 그려지고 체크 표시가 그어지는 짧은 완료 애니메이션입니다. "정말 됐나?" 하는 불안을 없애고 끝맺음의 만족감을 줍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 결제 완료, 회원가입 완료, 송금 완료처럼 중요한 작업이 성공적으로 끝났음을 확실히 알려야 할 때 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 로딩 버튼 -->
+  <article class="term-card" data-interact="click" data-category="feedback" data-search="로딩 버튼 Loading Button 로딩 버튼 제출 중 상태 버튼 스피너">
+    <div class="stage"><button class="x-loadbtn" id="xLoadBtn"><span class="x-lb-spin"></span><span class="x-lb-txt">저장하기</span></button>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>로딩 버튼<span class="en">Loading Button</span></h3>
+      <p class="desc">버튼을 누른 뒤 처리되는 동안 버튼 안에 스피너를 넣고 비활성화하는 상태 표현입니다. 진행 중임을 알려주는 동시에 같은 요청이 여러 번 전송되는 중복 클릭을 막습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 로그인, 결제, 저장, 전송처럼 서버 응답을 기다려야 하는 모든 제출 버튼에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 낙관적 UI -->
+  <article class="term-card" data-interact="click" data-category="feedback" data-search="낙관적 UI Optimistic UI 낙관적 업데이트 즉시 반영">
+    <div class="stage"><div class="x-opt"><div class="x-opt-col"><p>일반 방식</p><button class="x-opt-btn" id="xOptA">♡ 좋아요</button><span id="xOptAs">응답을 기다린 뒤 반영</span></div><div class="x-opt-col"><p>낙관적 UI</p><button class="x-opt-btn" id="xOptB">♡ 좋아요</button><span id="xOptBs">누르자마자 반영</span></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>낙관적 UI<span class="en">Optimistic UI</span></h3>
+      <p class="desc">서버 응답을 기다리지 않고 성공할 것이라 가정해 화면부터 바로 바꾸는 방식입니다. 실패할 때만 되돌리면 되므로, 사용자는 기다림 없이 즉각 반응하는 서비스로 느낍니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 좋아요, 북마크, 팔로우, 채팅 메시지 전송처럼 거의 항상 성공하는 가벼운 동작에 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 실행 취소 -->
+  <article class="term-card" data-interact="click" data-category="feedback" data-search="실행 취소 Undo 실행 취소 되돌리기 언두 토스트">
+    <div class="stage"><div class="x-undo" id="xUndo"><div class="x-undo-list"><div class="x-undo-row"><b>주간 회의록</b><button aria-label="삭제">삭제</button></div><div class="x-undo-row"><b>12월 청구서</b><button aria-label="삭제">삭제</button></div><div class="x-undo-row"><b>여행 사진 공유</b><button aria-label="삭제">삭제</button></div></div><div class="x-undo-toast" id="xUndoToast"><span>메일을 삭제했어요</span><button id="xUndoBtn">실행 취소</button></div></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>실행 취소<span class="en">Undo</span></h3>
+      <p class="desc">방금 한 행동을 잠깐 동안 되돌릴 수 있게 해주는 기능입니다. "정말 삭제할까요?" 확인창을 매번 띄우는 대신, 일단 실행하고 되돌릴 기회를 줘서 흐름을 끊지 않습니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 메일·메시지 삭제, 목록 항목 보관, 장바구니에서 빼기처럼 실수로 누르기 쉬운 동작에 토스트와 함께 사용합니다.</p>
+    </div>
+  </article>
+
+  <!-- 쉐이크 피드백 -->
+  <article class="term-card" data-interact="click" data-category="feedback" data-search="쉐이크 피드백 Shake Feedback 흔들림 에러 피드백 쉐이크 애니메이션">
+    <div class="stage"><div class="x-col-stage x-shake-wrap" id="xShake"><div class="x-shake-field"><input type="password" value="12345678" aria-label="비밀번호" readonly></div><button class="x-shake-btn">로그인</button><p class="x-shake-msg">비밀번호가 일치하지 않아요</p></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="feedback">로딩 &amp; 피드백</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>쉐이크 피드백<span class="en">Shake Feedback</span></h3>
+      <p class="desc">입력이 틀렸을 때 입력란을 좌우로 짧게 흔드는 애니메이션입니다. 고개를 젓는 몸짓처럼 "아니에요"를 직관적으로 전달해, 메시지를 읽기 전에 오류를 알아챕니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 로그인 실패, 잠금 화면 비밀번호 오류, 인증번호 불일치처럼 즉시 다시 입력해야 하는 오류에 사용합니다.</p>
     </div>
   </article>
 
@@ -2477,7 +3434,7 @@ body::before{
 </div>
 </main>
 
-<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 55개 용어 수록</footer>
+<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 100개 용어 수록</footer>
   </div>
 </div>
 
@@ -3164,6 +4121,480 @@ body::before{
   applyFilter();
   updateDashboard();
 })();
+/* ---------- 새 용어 데모 (56–100) ---------- */
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function on(el, ev, fn, opt){ if(el) el.addEventListener(ev, fn, opt); }
+  function offscreen(el){ var c = el && el.closest('.term-card'); return c && c.classList.contains('paused'); }
+  var won = function(n){ return n.toLocaleString('ko-KR') + '원'; };
+
+  /* 스티키 헤더 */
+  document.querySelectorAll('.x-scrollbox[data-sticky]').forEach(function(box){
+    on(box, 'scroll', function(){ box.classList.toggle('scrolled', box.scrollTop > 4); }, {passive:true});
+  });
+
+  /* 스크롤 프로그레스 */
+  var sp = $('xSp'), spFill = $('xSpFill');
+  on(sp, 'scroll', function(){
+    var max = sp.scrollHeight - sp.clientHeight;
+    spFill.style.width = (max > 0 ? sp.scrollTop / max * 100 : 0) + '%';
+  }, {passive:true});
+
+  /* 메이슨리 */
+  on($('xMasonryBtn'), 'click', function(){
+    $('xMasonry').querySelectorAll('i').forEach(function(i){ i.style.height = (20 + Math.round(Math.random()*42)) + 'px'; });
+  });
+
+  /* 페이지네이션 */
+  var page = $('xPage'), cur = 1;
+  function setPage(n){
+    cur = Math.max(1, Math.min(5, n));
+    page.querySelectorAll('button').forEach(function(b){
+      var p = b.dataset.p;
+      if(p === 'prev') b.disabled = cur === 1;
+      else if(p === 'next') b.disabled = cur === 5;
+      else b.classList.toggle('on', +p === cur);
+    });
+    $('xPageInfo').textContent = '총 5페이지 중 ' + cur + '페이지';
+  }
+  if(page){
+    setPage(1);
+    on(page, 'click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      var p = b.dataset.p;
+      setPage(p === 'prev' ? cur - 1 : p === 'next' ? cur + 1 : +p);
+    });
+  }
+
+  /* 페이지 전환 */
+  on($('xPt'), 'click', function(){ this.classList.toggle('go'); });
+
+  /* 커서 팔로워 */
+  var cz = $('xCursor');
+  if(cz){
+    var dot = cz.querySelector('.x-cursor-dot'), ring = cz.querySelector('.x-cursor-ring');
+    var tx = 0, ty = 0, rx = 0, ry = 0, raf = 0;
+    var loop = function(){
+      rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      if(Math.abs(tx - rx) + Math.abs(ty - ry) > 0.3) raf = requestAnimationFrame(loop); else raf = 0;
+    };
+    on(cz, 'pointermove', function(e){
+      var r = cz.getBoundingClientRect();
+      tx = e.clientX - r.left; ty = e.clientY - r.top;
+      if(!cz.classList.contains('on')){ rx = tx; ry = ty; cz.classList.add('on'); }
+      dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
+      if(!raf) raf = requestAnimationFrame(loop);
+    });
+    on(cz, 'pointerleave', function(){ cz.classList.remove('on'); });
+  }
+
+  /* 마그네틱 버튼 */
+  var mz = $('xMag');
+  if(mz){
+    var mb = mz.querySelector('.x-mag-btn');
+    on(mz, 'pointermove', function(e){
+      var r = mb.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+      mb.style.transform = 'translate(' + dx*0.35 + 'px,' + dy*0.45 + 'px)';
+    });
+    on(mz, 'pointerleave', function(){ mb.style.transform = ''; });
+  }
+
+  /* 타이프라이터 */
+  var tt = $('xTypeText');
+  if(tt){
+    var words = ['디자인을 더 빠르게', '아이디어를 화면으로', '용어를 손끝으로'];
+    var wi = 0, ci = 0, del = false;
+    (function tick(){
+      if(offscreen(tt)){ setTimeout(tick, 600); return; }
+      var w = words[wi];
+      ci += del ? -1 : 1;
+      tt.textContent = w.slice(0, ci);
+      var wait = del ? 45 : 110;
+      if(!del && ci === w.length){ del = true; wait = 1400; }
+      else if(del && ci === 0){ del = false; wi = (wi + 1) % words.length; wait = 350; }
+      setTimeout(tick, wait);
+    })();
+  }
+
+  /* 풀 투 리프레시 */
+  var ptr = $('xPtr'), pl = $('xPtrList'), ps = $('xPtrSpin');
+  if(ptr){
+    var y0 = null, dy = 0, busy = false, n = 0;
+    on(pl, 'pointerdown', function(e){ if(busy) return; y0 = e.clientY; dy = 0; pl.classList.remove('back'); pl.setPointerCapture(e.pointerId); });
+    on(pl, 'pointermove', function(e){
+      if(y0 === null) return;
+      dy = Math.max(0, Math.min(70, (e.clientY - y0) * 0.6));
+      pl.style.transform = 'translateY(' + dy + 'px)';
+      ps.style.opacity = Math.min(1, dy / 45);
+      ps.style.transform = 'rotate(' + dy * 5 + 'deg)';
+    });
+    var release = function(){
+      if(y0 === null) return;
+      y0 = null; pl.classList.add('back');
+      if(dy > 45){
+        busy = true; ptr.classList.add('loading'); ps.style.transform = '';
+        pl.style.transform = 'translateY(44px)';
+        setTimeout(function(){
+          n++;
+          var row = document.createElement('div');
+          row.className = 'x-ptr-row new';
+          row.innerHTML = '<b>방금 도착한 소식 ' + n + '</b><span>지금</span>';
+          pl.insertBefore(row, pl.firstChild);
+          if(pl.children.length > 6) pl.removeChild(pl.lastChild);
+          ptr.classList.remove('loading'); ps.style.opacity = 0;
+          pl.style.transform = '';
+          setTimeout(function(){ row.classList.remove('new'); busy = false; }, 900);
+        }, 900);
+      } else { pl.style.transform = ''; ps.style.opacity = 0; }
+    };
+    on(pl, 'pointerup', release); on(pl, 'pointercancel', release);
+  }
+
+  /* 그레인 */
+  on($('xGrainBtn'), 'click', function(){
+    var off = $('xGrain').classList.toggle('off');
+    this.textContent = off ? '그레인 켜기' : '그레인 끄기';
+  });
+
+  /* 칩 */
+  var chips = $('xChips');
+  on(chips, 'click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    b.classList.toggle('on');
+    var k = chips.querySelectorAll('.on').length;
+    $('xChipsTxt').textContent = k ? k + '개 선택됨' : '관심 분야를 골라보세요';
+  });
+
+  /* 세그먼트 컨트롤 */
+  var seg = $('xSeg');
+  if(seg){
+    var segTxt = ['오늘 방문자 1,284명', '이번 주 방문자 8,912명', '이번 달 방문자 37,450명'];
+    var thumb = seg.querySelector('.x-seg-thumb');
+    var sbtn = Array.prototype.slice.call(seg.querySelectorAll('button'));
+    on(seg, 'click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      var i = sbtn.indexOf(b);
+      sbtn.forEach(function(x){ x.classList.toggle('on', x === b); });
+      thumb.style.transform = 'translateX(' + (i * 100) + '%)';
+      $('xSegTxt').textContent = segTxt[i];
+    });
+  }
+
+  /* 레이팅 */
+  var rate = $('xRate');
+  if(rate){
+    var labels = ['', '별로예요', '그저 그래요', '괜찮아요', '좋아요', '최고예요!'];
+    var rv = 0, stars = Array.prototype.slice.call(rate.querySelectorAll('button'));
+    var paint = function(v, cls){ stars.forEach(function(s, i){ s.classList.toggle(cls, i < v); }); };
+    on(rate, 'mouseover', function(e){ var b = e.target.closest('button'); if(b) paint(+b.dataset.v, 'pre'); });
+    on(rate, 'mouseleave', function(){ paint(0, 'pre'); });
+    on(rate, 'click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      rv = +b.dataset.v; paint(rv, 'on'); paint(0, 'pre');
+      $('xRateTxt').textContent = rv + '점 · ' + labels[rv];
+    });
+  }
+
+  /* 수량 스테퍼 */
+  var qty = $('xQty');
+  if(qty){
+    var q = 1, qb = qty.querySelectorAll('button');
+    var setQ = function(){
+      $('xQtyVal').textContent = q;
+      qb[0].disabled = q <= 1; qb[1].disabled = q >= 9;
+      $('xQtyTxt').textContent = '합계 ' + won(q * 12000) + (q >= 9 ? ' · 최대 수량' : '');
+    };
+    setQ();
+    on(qty, 'click', function(e){ var b = e.target.closest('button'); if(!b || b.disabled) return; q += +b.dataset.d; setQ(); });
+  }
+
+  /* FAB */
+  var fab = $('xFab');
+  on(fab, 'click', function(e){
+    if(e.target.closest('.x-fab')) fab.classList.toggle('open');
+    else if(e.target.closest('.x-fab-actions button') || fab.classList.contains('open')) fab.classList.remove('open');
+  });
+
+  /* 플립 카드 */
+  on($('xFlip'), 'click', function(){ this.classList.toggle('on'); });
+
+  /* 비포/애프터 */
+  var ba = $('xBa');
+  if(ba){
+    var bi = ba.querySelector('input');
+    on(bi, 'input', function(){ ba.style.setProperty('--p', bi.value + '%'); });
+  }
+
+  /* 컨텍스트 메뉴 */
+  var ctx = $('xCtx'), menu = $('xCtxMenu');
+  if(ctx){
+    var openMenu = function(e, file){
+      e.preventDefault();
+      ctx.querySelectorAll('.x-ctx-file').forEach(function(f){ f.classList.toggle('sel', f === file); });
+      var r = ctx.getBoundingClientRect();
+      var x = Math.min(e.clientX - r.left, r.width - 128), y = Math.min(e.clientY - r.top, r.height - 128);
+      menu.style.left = Math.max(6, x) + 'px'; menu.style.top = Math.max(6, y) + 'px';
+      menu.classList.add('open');
+    };
+    var closeMenu = function(){ menu.classList.remove('open'); ctx.querySelectorAll('.sel').forEach(function(f){ f.classList.remove('sel'); }); };
+    on(ctx, 'contextmenu', function(e){ var f = e.target.closest('.x-ctx-file'); if(f) openMenu(e, f); });
+    on(ctx, 'click', function(e){
+      var f = e.target.closest('.x-ctx-file');
+      if(f && !menu.classList.contains('open')) openMenu(e, f); else closeMenu();
+    });
+  }
+
+  /* 라이트박스 */
+  var lb = $('xLb');
+  if(lb){
+    var ov = $('xLbOverlay'), big = $('xLbBig');
+    on(lb, 'click', function(e){
+      var t = e.target.closest('.x-lb-thumb');
+      if(t){ big.style.background = getComputedStyle(t).backgroundImage; ov.classList.add('open'); }
+      else if(e.target.closest('.x-lb-overlay')) ov.classList.remove('open');
+    });
+  }
+
+  /* 쿠키 배너 */
+  var ck = $('xCookie');
+  on(ck, 'click', function(e){
+    if(!e.target.closest('button')) return;
+    ck.classList.add('hide');
+    setTimeout(function(){ ck.classList.remove('hide'); }, 1800);
+  });
+
+  /* 코치마크 */
+  var coach = $('xCoach');
+  if(coach){
+    var steps = ['여기서 검색할 수 있어요', '새 알림을 확인하세요', '내 정보와 설정은 여기', '새 글은 이 버튼으로'];
+    var spot = $('xCoachSpot'), tip = $('xCoachTip'), msg = $('xCoachMsg'), nxt = $('xCoachNext');
+    var si = 0;
+    var show = function(){
+      var t = coach.querySelector('[data-step="' + si + '"]');
+      var cr = coach.getBoundingClientRect(), r = t.getBoundingClientRect();
+      if(!cr.width) return;
+      spot.style.left = (r.left - cr.left - 4) + 'px'; spot.style.top = (r.top - cr.top - 4) + 'px';
+      spot.style.width = (r.width + 8) + 'px'; spot.style.height = (r.height + 8) + 'px';
+      var below = r.top - cr.top < cr.height / 2;
+      tip.style.top = below ? (r.bottom - cr.top + 10) + 'px' : (r.top - cr.top - 46) + 'px';
+      msg.textContent = steps[si];
+      nxt.textContent = si === steps.length - 1 ? '처음부터' : '다음 ' + (si + 1) + '/' + steps.length;
+    };
+    on(nxt, 'click', function(){ si = (si + 1) % steps.length; show(); });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){ if(en[0].isIntersecting) show(); }).observe(coach);
+    }
+    window.addEventListener('resize', show);
+  }
+
+  /* 레인지 슬라이더 */
+  var rg = $('xRange');
+  if(rg){
+    var upd = function(){
+      rg.style.setProperty('--v', (rg.value / rg.max * 100) + '%');
+      $('xRangeVal').textContent = +rg.value === 0 ? '0원' : won(+rg.value);
+    };
+    on(rg, 'input', upd); upd();
+  }
+
+  /* 비밀번호 강도 */
+  var pw = $('xPw');
+  if(pw){
+    var tips = ['8자 이상, 숫자·대문자·기호를 섞어보세요', '약함 · 너무 쉬워요', '보통 · 조금 더 섞어보세요', '강함 · 좋아요', '매우 강함 · 완벽해요!'];
+    on(pw, 'input', function(){
+      var v = pw.value, sc = 0;
+      if(v.length){
+        sc = 1;
+        if(v.length >= 8) sc++;
+        if(/\d/.test(v) && /[a-zA-Z]/.test(v)) sc++;
+        if(/[A-Z]/.test(v) && /[^a-zA-Z0-9]/.test(v) && v.length >= 10) sc++;
+      }
+      $('xPwMeter').dataset.s = sc;
+      $('xPwTxt').textContent = tips[sc];
+    });
+    on($('xPwEye'), 'click', function(){
+      var show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      this.textContent = show ? '숨기기' : '보기';
+    });
+  }
+
+  /* 파일 드롭존 */
+  var drop = $('xDrop');
+  if(drop){
+    var start = function(){
+      if(drop.classList.contains('busy')) return;
+      $('xDropState').textContent = '업로드 중…';
+      drop.classList.add('busy');
+      setTimeout(function(){ $('xDropState').textContent = '✓ 업로드 완료 · 2.4MB'; }, 1450);
+      setTimeout(function(){ drop.classList.remove('busy'); }, 3400);
+    };
+    on(drop, 'click', start);
+    on(drop, 'dragover', function(e){ e.preventDefault(); drop.classList.add('over'); });
+    on(drop, 'dragleave', function(){ drop.classList.remove('over'); });
+    on(drop, 'drop', function(e){ e.preventDefault(); drop.classList.remove('over'); start(); });
+  }
+
+  /* 데이트 피커 */
+  var dt = $('xDate');
+  if(dt){
+    var days = dt.querySelectorAll('.x-date-grid button');
+    var now = new Date();
+    if(now.getFullYear() === 2026 && now.getMonth() === 11) days[now.getDate() - 1].classList.add('today');
+    var wd = '일월화수목금토';
+    on(dt, 'click', function(e){
+      var b = e.target.closest('.x-date-grid button'); if(!b) return;
+      days.forEach(function(d){ d.classList.toggle('on', d === b); });
+      var d = +b.textContent;
+      $('xDateSel').textContent = '12월 ' + d + '일 (' + wd[(d + 1) % 7] + ')';
+    });
+  }
+
+  /* OTP */
+  var otp = $('xOtp');
+  if(otp){
+    var boxes = Array.prototype.slice.call(otp.querySelectorAll('input'));
+    var check = function(){
+      var full = boxes.every(function(b){ return b.value; });
+      otp.classList.toggle('done', full);
+      $('xOtpTxt').textContent = full ? '✓ 인증이 완료됐어요' : '문자로 받은 6자리를 입력하세요';
+    };
+    boxes.forEach(function(b, i){
+      on(b, 'input', function(){
+        b.value = b.value.replace(/\D/g, '').slice(-1);
+        if(b.value && boxes[i + 1]) boxes[i + 1].focus();
+        check();
+      });
+      on(b, 'keydown', function(e){ if(e.key === 'Backspace' && !b.value && boxes[i - 1]) boxes[i - 1].focus(); });
+      on(b, 'paste', function(e){
+        var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+        if(!t) return; e.preventDefault();
+        boxes.forEach(function(x, j){ x.value = t[j] || ''; });
+        boxes[Math.min(t.length, 5)].focus(); check();
+      });
+    });
+  }
+
+  /* 태그 입력 */
+  var tagin = $('xTagin'), tinput = $('xTaginInput');
+  if(tagin){
+    var addTag = function(text){
+      var tag = document.createElement('span');
+      tag.className = 'x-tag';
+      tag.appendChild(document.createTextNode(text));
+      var x = document.createElement('button'); x.setAttribute('aria-label', '삭제'); x.textContent = '×';
+      tag.appendChild(x);
+      tagin.insertBefore(tag, tinput);
+    };
+    on(tinput, 'keydown', function(e){
+      if(e.isComposing) return;
+      if(e.key === 'Enter' || e.key === ','){
+        e.preventDefault();
+        var v = tinput.value.trim().replace(/,$/, '');
+        if(v && tagin.querySelectorAll('.x-tag').length < 6) addTag(v.slice(0, 12));
+        tinput.value = '';
+      } else if(e.key === 'Backspace' && !tinput.value){
+        var tags = tagin.querySelectorAll('.x-tag'); if(tags.length) tags[tags.length - 1].remove();
+      }
+    });
+    on(tagin, 'click', function(e){
+      if(e.target.closest('.x-tag button')) e.target.closest('.x-tag').remove();
+      tinput.focus();
+    });
+  }
+
+  /* 글자 수 카운터 */
+  var ct = $('xCount');
+  on(ct, 'input', function(){
+    var n = ct.value.length, el = $('xCountTxt');
+    el.textContent = n;
+    el.parentNode.classList.toggle('warn', n >= 50 && n < 60);
+    el.parentNode.classList.toggle('max', n >= 60);
+  });
+
+  /* 알림 배너 */
+  var al = $('xAlerts');
+  on(al, 'click', function(e){
+    if(e.target.closest('.x-alerts-reset')){
+      al.querySelectorAll('.x-alert').forEach(function(a){ a.classList.remove('gone'); });
+      al.classList.remove('empty'); return;
+    }
+    var b = e.target.closest('.x-alert button'); if(!b) return;
+    b.parentNode.classList.add('gone');
+    if(!al.querySelector('.x-alert:not(.gone)')) al.classList.add('empty');
+  });
+
+  /* 성공 애니메이션 (다시 재생) */
+  on($('xSuccess'), 'click', function(){
+    var svg = this.querySelector('svg'), c = svg.cloneNode(true);
+    svg.parentNode.replaceChild(c, svg);
+  });
+
+  /* 로딩 버튼 */
+  var lbtn = $('xLoadBtn');
+  on(lbtn, 'click', function(){
+    if(lbtn.classList.contains('loading') || lbtn.classList.contains('done')) return;
+    var t = lbtn.querySelector('.x-lb-txt');
+    lbtn.classList.add('loading'); lbtn.setAttribute('aria-busy', 'true'); t.textContent = '저장 중…';
+    setTimeout(function(){
+      lbtn.classList.remove('loading'); lbtn.classList.add('done'); lbtn.removeAttribute('aria-busy'); t.textContent = '✓ 저장됨';
+      setTimeout(function(){ lbtn.classList.remove('done'); t.textContent = '저장하기'; }, 1400);
+    }, 1500);
+  });
+
+  /* 낙관적 UI */
+  var oa = $('xOptA'), ob = $('xOptB');
+  var label = function(b){ var o = b.classList.contains('on'); b.textContent = (o ? '♥' : '♡') + ' 좋아요'; };
+  on(oa, 'click', function(){
+    if(oa.classList.contains('wait')) return;
+    oa.classList.add('wait'); $('xOptAs').textContent = '서버 응답 기다리는 중…';
+    setTimeout(function(){ oa.classList.remove('wait'); oa.classList.toggle('on'); label(oa); $('xOptAs').textContent = '1.2초 뒤에야 반영됨'; }, 1200);
+  });
+  on(ob, 'click', function(){
+    ob.classList.toggle('on'); label(ob); $('xOptBs').textContent = '즉시 반영 · 서버 저장 중…';
+    clearTimeout(ob._t);
+    ob._t = setTimeout(function(){ $('xOptBs').textContent = '✓ 서버에도 저장됨'; }, 1200);
+  });
+
+  /* 실행 취소 */
+  var undo = $('xUndo'), toast = $('xUndoToast'), last = null, ut = 0;
+  on(undo, 'click', function(e){
+    var del = e.target.closest('.x-undo-row button');
+    if(del){
+      if(last) last.remove();
+      last = del.closest('.x-undo-row'); last.classList.add('gone');
+      toast.classList.add('show');
+      clearTimeout(ut);
+      ut = setTimeout(function(){
+        toast.classList.remove('show');
+        if(last){ last.remove(); last = null; }
+        if(!undo.querySelector('.x-undo-row')){
+          var list = undo.querySelector('.x-undo-list');
+          ['주간 회의록', '12월 청구서', '여행 사진 공유'].forEach(function(t){
+            var r = document.createElement('div'); r.className = 'x-undo-row';
+            r.innerHTML = '<b>' + t + '</b><button aria-label="삭제">삭제</button>';
+            list.appendChild(r);
+          });
+        }
+      }, 3500);
+    } else if(e.target.closest('#xUndoBtn') && last){
+      last.classList.remove('gone'); last = null;
+      clearTimeout(ut); toast.classList.remove('show');
+    }
+  });
+
+  /* 쉐이크 피드백 */
+  var sh = $('xShake');
+  on(sh && sh.querySelector('.x-shake-btn'), 'click', function(){
+    sh.classList.remove('shaking'); void sh.offsetWidth;
+    sh.classList.add('err', 'shaking');
+  });
+  on(sh, 'animationend', function(){ sh.classList.remove('shaking'); });
+})();
+
 </script>
 </body>
 </html>
