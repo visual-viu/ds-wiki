@@ -53,6 +53,7 @@ body{
   background:var(--bg);
   color:var(--ink);
   font-family:var(--font-body);
+  font-weight:400;
   -webkit-font-smoothing:antialiased;
   line-height:1.6;
   word-break:keep-all;
@@ -142,7 +143,7 @@ p.site-sub strong{color:var(--ink);}
   padding:9px 16px;
   border-radius:999px;
   font-size:14px;
-  font-weight:500;
+  font-weight:400;
   cursor:pointer;
   transition:all .15s;
   white-space:nowrap;
@@ -264,7 +265,7 @@ p.site-sub strong{color:var(--ink);}
 }
 .term-card h3 .en{
   font-family:var(--font-body);
-  font-weight:500;
+  font-weight:400;
   font-size:13px;
   color:var(--ink-faint);
   margin-left:6px;
@@ -283,12 +284,6 @@ p.site-sub strong{color:var(--ink);}
 }
 .term-card .usage b{color:var(--ink-soft);font-weight:700;}
 
-footer{
-  text-align:center;
-  color:var(--ink-faint);
-  font-size:13px;
-  padding:40px 20px 10px;
-}
 
 /* =========================================================
    DEMO — 호버 이펙트
@@ -719,7 +714,7 @@ footer{
 .loaded .skel-thumb{background:linear-gradient(135deg,var(--cat-feedback),#ff6a1a);animation:none;}
 .loaded .skel-line{background:var(--ink-soft);opacity:.25;animation:none;}
 .loaded .skel-line.real{opacity:1;background:none;color:var(--ink);font-size:11.5px;font-weight:700;height:auto;}
-.loaded .skel-line.real.sub{color:var(--ink-faint);font-weight:500;font-size:10.5px;}
+.loaded .skel-line.real.sub{color:var(--ink-faint);font-weight:400;font-size:10.5px;}
 
 /* =========================================================
    DEMO — 스피너 & 프로그레스
@@ -735,7 +730,7 @@ footer{
 .progress-track{width:100%;height:8px;border-radius:999px;background:rgba(0,0,0,0.08);overflow:hidden;}
 .pg-stage{display:flex;flex-direction:column;gap:10px;width:78%;}
 .pg-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink);}
-.pg-file{font-weight:500;color:var(--ink-faint);}
+.pg-file{font-weight:400;color:var(--ink-faint);}
 .progress-bar{height:100%;width:0%;background:var(--ink);border-radius:999px;animation:fillbar 3s ease-in-out infinite;}
 @keyframes fillbar{0%{width:0%;}70%{width:100%;}100%{width:100%;}}
 
@@ -1105,7 +1100,7 @@ footer{
 .chip.nav-item{
   display:flex;align-items:center;gap:10px;width:100%;text-align:left;
   border:0;border-radius:10px;padding:9px 10px;
-  background:transparent;color:var(--ink-soft);font-size:14px;font-weight:500;
+  background:transparent;color:var(--ink-soft);font-size:14px;font-weight:400;
 }
 .chip.nav-item:hover{background:var(--surface-2);color:var(--ink);}
 .chip.nav-item.active{background:var(--ink);color:var(--neon);}
@@ -1132,7 +1127,6 @@ footer{
 
 .dash-main .wrap{width:100%;max-width:1320px;margin:0;padding:0 32px 60px;}
 .dash-main .grid{margin-top:24px;}
-.dash-main footer{margin-top:auto;}
 
 .empty-result{margin:24px 32px 0;padding:36px 20px;text-align:center;background:var(--surface);border:1px dashed rgba(0,0,0,.2);border-radius:var(--radius-lg);color:var(--ink-soft);}
 .empty-result b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px;}
@@ -1577,7 +1571,7 @@ footer{
 
 /* alert banners */
 .x-alerts{display:flex;flex-direction:column;align-items:center;gap:5px;width:88%;}
-.x-alert{display:flex;align-items:center;gap:7px;width:100%;padding:7px 8px 7px 11px;border-radius:9px;font-size:11px;font-weight:500;border-left:4px solid;transition:opacity .2s, transform .2s;}
+.x-alert{display:flex;align-items:center;gap:7px;width:100%;padding:7px 8px 7px 11px;border-radius:9px;font-size:11px;font-weight:400;border-left:4px solid;transition:opacity .2s, transform .2s;}
 .x-alert b{font-weight:800;}
 .x-alert button{margin-left:auto;border:0;background:none;font-size:15px;line-height:1;color:inherit;opacity:.6;cursor:pointer;}
 .x-alert.info{background:#f0f0f0;border-color:#111;}
@@ -3106,8 +3100,8 @@ body::before{
         <div class="ts-row"><span class="ts-tag">32</span><span class="ts-sample" style="font-size:22px;">제목</span></div>
         <div class="ts-row"><span class="ts-tag">24</span><span class="ts-sample" style="font-size:17px;">소제목</span></div>
         <div class="ts-row"><span class="ts-tag">19</span><span class="ts-sample" style="font-size:14px;">본문 강조</span></div>
-        <div class="ts-row"><span class="ts-tag">15</span><span class="ts-sample" style="font-size:12px;font-weight:500;">본문</span></div>
-        <div class="ts-row"><span class="ts-tag">13</span><span class="ts-sample" style="font-size:10.5px;font-weight:500;">캡션</span></div>
+        <div class="ts-row"><span class="ts-tag">15</span><span class="ts-sample" style="font-size:12px;font-weight:400;">본문</span></div>
+        <div class="ts-row"><span class="ts-tag">13</span><span class="ts-sample" style="font-size:10.5px;font-weight:400;">캡션</span></div>
       </div>
     </div>
     <div class="card-body">
@@ -3442,7 +3436,6 @@ body::before{
 </div>
 </main>
 
-<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전</footer>
   </div>
 </div>
 
