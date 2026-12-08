@@ -1,4 +1,4 @@
-# dswiki
+# ViU-wiki
 
 움직여서 이해하는 웹디자인 용어 사전 (Live Web Design Glossary).
 
