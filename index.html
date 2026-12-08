@@ -3,14 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>웹디자인 용어 사전</title>
+<title>웹디자인 용어 사전 · ViU</title>
+<meta name="description" content="읽기만 해선 감이 안 오는 웹디자인·UI 용어를 직접 클릭하고, 올리고, 스크롤하며 익히는 인터랙티브 용어 사전. 그리드, 모달, 바텀시트, 스켈레톤 로딩, 타입 스케일까지.">
+<link rel="canonical" href="https://ds-wiki-ten.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ViU 웹디자인 용어 사전">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="움직여야 이해되는 웹디자인 용어 사전">
+<meta property="og:description" content="읽기만 해선 감이 안 오는 웹디자인·UI 용어를 직접 클릭하고, 올리고, 스크롤하며 익히는 인터랙티브 용어 사전. 그리드, 모달, 바텀시트, 스켈레톤 로딩, 타입 스케일까지.">
+<meta property="og:url" content="https://ds-wiki-ten.vercel.app/">
+<meta property="og:image" content="https://ds-wiki-ten.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ViU 웹디자인 용어 사전 — 움직여야 이해되는 웹디자인 용어 사전">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="움직여야 이해되는 웹디자인 용어 사전">
+<meta name="twitter:description" content="읽기만 해선 감이 안 오는 웹디자인·UI 용어를 직접 클릭하고, 올리고, 스크롤하며 익히는 인터랙티브 용어 사전. 그리드, 모달, 바텀시트, 스켈레톤 로딩, 타입 스케일까지.">
+<meta name="twitter:image" content="https://ds-wiki-ten.vercel.app/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://cdn.jsdelivr.net/gh/spoqa/spoqa-han-sans@latest/css/SpoqaHanSansNeo.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/css/SpoqaHanSansNeo.css" rel="stylesheet">
 <style>
 
 /* ===== ViU 웹디자인 용어 사전 — stylesheet =====
@@ -1236,6 +1252,13 @@ body::before{inset:0;background:radial-gradient(40% 36% at 96% 0%, rgba(155,107,
 }
 
 /* Learning aids: related links, term comparison, jump highlight */
+.term-card h3 .copy-link{float:right;margin:0 0 4px 10px;}
+.copy-link{flex:none;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--ink-faint);cursor:pointer;padding:0;transition:color .15s,border-color .15s,background .15s;}
+.copy-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.copy-link:hover{color:var(--primary);border-color:var(--primary);background:var(--primary-soft);}
+.copy-link.done{color:#fff;background:var(--cat-component);border-color:var(--cat-component);}
+.site-toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;padding:11px 18px;border-radius:12px;box-shadow:var(--shadow-lg);transition:opacity .2s,transform .2s;}
+.site-toast.show{opacity:1;transform:translate(-50%,0);}
 .term-card .avoid{font-size:13px;color:var(--ink-faint);margin:0;}
 .term-card .avoid b{color:#d6455d;font-weight:700;}
 .term-card .related{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 0;font-size:12.5px;}
@@ -1277,6 +1300,8 @@ body::before{inset:0;background:radial-gradient(40% 36% at 96% 0%, rgba(155,107,
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="ci-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="ci-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="ci-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="ci-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6.5 9h0M17.5 9h0"/></symbol>
     <symbol id="ci-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M12 4v16"/><path d="M9 20h6"/></symbol>
     <symbol id="ci-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
@@ -3899,6 +3924,51 @@ body::before{inset:0;background:radial-gradient(40% 36% at 96% 0%, rgba(155,107,
     // 브라우저 기본 앵커 이동이 끝난 뒤, 고정 헤더 높이만큼 보정해서 다시 맞춘다
     window.addEventListener('load', function(){ setTimeout(function(){ goToTerm(initial); }, 60); });
   }
+
+  /* ---------- 용어 링크 복사 ---------- */
+  var siteToast = document.createElement('div');
+  siteToast.className = 'site-toast';
+  siteToast.setAttribute('role', 'status');
+  document.body.appendChild(siteToast);
+  var toastTimer;
+  function showToast(msg){
+    siteToast.textContent = msg;
+    siteToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ siteToast.classList.remove('show'); }, 2200);
+  }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch(err){}
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+  cards.forEach(function(card){
+    var h = card.querySelector('h3');
+    if(!h || !card.id) return;
+    var name = h.firstChild.textContent.trim();
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-link';
+    btn.title = '이 용어 링크 복사';
+    btn.setAttribute('aria-label', '‘' + name + '’ 링크 복사');
+    btn.innerHTML = '<svg aria-hidden="true"><use href="#ci-link"/></svg>';
+    btn.addEventListener('click', function(){
+      var url = location.href.split('#')[0] + '#' + card.id;
+      copyText(url).then(function(){
+        btn.classList.add('done');
+        btn.innerHTML = '<svg aria-hidden="true"><use href="#ci-check"/></svg>';
+        showToast('‘' + name + '’ 링크를 복사했어요');
+        setTimeout(function(){ btn.classList.remove('done'); btn.innerHTML = '<svg aria-hidden="true"><use href="#ci-link"/></svg>'; }, 1600);
+      }, function(){ showToast('복사하지 못했어요. 주소창의 링크를 이용해주세요'); history.replaceState(null, '', '#' + card.id); });
+    });
+    h.insertBefore(btn, h.firstChild);
+  });
 
   document.getElementById('resetFilter').addEventListener('click', function(){
     searchInput.value = '';
