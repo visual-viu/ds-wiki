@@ -193,10 +193,10 @@
       <ul class="cmp-list">
         <li><a class="cmp-term" href="#stroke"><b>스트로크</b><span>도형·글자의 윤곽선과 그 두께·색 속성</span></a></li>
         <li><a class="cmp-term" href="#border"><b>보더</b><span>상자(카드·입력창)를 빙 두르는 테두리</span></a></li>
-        <li><a class="cmp-term" href="#divider"><b>디바이더</b><span>목록·묶음 사이를 나누는 한 줄</span></a></li>
-        <li><a class="cmp-term" href="#hairline"><b>헤어라인</b><span>거의 안 보일 만큼 가늘고 연한 선</span></a></li>
+        <li><a class="cmp-term" href="#divider"><b>디바이더</b><span>역할 — 콘텐츠와 콘텐츠를 나누는 선 (굵기 제한 없음)</span></a></li>
+        <li><a class="cmp-term" href="#hairline"><b>헤어라인</b><span>굵기 — 0.5~1px의 매우 얇고 섬세한 선</span></a></li>
       </ul>
-      <p class="cmp-tip"><b>한 줄 정리 —</b> 상자를 두르면 보더, 사이를 나누면 디바이더, 도형의 윤곽은 스트로크예요.</p>
+      <p class="cmp-tip"><b>한 줄 정리 —</b> 상자를 두르면 보더, 사이를 나누면 디바이더, 도형의 윤곽은 스트로크예요. 헤어라인은 이 선들을 0.5~1px로 얇게 그린 스타일이에요.</p>
     </article>
   </div>
 </section>
@@ -1549,15 +1549,15 @@
   <article class="term-card" id="divider" data-interact="click" data-category="line" data-search="디바이더 divider 구분선 separator 세퍼레이터 가로선">
     <div class="stage"><div class="vx vx-divider" data-mode="line">
         <div class="vx-view vx-list"><div><i></i><b></b></div><div><i></i><b></b></div><div><i></i><b></b></div></div>
-        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="line" class="on">디바이더</button><button type="button" data-mode="space">반대 · 여백</button></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="line" class="on">얇게</button><button type="button" data-mode="thick">굵게</button><button type="button" data-mode="space">반대 · 여백</button></div>
       </div>
     </div>
     <div class="card-body">
       <div class="card-meta"><span class="cat-tag" data-cat="line">선 &amp; 보더</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
       <h3>디바이더<span class="en">Divider</span></h3>
-      <p class="desc">목록이나 콘텐츠 묶음 사이에 긋는 가로·세로 구분선입니다. 상자를 통째로 두르는 보더와 달리 ‘여기서 나뉜다’는 경계 한 줄만 보여줍니다.</p>
+      <p class="desc">콘텐츠와 콘텐츠 사이를 나누기 위해 긋는 선입니다. 선의 <b>역할</b>을 가리키는 이름이라 굵기에는 정해진 제한이 없어요. 1px짜리 얇은 선도, 굵은 회색 띠도 ‘여기서 나뉜다’는 역할을 하면 모두 디바이더입니다.</p>
       <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> <a href="#whitespace">화이트스페이스</a> — 선 없이 여백만으로 구분하기</p>
-      <p class="usage"><b>실무 활용 —</b> 설정 목록의 항목 사이, 메뉴 그룹 사이, 카드 안에서 본문과 하단 버튼 영역을 나눌 때 사용합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 설정 목록의 항목 사이, 메뉴 그룹 사이, 카드 안에서 본문과 하단 버튼 영역을 나눌 때 사용합니다. 모바일 앱에서는 섹션 사이를 굵은 회색 띠로 나누기도 합니다.</p>
       <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>여백만으로 충분히 구분되는 곳에 선까지 넣으면 선이 너무 많아져 복잡해 보입니다.</p>
       <p class="related"><span class="related-label">함께 보기</span><a href="#whitespace">화이트스페이스</a><a href="#hairline">헤어라인</a><a href="#border">보더</a></p>
     </div>
@@ -1567,15 +1567,15 @@
   <article class="term-card" id="hairline" data-interact="click" data-category="line" data-search="헤어라인 hairline 얇은 선 1px 가는 선 구분선">
     <div class="stage"><div class="vx vx-hairline" data-mode="hair">
         <div class="vx-view vx-rows"><div><span>알림</span><em>켜짐</em></div><div><span>언어</span><em>한국어</em></div><div><span>테마</span><em>라이트</em></div></div>
-        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="hair" data-code="border-bottom: 1px solid #e7e9f2" class="on">헤어라인</button><button type="button" data-mode="heavy" data-code="border-bottom: 2px solid #1d2340">반대 · 굵은 선</button></div><code class="sp2-val vx-code">border-bottom: 1px solid #e7e9f2</code>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="hair05" data-code="border-bottom: 0.5px solid #e7e9f2">0.5px</button><button type="button" data-mode="hair" data-code="border-bottom: 1px solid #e7e9f2" class="on">1px</button><button type="button" data-mode="heavy" data-code="border-bottom: 2px solid #1d2340">반대 · 굵은 선</button></div><code class="sp2-val vx-code">border-bottom: 1px solid #e7e9f2</code>
       </div>
     </div>
     <div class="card-body">
       <div class="card-meta"><span class="cat-tag" data-cat="line">선 &amp; 보더</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
       <h3>헤어라인<span class="en">Hairline</span></h3>
-      <p class="desc">머리카락처럼 아주 가늘고 연한 선입니다. 보통 1px 이하에 옅은 색을 써서, 거의 눈에 띄지 않으면서도 영역을 살짝 나눠 줍니다.</p>
+      <p class="desc">머리카락처럼 매우 얇고 섬세한 선을 표현하는 스타일입니다. 선의 <b>굵기</b>를 가리키는 이름으로, 보통 0.5~1px 두께에 옅은 색을 씁니다. 디바이더든 보더든 표의 칸선이든, 이 굵기로 그리면 헤어라인이라고 부릅니다.</p>
       <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 굵은 선(Heavy Rule) — 두껍고 진하게 강조하는 선</p>
-      <p class="usage"><b>실무 활용 —</b> 설정·표 목록의 행 구분, 헤더 아래 경계선, iOS 스타일의 리스트 구분선에 사용합니다.</p>
+      <p class="usage"><b>실무 활용 —</b> 정돈되고 고급스러운 인상을 주고 싶은 브랜드 사이트, 설정·표 목록의 행 구분, 레티나 화면에서 0.5px로 그리는 iOS 스타일 리스트에 사용합니다.</p>
       <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>화면이 어둡거나 화질이 낮은 모니터에서는 아예 안 보일 수 있습니다. 꼭 필요한 경계라면 조금 더 진하게 두세요.</p>
       <p class="related"><span class="related-label">함께 보기</span><a href="#divider">디바이더</a><a href="#border">보더</a><a href="#color-contrast">색상 대비(WCAG)</a></p>
     </div>
