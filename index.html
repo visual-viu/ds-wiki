@@ -3450,12 +3450,18 @@ body::before{
   var chipRow = document.getElementById('chipRow');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.term-card'));
   var activeCat = 'all';
+  // 띄어쓰기·하이픈·대소문자를 무시하고 비교 ("bread crumb" = "Breadcrumb")
+  function norm(t){ return t.toLowerCase().replace(/[\s\-_/·&.()]+/g, ''); }
+  cards.forEach(function(card){
+    var h = card.querySelector('h3');
+    card._haystack = norm(card.dataset.search + ' ' + (h ? h.textContent : ''));
+  });
 
   function applyFilter(){
-    var q = searchInput.value.trim().toLowerCase();
+    var q = norm(searchInput.value);
     cards.forEach(function(card){
       var matchesCat = activeCat === 'all' || card.dataset.category === activeCat;
-      var matchesSearch = !q || card.dataset.search.toLowerCase().indexOf(q) !== -1;
+      var matchesSearch = !q || card._haystack.indexOf(q) !== -1;
       var show = matchesCat && matchesSearch;
       card.classList.toggle('hidden', !show);
     });
