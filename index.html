@@ -153,12 +153,6 @@ p.site-sub strong{color:var(--ink);}
   color:var(--bg);
   border-color:var(--ink);
 }
-.result-line{
-  font-size:13px;
-  color:var(--ink-faint);
-  margin:4px 0 0;
-}
-.result-line b{color:var(--ink);font-weight:700;}
 
 /* ---- Legend ---- */
 .legend{
@@ -1120,9 +1114,7 @@ footer{
 .chip.nav-item:not([data-cat]) .nav-icon,.chip.nav-item[data-cat="all"] .nav-icon{background:transparent;stroke:currentColor;}
 .chip.nav-item.active .nav-icon{background:var(--neon);stroke:#111;}
 .nav-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
-.nav-count{font-size:12px;font-weight:700;opacity:.65;font-variant-numeric:tabular-nums;}
-.chip.nav-item.active .nav-count{opacity:.85;}
-
+.chip.nav-item.active 
 .dash-main{min-width:0;display:flex;flex-direction:column;}
 .dash-intro{padding:44px 32px 26px;max-width:1320px;}
 .intro-title{font-family:var(--font-display);font-weight:900;font-size:clamp(26px,3.3vw,40px);line-height:1.2;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance;}
@@ -1137,7 +1129,6 @@ footer{
   border-top:1px solid var(--border);border-bottom:1px solid var(--border);
 }
 .dash-title{font-family:var(--font-display);font-weight:900;font-size:21px;margin:0;}
-.dash-top .result-line{margin:0;}
 
 .dash-main .wrap{width:100%;max-width:1320px;margin:0;padding:0 32px 60px;}
 .dash-main .grid{margin-top:24px;}
@@ -1784,8 +1775,7 @@ body::before{
 /* nav icons: one color, line only — they follow the label color */
 .nav-icon,.chip.nav-item .nav-icon,.chip.nav-item.active .nav-icon{background:transparent;stroke:currentColor;color:inherit;padding:0;width:18px;height:18px;stroke-width:1.8;}
 .chip.nav-item.active{background:var(--ink);color:#fff;box-shadow:none;}
-.chip.nav-item.active .nav-count{color:var(--neon);opacity:1;}
-.brand-mark{background:var(--neon);color:#111;}
+.chip.nav-item.active .brand-mark{background:var(--neon);color:#111;}
 
 .term-card{border:1px solid rgba(0,0,0,0.06);}
 .term-card:hover{border-color:rgba(0,0,0,0.12);}
@@ -1835,15 +1825,15 @@ body::before{
     <nav class="side-nav">
       <p class="side-label">카테고리</p>
       <div class="chips nav-list" id="chipRow">
-        <button class="chip nav-item active" data-cat="all"><svg class="nav-icon" aria-hidden="true"><use href="#ci-book"/></svg><span class="nav-label">전체 용어</span><span class="nav-count" data-count="all"></span></button>
-        <button class="chip nav-item" data-cat="fund"><svg class="nav-icon" aria-hidden="true"><use href="#ci-type"/></svg><span class="nav-label">디자인 기초</span><span class="nav-count" data-count="fund"></span></button>
-        <button class="chip nav-item" data-cat="layout"><svg class="nav-icon" aria-hidden="true"><use href="#ci-layout"/></svg><span class="nav-label">레이아웃 &amp; 내비게이션</span><span class="nav-count" data-count="layout"></span></button>
-        <button class="chip nav-item" data-cat="motion"><svg class="nav-icon" aria-hidden="true"><use href="#ci-zap"/></svg><span class="nav-label">인터랙션 &amp; 모션</span><span class="nav-count" data-count="motion"></span></button>
-        <button class="chip nav-item" data-cat="visual"><svg class="nav-icon" aria-hidden="true"><use href="#ci-sparkle"/></svg><span class="nav-label">비주얼 스타일</span><span class="nav-count" data-count="visual"></span></button>
-        <button class="chip nav-item" data-cat="component"><svg class="nav-icon" aria-hidden="true"><use href="#ci-toggle"/></svg><span class="nav-label">UI 컴포넌트</span><span class="nav-count" data-count="component"></span></button>
-        <button class="chip nav-item" data-cat="popup"><svg class="nav-icon" aria-hidden="true"><use href="#ci-layers"/></svg><span class="nav-label">팝업 &amp; 오버레이</span><span class="nav-count" data-count="popup"></span></button>
-        <button class="chip nav-item" data-cat="form"><svg class="nav-icon" aria-hidden="true"><use href="#ci-input"/></svg><span class="nav-label">폼 &amp; 입력</span><span class="nav-count" data-count="form"></span></button>
-        <button class="chip nav-item" data-cat="feedback"><svg class="nav-icon" aria-hidden="true"><use href="#ci-loader"/></svg><span class="nav-label">로딩 &amp; 피드백</span><span class="nav-count" data-count="feedback"></span></button>
+        <button class="chip nav-item active" data-cat="all"><svg class="nav-icon" aria-hidden="true"><use href="#ci-book"/></svg><span class="nav-label">전체 용어</span></button>
+        <button class="chip nav-item" data-cat="fund"><svg class="nav-icon" aria-hidden="true"><use href="#ci-type"/></svg><span class="nav-label">디자인 기초</span></button>
+        <button class="chip nav-item" data-cat="layout"><svg class="nav-icon" aria-hidden="true"><use href="#ci-layout"/></svg><span class="nav-label">레이아웃 &amp; 내비게이션</span></button>
+        <button class="chip nav-item" data-cat="motion"><svg class="nav-icon" aria-hidden="true"><use href="#ci-zap"/></svg><span class="nav-label">인터랙션 &amp; 모션</span></button>
+        <button class="chip nav-item" data-cat="visual"><svg class="nav-icon" aria-hidden="true"><use href="#ci-sparkle"/></svg><span class="nav-label">비주얼 스타일</span></button>
+        <button class="chip nav-item" data-cat="component"><svg class="nav-icon" aria-hidden="true"><use href="#ci-toggle"/></svg><span class="nav-label">UI 컴포넌트</span></button>
+        <button class="chip nav-item" data-cat="popup"><svg class="nav-icon" aria-hidden="true"><use href="#ci-layers"/></svg><span class="nav-label">팝업 &amp; 오버레이</span></button>
+        <button class="chip nav-item" data-cat="form"><svg class="nav-icon" aria-hidden="true"><use href="#ci-input"/></svg><span class="nav-label">폼 &amp; 입력</span></button>
+        <button class="chip nav-item" data-cat="feedback"><svg class="nav-icon" aria-hidden="true"><use href="#ci-loader"/></svg><span class="nav-label">로딩 &amp; 피드백</span></button>
       </div>
     </nav>
 
@@ -1852,12 +1842,11 @@ body::before{
   <div class="dash-main">
     <header class="dash-intro">
       <h1 class="intro-title">움직여야 이해되는 웹디자인 용어 사전</h1>
-      <p class="intro-sub">읽기만 해선 감이 안 오는 101가지 웹디자인·UI 용어를 모았어요. 카드 위쪽 미리보기를 직접 클릭하고, 올리고, 스크롤하며 익혀보세요.</p>
+      <p class="intro-sub">읽기만 해선 감이 안 오는 웹디자인·UI 용어를 모았어요. 카드 위쪽 미리보기를 직접 클릭하고, 올리고, 스크롤하며 익혀보세요.</p>
     </header>
 
     <div class="dash-top" id="directory">
       <h2 class="dash-title" id="dashTitle">전체 용어</h2>
-      <p class="result-line" id="resultLine"><b>101개</b>의 용어를 보고 있습니다.</p>
     </div>
 
     <div class="empty-result" id="emptyResult" hidden>
@@ -3453,7 +3442,7 @@ body::before{
 </div>
 </main>
 
-<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전 · 101개 용어 수록</footer>
+<footer>용어를 클릭·호버·스크롤·입력해보며 익히는 라이브 웹디자인 사전</footer>
   </div>
 </div>
 
@@ -3467,20 +3456,16 @@ body::before{
   var searchInput = document.getElementById('searchInput');
   var chipRow = document.getElementById('chipRow');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.term-card'));
-  var resultLine = document.getElementById('resultLine');
   var activeCat = 'all';
 
   function applyFilter(){
     var q = searchInput.value.trim().toLowerCase();
-    var visible = 0;
     cards.forEach(function(card){
       var matchesCat = activeCat === 'all' || card.dataset.category === activeCat;
       var matchesSearch = !q || card.dataset.search.toLowerCase().indexOf(q) !== -1;
       var show = matchesCat && matchesSearch;
       card.classList.toggle('hidden', !show);
-      if(show) visible++;
     });
-    resultLine.innerHTML = '<b>' + visible + '개</b>의 용어를 보고 있습니다.';
   }
 
   searchInput.addEventListener('input', applyFilter);
@@ -4072,18 +4057,10 @@ body::before{
     });
   }
 
-  /* ---------- 카테고리 개수 · 제목 ---------- */
+  /* ---------- 카테고리 제목 ---------- */
   var catNames = {};
   chipRow.querySelectorAll('.chip').forEach(function(c){
     catNames[c.dataset.cat] = c.querySelector('.nav-label').textContent;
-  });
-  var catCounts = { all: cards.length };
-  cards.forEach(function(card){
-    var k = card.dataset.category;
-    catCounts[k] = (catCounts[k] || 0) + 1;
-  });
-  document.querySelectorAll('[data-count]').forEach(function(el){
-    el.textContent = catCounts[el.dataset.count] || 0;
   });
 
   var dashTitle = document.getElementById('dashTitle');
