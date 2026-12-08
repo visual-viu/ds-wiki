@@ -1356,10 +1356,9 @@ body::before{
 .cat-tag[data-cat="fund"]{--dot:var(--cat-fund);}
 
 /* sidebar: plain outline icons, lime only on the active item */
-.nav-icon{background:transparent !important;stroke:currentColor !important;padding:0;width:18px;height:18px;color:var(--ink-faint) !important;}
-.chip.nav-item:hover .nav-icon{color:var(--ink) !important;}
+/* nav icons: one color, line only — they follow the label color */
+.nav-icon,.chip.nav-item .nav-icon,.chip.nav-item.active .nav-icon{background:transparent;stroke:currentColor;color:inherit;padding:0;width:18px;height:18px;stroke-width:1.8;}
 .chip.nav-item.active{background:var(--ink);color:#fff;box-shadow:none;}
-.chip.nav-item.active .nav-icon{color:var(--neon) !important;}
 .chip.nav-item.active .nav-count{color:var(--neon);opacity:1;}
 .brand-mark{background:var(--ink);color:var(--neon);}
 
@@ -1411,15 +1410,15 @@ body::before{
     <nav class="side-nav">
       <p class="side-label">카테고리</p>
       <div class="chips nav-list" id="chipRow">
-        <button class="chip nav-item active" data-cat="all"><svg class="nav-icon" aria-hidden="true" ><use href="#ci-book"/></svg><span class="nav-label">전체 용어</span><span class="nav-count" data-count="all"></span></button>
-        <button class="chip nav-item" data-cat="fund"><svg class="nav-icon" aria-hidden="true" style="color:var(--cat-fund)"><use href="#ci-type"/></svg><span class="nav-label">디자인 기초</span><span class="nav-count" data-count="fund"></span></button>
-        <button class="chip nav-item" data-cat="layout"><svg class="nav-icon" aria-hidden="true" style="color:var(--cat-layout)"><use href="#ci-layout"/></svg><span class="nav-label">레이아웃 &amp; 내비게이션</span><span class="nav-count" data-count="layout"></span></button>
-        <button class="chip nav-item" data-cat="motion"><svg class="nav-icon" aria-hidden="true" style="color:var(--cat-motion)"><use href="#ci-zap"/></svg><span class="nav-label">인터랙션 &amp; 모션</span><span class="nav-count" data-count="motion"></span></button>
-        <button class="chip nav-item" data-cat="visual"><svg class="nav-icon" aria-hidden="true" style="color:var(--cat-visual)"><use href="#ci-sparkle"/></svg><span class="nav-label">비주얼 스타일</span><span class="nav-count" data-count="visual"></span></button>
-        <button class="chip nav-item" data-cat="component"><svg class="nav-icon" aria-hidden="true" style="color:var(--cat-component)"><use href="#ci-toggle"/></svg><span class="nav-label">UI 컴포넌트</span><span class="nav-count" data-count="component"></span></button>
-        <button class="chip nav-item" data-cat="popup"><svg class="nav-icon" aria-hidden="true" style="color:var(--cat-popup)"><use href="#ci-layers"/></svg><span class="nav-label">팝업 &amp; 오버레이</span><span class="nav-count" data-count="popup"></span></button>
-        <button class="chip nav-item" data-cat="form"><svg class="nav-icon" aria-hidden="true" style="color:var(--cat-form)"><use href="#ci-input"/></svg><span class="nav-label">폼 &amp; 입력</span><span class="nav-count" data-count="form"></span></button>
-        <button class="chip nav-item" data-cat="feedback"><svg class="nav-icon" aria-hidden="true" style="color:var(--cat-feedback)"><use href="#ci-loader"/></svg><span class="nav-label">로딩 &amp; 피드백</span><span class="nav-count" data-count="feedback"></span></button>
+        <button class="chip nav-item active" data-cat="all"><svg class="nav-icon" aria-hidden="true"><use href="#ci-book"/></svg><span class="nav-label">전체 용어</span><span class="nav-count" data-count="all"></span></button>
+        <button class="chip nav-item" data-cat="fund"><svg class="nav-icon" aria-hidden="true"><use href="#ci-type"/></svg><span class="nav-label">디자인 기초</span><span class="nav-count" data-count="fund"></span></button>
+        <button class="chip nav-item" data-cat="layout"><svg class="nav-icon" aria-hidden="true"><use href="#ci-layout"/></svg><span class="nav-label">레이아웃 &amp; 내비게이션</span><span class="nav-count" data-count="layout"></span></button>
+        <button class="chip nav-item" data-cat="motion"><svg class="nav-icon" aria-hidden="true"><use href="#ci-zap"/></svg><span class="nav-label">인터랙션 &amp; 모션</span><span class="nav-count" data-count="motion"></span></button>
+        <button class="chip nav-item" data-cat="visual"><svg class="nav-icon" aria-hidden="true"><use href="#ci-sparkle"/></svg><span class="nav-label">비주얼 스타일</span><span class="nav-count" data-count="visual"></span></button>
+        <button class="chip nav-item" data-cat="component"><svg class="nav-icon" aria-hidden="true"><use href="#ci-toggle"/></svg><span class="nav-label">UI 컴포넌트</span><span class="nav-count" data-count="component"></span></button>
+        <button class="chip nav-item" data-cat="popup"><svg class="nav-icon" aria-hidden="true"><use href="#ci-layers"/></svg><span class="nav-label">팝업 &amp; 오버레이</span><span class="nav-count" data-count="popup"></span></button>
+        <button class="chip nav-item" data-cat="form"><svg class="nav-icon" aria-hidden="true"><use href="#ci-input"/></svg><span class="nav-label">폼 &amp; 입력</span><span class="nav-count" data-count="form"></span></button>
+        <button class="chip nav-item" data-cat="feedback"><svg class="nav-icon" aria-hidden="true"><use href="#ci-loader"/></svg><span class="nav-label">로딩 &amp; 피드백</span><span class="nav-count" data-count="feedback"></span></button>
       </div>
     </nav>
 
@@ -1449,12 +1448,12 @@ body::before{
   <article class="term-card" data-interact="click" data-category="layout" data-search="그리드 레이아웃 css grid layout 반응형 배치">
     <div class="stage"><div class="grid-demo-wrap">
         <div class="grid-demo" id="gridDemo">
-          <div class="g-cell" style="background:var(--cat-motion)"></div>
-          <div class="g-cell" style="background:var(--cat-visual)"></div>
-          <div class="g-cell" style="background:var(--cat-component)"></div>
-          <div class="g-cell" style="background:var(--cat-feedback)"></div>
-          <div class="g-cell" style="background:var(--cat-layout)"></div>
-          <div class="g-cell" style="background:var(--cat-popup)"></div>
+          <div class="g-cell" style="background:#111111"></div>
+          <div class="g-cell" style="background:#3a3a3a"></div>
+          <div class="g-cell" style="background:#5e5e5e"></div>
+          <div class="g-cell" style="background:#8a8a8a"></div>
+          <div class="g-cell" style="background:#b4b4b4"></div>
+          <div class="g-cell" style="background:#d6d6d6"></div>
         </div>
         <button class="grid-shuffle" id="gridShuffleBtn">배치 바꾸기 ⟳</button>
       </div>
