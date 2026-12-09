@@ -36,6 +36,8 @@
     <symbol id="ci-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
     <symbol id="ci-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="ci-tone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 8h4M12 12h6M12 16h4"/></symbol>
+    <symbol id="ci-shapes" viewBox="0 0 24 24"><circle cx="7.5" cy="7.5" r="4"/><rect x="13.5" y="3.5" width="7.5" height="7.5" rx="1"/><path d="M12 13.5l4.5 7.5h-9z"/></symbol>
+    <symbol id="ci-cube" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7"/><path d="M12 11.5v10"/></symbol>
     <symbol id="ci-lines" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16" stroke-dasharray="3 3"/><path d="M4 18h10"/></symbol>
     <symbol id="ci-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6.5 9h0M17.5 9h0"/></symbol>
     <symbol id="ci-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3"/><path d="M12 4v16"/><path d="M9 20h6"/></symbol>
@@ -76,6 +78,8 @@
         <button class="chip nav-item" data-cat="layout"><svg class="nav-icon" aria-hidden="true"><use href="#ci-layout"/></svg><span class="nav-label">레이아웃 &amp; 내비게이션</span></button>
         <button class="chip nav-item" data-cat="motion"><svg class="nav-icon" aria-hidden="true"><use href="#ci-zap"/></svg><span class="nav-label">인터랙션 &amp; 모션</span></button>
         <button class="chip nav-item" data-cat="visual"><svg class="nav-icon" aria-hidden="true"><use href="#ci-sparkle"/></svg><span class="nav-label">비주얼 스타일</span></button>
+        <button class="chip nav-item" data-cat="graphic"><svg class="nav-icon" aria-hidden="true"><use href="#ci-shapes"/></svg><span class="nav-label">그래픽 스타일</span></button>
+        <button class="chip nav-item" data-cat="material"><svg class="nav-icon" aria-hidden="true"><use href="#ci-cube"/></svg><span class="nav-label">3D &amp; 소재</span></button>
         <button class="chip nav-item" data-cat="tone"><svg class="nav-icon" aria-hidden="true"><use href="#ci-tone"/></svg><span class="nav-label">스타일 &amp; 톤</span></button>
         <button class="chip nav-item" data-cat="line"><svg class="nav-icon" aria-hidden="true"><use href="#ci-lines"/></svg><span class="nav-label">선 &amp; 보더</span></button>
         <button class="chip nav-item" data-cat="component"><svg class="nav-icon" aria-hidden="true"><use href="#ci-toggle"/></svg><span class="nav-label">UI 컴포넌트</span></button>
@@ -197,6 +201,36 @@
         <li><a class="cmp-term" href="#hairline"><b>헤어라인</b><span>굵기 — 0.5~1px의 매우 얇고 섬세한 선</span></a></li>
       </ul>
       <p class="cmp-tip"><b>한 줄 정리 —</b> 상자를 두르면 보더, 사이를 나누면 디바이더, 도형의 윤곽은 스트로크예요. 헤어라인은 이 선들을 0.5~1px로 얇게 그린 스타일이에요.</p>
+    </article>
+    <article class="cmp-card">
+      <h3>포스터 같은 그래픽 스타일</h3>
+      <ul class="cmp-list">
+        <li><a class="cmp-term" href="#full-bleed-geometric"><b>풀 블리드 기하학</b><span>큰 도형이 화면 끝까지 꽉 차거나 잘려 나갈 때</span></a></li>
+        <li><a class="cmp-term" href="#bauhaus"><b>바우하우스</b><span>원·삼각·사각과 빨강·노랑·파랑 원색으로 구성할 때</span></a></li>
+        <li><a class="cmp-term" href="#swiss-style"><b>스위스 스타일</b><span>격자와 왼쪽 정렬 산세리프 글자가 주인공일 때</span></a></li>
+        <li><a class="cmp-term" href="#memphis-design"><b>멤피스 디자인</b><span>물결·지그재그·점무늬로 장난스럽게 꾸밀 때</span></a></li>
+      </ul>
+      <p class="cmp-tip"><b>한 줄 정리 —</b> 도형이 주인공이면 풀 블리드 기하학·바우하우스, 글자와 격자가 주인공이면 스위스 스타일이에요.</p>
+    </article>
+    <article class="cmp-card">
+      <h3>말랑하고 반짝이는 3D</h3>
+      <ul class="cmp-list">
+        <li><a class="cmp-term" href="#claymorphism"><b>클레이모피즘</b><span>UI 카드·버튼에 안팎 그림자로 말랑함을 줄 때</span></a></li>
+        <li><a class="cmp-term" href="#matte-clay"><b>매트 클레이</b><span>3D 오브젝트가 광택 없는 점토처럼 보송할 때</span></a></li>
+        <li><a class="cmp-term" href="#inflatable"><b>인플레이터블</b><span>공기 넣은 풍선처럼 빵빵하게 부풀었을 때</span></a></li>
+        <li><a class="cmp-term" href="#glossy-acrylic"><b>글로시 아크릴</b><span>투명하고 반짝이는 플라스틱일 때</span></a></li>
+      </ul>
+      <p class="cmp-tip"><b>한 줄 정리 —</b> 광택이 없으면 매트 클레이, 반짝이면 글로시 아크릴, 부풀었으면 인플레이터블이에요.</p>
+    </article>
+    <article class="cmp-card">
+      <h3>비치고 반사되는 표현</h3>
+      <ul class="cmp-list">
+        <li><a class="cmp-term" href="#glassmorphism"><b>글래스모피즘</b><span>뒤 배경을 흐리게 비추는 반투명 UI 패널</span></a></li>
+        <li><a class="cmp-term" href="#colored-glass"><b>컬러 글래스</b><span>색유리끼리 겹쳐 색이 섞이는 그래픽</span></a></li>
+        <li><a class="cmp-term" href="#holographic"><b>홀로그래픽</b><span>각도에 따라 무지개색이 바뀌는 표면</span></a></li>
+        <li><a class="cmp-term" href="#chrome-effect"><b>크롬</b><span>주변이 거울처럼 비치는 은색 금속 표면</span></a></li>
+      </ul>
+      <p class="cmp-tip"><b>한 줄 정리 —</b> UI 패널이면 글래스모피즘, 색이 섞이는 오브젝트면 컬러 글래스예요.</p>
     </article>
   </div>
 </section>
@@ -1308,6 +1342,312 @@
       <p class="usage"><b>실무 활용 —</b> 게임, 테크·사이버 콘셉트 브랜드, 404 에러 페이지의 타이틀에 짧게 사용합니다.</p>
       <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>일반 서비스 화면에선 진짜 오류처럼 보여 혼란을 줍니다. 강한 깜빡임은 광과민성 사용자에게 위험할 수도 있어요.</p>
       <p class="related"><span class="related-label">함께 보기</span><a href="#neon-glow">네온 글로우</a><a href="#typewriter-effect">타이프라이터 효과</a><a href="#shake-feedback">쉐이크 피드백</a></p>
+    </div>
+  </article>
+
+  <!-- 풀 블리드 기하학 -->
+  <article class="term-card" id="full-bleed-geometric" data-interact="click" data-category="graphic" data-search="풀 블리드 기하학 full bleed geometric 풀블리드 기하학 도형 원 삼각형 사각형 화면 가득 포스터">
+    <div class="stage"><div class="vx vx-full-bleed-geometric" data-mode="bleed">
+        <div class="vx-view"><div class="gx-frame gx-bleed"><i class="g1"></i><i class="g2"></i><i class="g3"></i><b>FORM</b></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="bleed" class="on">풀 블리드</button><button type="button" data-mode="inset">반대 · 여백 안 배치</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="graphic">그래픽 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>풀 블리드 기하학<span class="en">Full-bleed Geometric</span></h3>
+      <p class="desc">원·삼각형·사각형 같은 큰 도형을 화면 끝까지, 때로는 밖으로 잘려 나가게 꽉 채워 배치하는 그래픽 스타일입니다. ‘블리드(Bleed)’는 인쇄에서 그림이 종이 끝까지 닿는 것을 말해요. 도형이 테두리에 갇히지 않아 화면이 더 넓고 힘 있게 느껴집니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 여백 안 배치 — 도형을 화면 안쪽에 작게 두고 둘레에 여백을 남기는 구성</p>
+      <p class="usage"><b>실무 활용 —</b> 랜딩 페이지 히어로 배경, 행사·전시 포스터, 앱 온보딩 일러스트, SNS 카드뉴스 표지에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>도형 위에 글자를 올릴 때 색 대비가 약하면 읽기 어렵습니다. 글자 아래쪽 도형은 단순한 단색 면으로 두세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#hero-section">히어로 섹션</a><a href="#bauhaus">바우하우스</a><a href="#color-palette">컬러 팔레트</a></p>
+    </div>
+  </article>
+
+  <!-- 모듈러 그리드 -->
+  <article class="term-card" id="modular-grid" data-interact="click" data-category="graphic" data-search="모듈러 그리드 modular grid 모듈 격자 행 열 칸 그리드 시스템 편집 디자인">
+    <div class="stage"><div class="vx vx-modular-grid" data-mode="grid">
+        <div class="vx-view"><div class="gx-frame gx-mod"><span class="m1">MODULE</span><span class="m2"></span><span class="m3"></span><span class="m4"></span><span class="m5"><i></i><i></i></span></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="grid" class="on">모듈러 그리드</button><button type="button" data-mode="free">반대 · 자유 배치</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="graphic">그래픽 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>모듈러 그리드<span class="en">Modular Grid</span></h3>
+      <p class="desc">세로 단(Column)뿐 아니라 가로 줄(Row)까지 나눠, 화면을 같은 크기의 네모 칸(모듈) 격자로 만든 뒤 요소를 칸 단위로 배치하는 방식입니다. 제목은 2칸, 이미지는 4칸처럼 칸을 묶어 쓰기 때문에 요소가 많아도 정돈돼 보입니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 자유 배치 — 격자 없이 요소를 원하는 위치·각도로 흩어 놓는 구성</p>
+      <p class="usage"><b>실무 활용 —</b> 잡지·포스터 편집 디자인, 대시보드, 포트폴리오 작품 목록, <a href="#bento-grid">벤토 그리드</a>처럼 크기가 다른 카드를 한 화면에 모을 때 기본 틀로 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>칸을 너무 잘게 나누면 오히려 배치가 복잡해집니다. 처음에는 4×3, 6×4 정도의 단순한 격자로 시작하세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#css-grid">그리드 레이아웃</a><a href="#bento-grid">벤토 그리드</a><a href="#swiss-style">스위스 스타일</a></p>
+    </div>
+  </article>
+
+  <!-- 타이포그래픽 추상화 -->
+  <article class="term-card" id="typographic-abstraction" data-interact="click" data-category="graphic" data-search="타이포그래픽 추상화 typographic abstraction 타이포그래피 추상 글자 그래픽 레터 아트 큰 글자 겹치기">
+    <div class="stage"><div class="vx vx-typographic-abstraction" data-mode="abs">
+        <div class="vx-view"><div class="gx-frame gx-type" aria-hidden="true"><span class="ty1">T</span><span class="ty2">Y</span><span class="ty3">P</span><span class="ty4">E</span></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="abs" class="on">추상화</button><button type="button" data-mode="read">반대 · 읽히는 타이포</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="graphic">그래픽 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>타이포그래픽 추상화<span class="en">Typographic Abstraction</span></h3>
+      <p class="desc">글자를 읽는 대상이 아니라 모양으로 다루는 스타일입니다. 글자를 아주 크게 키우고, 자르고, 돌리고, 겹쳐서 하나의 추상적인 그래픽처럼 만들어요. 읽히지 않아도 글자의 곡선과 획이 화면의 리듬을 만듭니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 읽히는 타이포 — 글자를 정해진 크기·방향으로 또렷하게 읽히도록 배치하는 일반 타이포그래피</p>
+      <p class="usage"><b>실무 활용 —</b> 브랜드 키 비주얼, 포스터 배경, 앨범 커버, 웹사이트 첫 화면의 장식 그래픽에 사용합니다. 꼭 전해야 할 정보는 작은 글씨로 따로 또렷하게 넣어 주세요.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>메뉴·버튼·본문처럼 반드시 읽혀야 하는 글자에는 쓰지 마세요. 장식용 글자는 스크린 리더가 읽지 않도록 숨김 처리도 해 주세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#type-scale">타입 스케일</a><a href="#swiss-style">스위스 스타일</a><a href="#full-bleed-geometric">풀 블리드 기하학</a></p>
+    </div>
+  </article>
+
+  <!-- 방사형 그래픽 -->
+  <article class="term-card" id="radial-graphic" data-interact="click" data-category="graphic" data-search="방사형 그래픽 radial graphic 방사형 선버스트 sunburst 동심원 집중선 원형 패턴 후광">
+    <div class="stage"><div class="vx vx-radial-graphic" data-mode="radial">
+        <div class="vx-view"><div class="gx-frame gx-radial"><i></i><b></b></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="radial" class="on">방사형</button><button type="button" data-mode="linear">반대 · 선형 패턴</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="graphic">그래픽 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>방사형 그래픽<span class="en">Radial Graphic</span></h3>
+      <p class="desc">한 중심점에서 빛줄기처럼 선이 뻗어 나가거나(선버스트), 동심원이 퍼져 나가는 형태의 그래픽입니다. 시선이 자연스럽게 가운데로 모여서 ‘여기를 보세요’라는 강조 효과가 큽니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 선형 패턴 — 줄무늬처럼 한 방향으로 나란히 이어지는 패턴 (시선이 한곳에 모이지 않음)</p>
+      <p class="usage"><b>실무 활용 —</b> 할인·이벤트 배너의 강조 배경, 당첨·보상 화면, 로고나 제품 이미지 뒤의 후광 효과에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>방사형 배경이 빙글빙글 돌면 어지러움을 느끼는 사람도 있습니다. 움직임은 느리게 하고, ‘동작 줄이기’ 설정을 켠 사용자에게는 멈춰 주세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#full-bleed-geometric">풀 블리드 기하학</a><a href="#visual-hierarchy">비주얼 하이어라키</a><a href="#gradient-mesh">그라데이션 메시</a></p>
+    </div>
+  </article>
+
+  <!-- 페이퍼컷 -->
+  <article class="term-card" id="paper-cut" data-interact="click" data-category="graphic" data-search="페이퍼컷 paper cut 페이퍼 컷 종이 오리기 종이 공예 레이어 겹겹이 종이 질감 페이퍼 아트">
+    <div class="stage"><div class="vx vx-paper-cut" data-mode="cut">
+        <div class="vx-view"><div class="gx-frame gx-paper"><b></b><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="cut" class="on">페이퍼컷</button><button type="button" data-mode="flat">반대 · 플랫</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="graphic">그래픽 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>페이퍼컷<span class="en">Paper Cut</span></h3>
+      <p class="desc">색종이를 오려 여러 겹으로 쌓은 것처럼 보이게 만드는 스타일입니다. 겹마다 살짝 그림자를 넣어 앞뒤 거리감을 주는 것이 핵심이에요. 평면인데도 입체적이고, 손으로 만든 듯한 따뜻한 느낌을 줍니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> <a href="#flat-design">플랫 일러스트</a> — 같은 모양이라도 겹 사이 그림자 없이 평평한 면으로만 그린 그림</p>
+      <p class="usage"><b>실무 활용 —</b> 동화·교육 콘텐츠, 계절 이벤트 페이지, 앱 온보딩 일러스트, <a href="#empty-state">빈 상태</a> 화면의 그림에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>겹이 너무 많거나 그림자가 진하면 지저분해 보입니다. 3~5겹 정도로, 같은 계열 색에서 명도만 바꾸면 깔끔해요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#flat-design">플랫 디자인</a><a href="#elevation-scale">엘리베이션 스케일</a><a href="#relief">릴리프</a></p>
+    </div>
+  </article>
+
+  <!-- 하프톤 -->
+  <article class="term-card" id="halftone" data-interact="click" data-category="graphic" data-search="하프톤 halftone 망점 도트 점 패턴 인쇄 느낌 팝아트 레트로 만화">
+    <div class="stage"><div class="vx vx-halftone" data-mode="dots">
+        <div class="vx-view"><div class="gx-frame gx-half"><div class="ht"><i class="ht-dots"></i><i class="ht-shade"></i></div></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="dots" class="on">하프톤</button><button type="button" data-mode="smooth">반대 · 연속 톤</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="graphic">그래픽 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>하프톤<span class="en">Halftone</span></h3>
+      <p class="desc">명암을 크고 작은 점(망점)의 크기로 표현하는 방식입니다. 어두운 곳은 점이 크고, 밝은 곳은 점이 작아요. 원래는 신문·만화를 인쇄하던 기술이지만, 지금은 레트로하고 팝아트 같은 느낌을 내는 그래픽 스타일로 씁니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 연속 톤 — 점 없이 색이 부드럽게 이어지는 그라데이션</p>
+      <p class="usage"><b>실무 활용 —</b> 레트로 콘셉트 포스터, 만화풍 일러스트, 사진을 그래픽처럼 바꾼 프로필 이미지, 배경 패턴에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>점이 너무 작으면 화면에서 지글거리는 물결무늬(모아레)가 생길 수 있습니다. 화면용은 점을 큼직하게 쓰세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#grain-texture">그레인 텍스처</a><a href="#duotone">듀오톤</a><a href="#memphis-design">멤피스 디자인</a></p>
+    </div>
+  </article>
+
+  <!-- 스위스 스타일 -->
+  <article class="term-card" id="swiss-style" data-interact="click" data-category="graphic" data-search="스위스 스타일 swiss style 인터내셔널 타이포그래픽 스타일 international typographic style 그리드 산세리프 헬베티카 왼쪽 정렬">
+    <div class="stage"><div class="vx vx-swiss-style" data-mode="swiss">
+        <div class="vx-view"><div class="gx-frame gx-swiss"><i class="sw-c"></i><b class="sw-t">Type<br>Grid</b><span class="sw-s">Ausstellung · 2026</span></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="swiss" class="on">스위스 스타일</button><button type="button" data-mode="deco">반대 · 장식적 스타일</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="graphic">그래픽 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>스위스 스타일<span class="en">Swiss Style</span></h3>
+      <p class="desc">1950~60년대 스위스에서 시작된 그래픽 디자인 양식으로, ‘인터내셔널 타이포그래픽 스타일’이라고도 해요. 엄격한 그리드, 장식 없는 산세리프 글꼴, 왼쪽 정렬, 넉넉한 여백, 비대칭 구성이 특징입니다. 꾸밈보다 정보를 명확하게 전달하는 것을 가장 중요하게 여깁니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 장식적 스타일 — 가운데 정렬, 세리프·필기체 글꼴, 테두리와 장식 문양으로 꾸미는 구성</p>
+      <p class="usage"><b>실무 활용 —</b> 포스터, 전시·공연 홍보물, 기업 리포트, 깔끔한 포트폴리오 사이트에 사용합니다. 오늘날 대부분의 웹 UI가 이 양식의 영향을 받았어요.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>규칙 없이 겉모양만 흉내 내면 그냥 밋밋해 보입니다. 그리드와 글자 크기 단계(<a href="#type-scale">타입 스케일</a>)를 먼저 정하세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#modular-grid">모듈러 그리드</a><a href="#type-scale">타입 스케일</a><a href="#whitespace">화이트스페이스</a></p>
+    </div>
+  </article>
+
+  <!-- 바우하우스 -->
+  <article class="term-card" id="bauhaus" data-interact="click" data-category="graphic" data-search="바우하우스 bauhaus 기하학 원 삼각형 사각형 빨강 노랑 파랑 원색 모더니즘">
+    <div class="stage"><div class="vx vx-bauhaus" data-mode="bauhaus">
+        <div class="vx-view"><div class="gx-frame gx-bau"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="bauhaus" class="on">바우하우스</button><button type="button" data-mode="organic">반대 · 유기적 장식</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="graphic">그래픽 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>바우하우스<span class="en">Bauhaus</span></h3>
+      <p class="desc">1919년 독일의 디자인 학교 ‘바우하우스’에서 이름을 딴 스타일입니다. 원·삼각형·사각형 같은 기본 도형과 빨강·노랑·파랑 원색, 검정 선으로 화면을 구성해요. ‘형태는 기능을 따른다’는 생각처럼 군더더기 없이 단순한 것이 특징입니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 아르누보 — 식물 줄기처럼 흐르는 곡선과 장식 문양을 즐겨 쓰는 양식</p>
+      <p class="usage"><b>실무 활용 —</b> 브랜드 패턴, 포스터, 굿즈 디자인, 개성 있는 랜딩 페이지 배경에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>원색을 넓은 면에 많이 쓰면 눈이 피로합니다. 본문이 들어가는 영역은 흰색이나 연한 색으로 비워 두세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#full-bleed-geometric">풀 블리드 기하학</a><a href="#complementary-colors">보색 대비</a><a href="#swiss-style">스위스 스타일</a></p>
+    </div>
+  </article>
+
+  <!-- 멤피스 디자인 -->
+  <article class="term-card" id="memphis-design" data-interact="click" data-category="graphic" data-search="멤피스 디자인 memphis design 멤피스 스타일 지그재그 물결선 도트 패턴 80년대 레트로 팝">
+    <div class="stage"><div class="vx vx-memphis-design" data-mode="memphis">
+        <div class="vx-view"><div class="gx-frame gx-mem"><svg class="mz1" viewBox="0 0 60 16" aria-hidden="true"><path d="M3 8q6-9 12 0t12 0 12 0 12 0"/></svg><i class="mz2"></i><i class="mz3"></i><i class="mz4"></i><b>HELLO</b></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="memphis" class="on">멤피스</button><button type="button" data-mode="minimal">반대 · 미니멀</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="graphic">그래픽 스타일</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>멤피스 디자인<span class="en">Memphis Design</span></h3>
+      <p class="desc">1980년대 이탈리아의 디자인 그룹 ‘멤피스’에서 시작된 스타일입니다. 물결선·지그재그·점무늬·삼각형 같은 패턴을 밝은 색과 굵은 검정 테두리로 마음껏 섞어, 장난스럽고 활기찬 분위기를 만들어요.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 미니멀 디자인 — 장식을 덜어 내고 꼭 필요한 요소만 남기는 스타일</p>
+      <p class="usage"><b>실무 활용 —</b> 청소년·이벤트·파티 콘셉트 페이지, 굿즈, SNS 배너, 레트로 브랜드에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>장식이 많아서 정보가 묻히기 쉽습니다. 버튼과 핵심 문구 주변만큼은 패턴을 비워 두세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#neo-brutalism">브루탈리즘</a><a href="#halftone">하프톤</a><a href="#bauhaus">바우하우스</a></p>
+    </div>
+  </article>
+
+  <!-- 매트 클레이 -->
+  <article class="term-card" id="matte-clay" data-interact="click" data-category="material" data-search="매트 클레이 matte clay 클레이 3D 무광 점토 3D 렌더 일러스트 블렌더 파스텔 3D 아이콘">
+    <div class="stage"><div class="vx vx-matte-clay" data-mode="matte">
+        <div class="vx-view"><div class="mx-row"><i class="mx-s mx-ball"></i><i class="mx-s mx-pill"></i><i class="mx-s mx-cube"></i></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="matte" class="on">매트</button><button type="button" data-mode="gloss">반대 · 글로시</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="material">3D &amp; 소재</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>매트 클레이<span class="en">Matte Clay</span></h3>
+      <p class="desc">광택 없는 점토처럼 부드럽고 보송한 질감의 3D 표현입니다. 반짝이는 하이라이트 없이 빛이 넓게 퍼지고, 그림자도 흐릿하고 둥글어요. 파스텔 색과 함께 써서 귀엽고 차분한 3D 아이콘·일러스트를 만들 때 많이 씁니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> <a href="#glossy-acrylic">글로시 아크릴</a> — 반짝이는 하이라이트와 투명감이 있는 유광 질감</p>
+      <p class="usage"><b>실무 활용 —</b> 3D 아이콘 세트, 서비스 소개 일러스트, 온보딩·빈 화면 그림, 캐릭터에 사용합니다. <a href="#claymorphism">클레이모피즘</a>이 UI 카드에 말랑한 그림자를 주는 방식이라면, 매트 클레이는 3D 오브젝트 자체의 질감을 말해요.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>광택이 없어서 비슷한 색끼리 붙으면 형태가 뭉개져 보입니다. 오브젝트마다 명도 차이를 분명히 주세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#claymorphism">클레이모피즘</a><a href="#glossy-acrylic">글로시 아크릴</a><a href="#inflatable">인플레이터블</a></p>
+    </div>
+  </article>
+
+  <!-- 글로시 아크릴 -->
+  <article class="term-card" id="glossy-acrylic" data-interact="click" data-category="material" data-search="글로시 아크릴 glossy acrylic 아크릴 유광 광택 플라스틱 투명 3D 반짝이는 젤리">
+    <div class="stage"><div class="vx vx-glossy-acrylic" data-mode="acrylic">
+        <div class="vx-view"><div class="gx-frame mx-acr"><span class="ac-bg">ACRYLIC</span><i class="ac ac1"></i><i class="ac ac2"></i></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="acrylic" class="on">글로시</button><button type="button" data-mode="matte">반대 · 매트</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="material">3D &amp; 소재</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>글로시 아크릴<span class="en">Glossy Acrylic</span></h3>
+      <p class="desc">두꺼운 투명 아크릴이나 반짝이는 플라스틱처럼 보이는 3D 질감입니다. 가장자리에 날카로운 하이라이트가 맺히고, 뒤가 살짝 비쳐 보이며, 색이 선명해요. 고급스럽고 트렌디한 인상을 줍니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> <a href="#matte-clay">매트 클레이</a> — 광택 없이 보송한 무광 질감</p>
+      <p class="usage"><b>실무 활용 —</b> 앱 아이콘, 3D 배지·버튼, 제품 소개 페이지의 키 비주얼, 트렌디한 SNS 그래픽에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>하이라이트가 여기저기 많으면 오히려 싸 보입니다. 빛이 오는 방향을 하나로 정하고, 하이라이트도 그쪽에만 넣으세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#matte-clay">매트 클레이</a><a href="#colored-glass">컬러 글래스</a><a href="#glassmorphism">글래스모피즘</a></p>
+    </div>
+  </article>
+
+  <!-- 인플레이터블 -->
+  <article class="term-card" id="inflatable" data-interact="click" data-category="material" data-search="인플레이터블 inflatable 인플레이터블 3D 퍼피 puffy 풍선 빵빵한 바람 넣은 튜브 에어 3D 텍스트">
+    <div class="stage"><div class="vx vx-inflatable" data-mode="puff">
+        <div class="vx-view"><div class="mx-row"><span class="mx-puff">PUFF</span><i class="mx-puff-ball"></i></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="puff" class="on">인플레이터블</button><button type="button" data-mode="flat">반대 · 플랫</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="material">3D &amp; 소재</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>인플레이터블<span class="en">Inflatable</span></h3>
+      <p class="desc">공기를 넣은 풍선이나 튜브처럼 빵빵하게 부풀어 오른 3D 스타일입니다. 모서리가 통통하게 둥글고, 이음선(솔기)과 반짝이는 하이라이트가 있어요. 말랑하고 장난스러운 느낌이 강해서 3D 글자와 아이콘에 자주 씁니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 플랫 — 부피감 없이 납작하게 그린 같은 모양</p>
+      <p class="usage"><b>실무 활용 —</b> 이벤트 타이틀 글자, 캐릭터·스티커, 키즈·패션 브랜드 그래픽, 여름 시즌 프로모션에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>작은 크기에서는 부푼 형태가 뭉개져 무엇인지 알아보기 어렵습니다. 큰 제목이나 대표 그래픽에만 쓰세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#matte-clay">매트 클레이</a><a href="#claymorphism">클레이모피즘</a><a href="#blob-shape">블롭 셰이프</a></p>
+    </div>
+  </article>
+
+  <!-- 컬러 글래스 -->
+  <article class="term-card" id="colored-glass" data-interact="click" data-category="material" data-search="컬러 글래스 colored glass 컬러 유리 색유리 스테인드글라스 투명 겹침 반투명 유리 3D">
+    <div class="stage"><div class="vx vx-colored-glass" data-mode="glass">
+        <div class="vx-view"><div class="gx-frame mx-cg"><i class="cg cg1"></i><i class="cg cg2"></i><i class="cg cg3"></i></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="glass" class="on">컬러 글래스</button><button type="button" data-mode="opaque">반대 · 불투명</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="material">3D &amp; 소재</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>컬러 글래스<span class="en">Colored Glass</span></h3>
+      <p class="desc">색이 들어간 투명 유리 조각처럼 표현하는 스타일입니다. 유리끼리 겹친 곳은 색이 섞여 새로운 색이 생기고, 가장자리에는 얇은 빛 반사가 맺혀요. 맑고 산뜻한 느낌을 줍니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 불투명 — 겹치면 뒤에 있는 것이 완전히 가려지는 색면</p>
+      <p class="usage"><b>실무 활용 —</b> 브랜드 키 비주얼, 3D 아이콘, 히어로 배경 그래픽, 다이어그램의 겹치는 영역 표현에 사용합니다. <a href="#glassmorphism">글래스모피즘</a>이 뒤 배경을 흐리게 비추는 UI 패널이라면, 컬러 글래스는 색유리 오브젝트 자체를 말해요.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>겹친 부분의 색이 탁해지면 지저분해 보입니다. 섞였을 때도 예쁜 색 조합(예: 파랑+분홍)인지 먼저 확인하세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#glassmorphism">글래스모피즘</a><a href="#glossy-acrylic">글로시 아크릴</a><a href="#color-palette">컬러 팔레트</a></p>
+    </div>
+  </article>
+
+  <!-- 릴리프 -->
+  <article class="term-card" id="relief" data-interact="click" data-category="material" data-search="릴리프 relief 부조 양각 음각 엠보스 emboss 디보스 deboss 돋을새김 각인 입체">
+    <div class="stage"><div class="vx vx-relief" data-mode="relief">
+        <div class="vx-view"><div class="gx-frame mx-relief"><span class="rl">★</span><b class="rl">RELIEF</b></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="relief" class="on">릴리프(양각)</button><button type="button" data-mode="engrave">반대 · 음각</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="material">3D &amp; 소재</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>릴리프<span class="en">Relief</span></h3>
+      <p class="desc">같은 재질의 바닥에서 모양이 도드라져 튀어나온 것처럼 표현하는 방식입니다(부조·양각). 빛이 오는 쪽 가장자리는 밝게, 반대쪽은 어둡게 처리해 입체감을 만들어요. 돌이나 금속에 새긴 것 같은 단단하고 고급스러운 느낌을 줍니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 음각(인그레이브) — 모양이 바닥 안쪽으로 파여 들어간 표현</p>
+      <p class="usage"><b>실무 활용 —</b> 로고 각인, 카드·명함 목업, 프리미엄 브랜드 배경, 기념 배지에 사용합니다. 버튼 같은 UI 전체에 적용하면 <a href="#neumorphism">뉴모피즘</a>에 가까워져요.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>바닥과 모양의 색이 같아서 대비가 낮습니다. 중요한 글자나 버튼 이름을 릴리프로만 표현하지 마세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#neumorphism">뉴모피즘</a><a href="#skeuomorphism">스큐어모피즘</a><a href="#paper-cut">페이퍼컷</a></p>
+    </div>
+  </article>
+
+  <!-- 크롬 -->
+  <article class="term-card" id="chrome-effect" data-interact="click" data-category="material" data-search="크롬 chrome 크롬 효과 메탈릭 metallic 금속 은색 미러 반사 y2k 크롬 텍스트">
+    <div class="stage"><div class="vx vx-chrome-effect" data-mode="chrome">
+        <div class="vx-view"><div class="gx-frame mx-chrome"><i class="ch-ball"></i><b>CHROME</b></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="chrome" class="on">크롬</button><button type="button" data-mode="matte">반대 · 매트</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="material">3D &amp; 소재</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>크롬<span class="en">Chrome</span></h3>
+      <p class="desc">거울처럼 반짝이는 은색 금속 질감입니다. 위는 하늘이, 아래는 땅이 비치는 것처럼 밝고 어두운 띠가 강하게 대비되는 것이 특징이에요. 2000년대 초반 감성인 Y2K 스타일에서 특히 많이 씁니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 매트 — 반사 없이 차분한 단색 무광 표면</p>
+      <p class="usage"><b>실무 활용 —</b> Y2K·사이버 콘셉트 타이틀, 음악·패션 브랜드 로고, 이벤트 포스터의 대표 글자에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>본문이나 작은 글씨에 쓰면 명암 띠 때문에 글자가 끊겨 보여 읽기 어렵습니다. 큰 제목에만 쓰세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#holographic">홀로그래픽</a><a href="#gradient-text">그라데이션 텍스트</a><a href="#neon-glow">네온 글로우</a></p>
+    </div>
+  </article>
+
+  <!-- 홀로그래픽 -->
+  <article class="term-card" id="holographic" data-interact="click" data-category="material" data-search="홀로그래픽 holographic 홀로그램 이리데센트 iridescent 오로라 무지개 펄 오팔 빛 반사">
+    <div class="stage"><div class="vx vx-holographic" data-mode="holo">
+        <div class="vx-view"><div class="gx-frame mx-holo"><div class="holo-card"><b>HOLO</b><span>MEMBERSHIP</span></div></div></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="holo" class="on">홀로그래픽</button><button type="button" data-mode="mono">반대 · 단색</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="material">3D &amp; 소재</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>홀로그래픽<span class="en">Holographic</span></h3>
+      <p class="desc">보는 각도에 따라 무지개색이 바뀌는 홀로그램 스티커처럼 표현하는 스타일입니다. 분홍·보라·하늘·연두 같은 파스텔 무지개색이 흐르듯 이어지고, 움직이면 빛이 일렁여요. ‘이리데센트(Iridescent)’라고도 부릅니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 단색 — 한 가지 색으로 고르게 칠한 면</p>
+      <p class="usage"><b>실무 활용 —</b> 멤버십·한정판 카드, 티켓 디자인, 뷰티·패션 브랜드 그래픽, 특별한 보상 배지에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>넓은 면에 쓰면 눈이 피로하고 글자가 묻힙니다. 카드 테두리나 배지처럼 작은 포인트에 쓰세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#chrome-effect">크롬</a><a href="#gradient-mesh">그라데이션 메시</a><a href="#glossy-acrylic">글로시 아크릴</a></p>
+    </div>
+  </article>
+
+  <!-- 로우폴리 -->
+  <article class="term-card" id="low-poly" data-interact="click" data-category="material" data-search="로우폴리 low poly 로우 폴리 다각형 삼각형 면 폴리곤 각진 3D 보석 지형">
+    <div class="stage"><div class="vx vx-low-poly" data-mode="poly">
+        <div class="vx-view"><svg class="lp" viewBox="0 0 120 84" aria-hidden="true"><defs><linearGradient id="lpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="lp-s1"/><stop offset="1" class="lp-s2"/></linearGradient></defs><g class="lp-poly"><polygon class="f2" points="60,8 34,40 60,50"/><polygon class="f4" points="60,8 60,50 86,46"/><polygon class="f1" points="34,40 20,64 60,50"/><polygon class="f2" points="34,40 4,78 20,64"/><polygon class="f3" points="20,64 4,78 60,78"/><polygon class="f2" points="20,64 60,78 60,50"/><polygon class="f4" points="60,50 60,78 100,66"/><polygon class="f5" points="60,50 100,66 86,46"/><polygon class="f5" points="86,46 100,66 116,78"/><polygon class="f6" points="100,66 60,78 116,78"/></g><path class="lp-smooth" d="M4 78C22 56 40 10 60 8s38 48 56 70z"/></svg></div>
+        <div class="sp2-ctrl vx-ctrl"><button type="button" data-mode="poly" class="on">로우폴리</button><button type="button" data-mode="smooth">반대 · 매끈한 곡면</button></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><span class="cat-tag" data-cat="material">3D &amp; 소재</span><span class="try-hint"><svg aria-hidden="true"><use href="#ix-click"/></svg>클릭해보세요</span></div>
+      <h3>로우폴리<span class="en">Low Poly</span></h3>
+      <p class="desc">적은 수의 삼각형 면(폴리곤)으로 형태를 각지게 표현하는 3D 스타일입니다. 면마다 밝기가 조금씩 달라서 보석이나 종이접기처럼 깎인 느낌이 나요. 단순하면서도 입체감이 분명합니다.</p>
+      <p class="opposite"><span class="opp-mark" aria-hidden="true">↔</span><b>반대 개념</b> 매끈한 곡면 — 면이 보이지 않게 부드럽게 이어진 3D 표현</p>
+      <p class="usage"><b>실무 활용 —</b> 게임 그래픽, 지도·지형 일러스트, 테크 브랜드 배경 패턴, 가벼운 3D 웹 그래픽에 사용합니다.</p>
+      <p class="avoid"><span class="avoid-mark" role="img" aria-label="이럴 땐 피하세요" title="이럴 땐 피하세요">!</span>면 색 차이가 너무 크면 형태보다 삼각형만 보입니다. 같은 색 계열에서 명도만 조금씩 바꾸세요.</p>
+      <p class="related"><span class="related-label">함께 보기</span><a href="#isometric-illustration">아이소메트릭 일러스트</a><a href="#matte-clay">매트 클레이</a><a href="#flat-design">플랫 디자인</a></p>
     </div>
   </article>
 
